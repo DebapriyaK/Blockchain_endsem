@@ -1,8 +1,55 @@
+# Installed dependencies, builds and temporary tool output
 node_modules/
 dist/
-.runtime/
-coverage/
-*.log
-.env
-network/generated/
 artifacts/
+coverage/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local chain descriptors, sessions, evidence bytes/salts and test stores
+/.runtime/
+/network/generated/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+
+# Local environment/configuration and credential containers
+.env
+.env.*
+!.env.example
+!.env.template
+*.local
+*.local.json
+secrets/
+credentials/
+keystore/
+keystores/
+.aws/
+.ssh/
+.codex/
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+key
+key.pub
+id_rsa*
+id_ed25519*
+
+# Exports can contain private document bytes, salts or captured application data
+/evaluation/demo-audit.json
+/evaluation/demo-audit.json.verification.json
+/evaluation/screenshots/
+audit-*.json
+audit-*.json.verification.json
+
+# Keep the handoff archive locally; publish reviewed source files individually
+/submission/*.zip
+
+# Obsolete snapshots and optional document previews
+/research/archive/
+/paper/preview.png
+/paper/page-*.png

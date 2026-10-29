@@ -163,6 +163,11 @@ body = body.replace(
   /<p><strong>TABLE (.*?)<\/p>/gs,
   '<p class="table-caption"><strong>TABLE $1</p>',
 );
+// Let the architecture fill the column so labels remain readable in print.
+body = body.replace(
+  '<img src="../research/architecture.png"',
+  '<img style="max-height:none" src="../research/architecture.png"',
+);
 const refHeading = body.indexOf("<h2>References</h2>");
 if (refHeading < 0) throw Error("Missing references");
 body =

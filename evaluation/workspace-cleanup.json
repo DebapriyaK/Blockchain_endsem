@@ -1,0 +1,131 @@
+﻿{
+    "date":  "2026-10-29",
+    "removedFiles":  88,
+    "removedBytes":  2572754,
+    "protectedRuntimeAndValidatorFilesUnchanged":  true,
+    "removed":  [
+                    {
+                        "RelativePath":  "research/archive",
+                        "Files":  16,
+                        "Bytes":  744551
+                    },
+                    {
+                        "RelativePath":  "research/__pycache__",
+                        "Files":  3,
+                        "Bytes":  41547
+                    },
+                    {
+                        "RelativePath":  "scripts/__pycache__",
+                        "Files":  7,
+                        "Bytes":  87548
+                    },
+                    {
+                        "RelativePath":  "research/revise_papers.py",
+                        "Files":  1,
+                        "Bytes":  12604
+                    },
+                    {
+                        "RelativePath":  "research/scope_revision.md",
+                        "Files":  1,
+                        "Bytes":  13435
+                    },
+                    {
+                        "RelativePath":  "scripts/simplify_architecture.py",
+                        "Files":  1,
+                        "Bytes":  4674
+                    },
+                    {
+                        "RelativePath":  "scripts/update_research.py",
+                        "Files":  1,
+                        "Bytes":  35060
+                    },
+                    {
+                        "RelativePath":  "scripts/repair-permissioning.mjs",
+                        "Files":  1,
+                        "Bytes":  856
+                    },
+                    {
+                        "RelativePath":  "paper/preview.png",
+                        "Files":  1,
+                        "Bytes":  303287
+                    },
+                    {
+                        "RelativePath":  "paper/page-1.png",
+                        "Files":  1,
+                        "Bytes":  218514
+                    },
+                    {
+                        "RelativePath":  "paper/page-results.png",
+                        "Files":  1,
+                        "Bytes":  139312
+                    },
+                    {
+                        "RelativePath":  ".runtime/audit-test",
+                        "Files":  8,
+                        "Bytes":  154377
+                    },
+                    {
+                        "RelativePath":  ".runtime/paper-preview",
+                        "Files":  3,
+                        "Bytes":  536763
+                    },
+                    {
+                        "RelativePath":  ".runtime/untrack-generated.nul",
+                        "Files":  1,
+                        "Bytes":  1702
+                    },
+                    {
+                        "RelativePath":  "network/generated/output",
+                        "Files":  9,
+                        "Bytes":  2701
+                    },
+                    {
+                        "RelativePath":  "network/generated/output-1793073441107",
+                        "Files":  9,
+                        "Bytes":  2701
+                    },
+                    {
+                        "RelativePath":  "network/generated/output-1793073557713",
+                        "Files":  9,
+                        "Bytes":  2701
+                    },
+                    {
+                        "RelativePath":  ".runtime/api-test-1793072902711",
+                        "Files":  2,
+                        "Bytes":  45074
+                    },
+                    {
+                        "RelativePath":  ".runtime/api-test-1793073290121",
+                        "Files":  2,
+                        "Bytes":  45064
+                    },
+                    {
+                        "RelativePath":  ".runtime/api-test-1793074786049",
+                        "Files":  2,
+                        "Bytes":  45064
+                    },
+                    {
+                        "RelativePath":  ".runtime/api-test-1793245746512",
+                        "Files":  3,
+                        "Bytes":  45073
+                    },
+                    {
+                        "RelativePath":  ".runtime/api-test-1793247035894",
+                        "Files":  3,
+                        "Bytes":  45073
+                    },
+                    {
+                        "RelativePath":  ".runtime/api-test-1793247366072",
+                        "Files":  3,
+                        "Bytes":  45073
+                    }
+                ],
+    "retained":  [
+                     "application and test source",
+                     "current documents and rebuild scripts",
+                     "raw evaluation evidence",
+                     "installed dependencies",
+                     "active database and private evidence",
+                     "active validator keys, genesis and allowlists"
+                 ]
+}

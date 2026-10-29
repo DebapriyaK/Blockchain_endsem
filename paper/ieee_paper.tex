@@ -94,9 +94,9 @@ The adversarial cases include an unassigned caller, a requester attempting revie
 Fig. 1 presents six logical modules. The \textbf{User Portal} creates requests, signs actions, and displays tasks and audit results. \textbf{Workflow Management} enforces the finite task vocabulary and conditional/parallel transitions. \textbf{Policy and Delegation} manages membership, conflict checks, immutable policies, and scoped authority. The \textbf{Blockchain Ledger} commits atomic transitions and ordered events. \textbf{Evidence Management} retains private documents and salts with authenticated access. \textbf{Provenance and Audit} reconstructs typed relationships and verifies historical execution and content consistency.
 
 \begin{center}
-\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{../research/architecture.png}
+\includegraphics[width=.98\linewidth,height=.52\textheight,keepaspectratio]{../research/architecture.png}
 \end{center}
-\begin{center}\small \textbf{Fig. 1.} Simplified functional architecture. Workflow and policy enforcement are Solidity functions executed on the ledger; their separate blocks identify responsibilities rather than off-chain authorization services.\end{center}
+\begin{center}\small \textbf{Fig. 1.} Layered architecture of the six implemented modules. Workflow and policy enforcement share one Solidity contract boundary. The portal sends actor-signed actions to the ledger; the audit module combines historical replay with private evidence verification. Ordinary response/read paths are omitted for clarity.\end{center}
 The implementation uses a React/Vite browser application, viem wallet transactions, Express, and Node's SQLite API. Private files reside outside the static web root. The API authenticates externally owned wallets using a stored EIP-4361 challenge with domain, URI, chain, nonce, and expiry \cite{ref11}. User actions remain individually signed; the backend does not substitute one shared signing identity. Public local-development signers are clearly marked as synthetic fixtures.
 
 Hardhat supports isolated development and correctness tests. The same Solidity artifact targets a four-validator Besu QBFT network for permissioned execution \cite{ref12}. The compiler is Solidity 0.8.30 with optimization, 200 runs, IR compilation, and the Berlin EVM target, matching the configured private-chain fork. Exact installed versions and generated artifacts accompany the source. SQLite is a derived index and storage catalog, not an authority source; its API is experimental in the installed Node 24.11.1 runtime.
@@ -167,7 +167,7 @@ All 1,890 benchmark transactions committed successfully. The complete workload t
 \end{tabularx}
 \end{center}
 \begin{center}
-\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{../evaluation/performance.png}
+\includegraphics[width=.98\linewidth,height=.52\textheight,keepaspectratio]{../evaluation/performance.png}
 \end{center}
 \begin{center}\small \textbf{Fig. 2.} Development-chain latency and provenance replay measurements. The plotted workloads and sample counts are declared in Section VI; they do not measure a distributed enterprise deployment.\end{center}
 Gas usage varies by stage because submission creates request state and the manager action records conflict-checking context. Table III summarizes measured operation gas. Gas units express EVM execution cost; there are no token payments or public-network fee estimates in this experiment.

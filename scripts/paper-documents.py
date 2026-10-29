@@ -142,7 +142,7 @@ for token in data['tokens']:
             lines.extend([r'\begin{IEEEkeywords}',rendered,r'\end{IEEEkeywords}'])
         elif any(t['type']=='image' for t in token.get('tokens',[])):
             image=next(t for t in token['tokens'] if t['type']=='image')
-            lines.extend([r'\begin{center}',r'\includegraphics[width=.94\linewidth,height=.36\textheight,keepaspectratio]{'+image['href']+'}',r'\end{center}'])
+            lines.extend([r'\begin{center}',r'\includegraphics[width=.98\linewidth,height=.52\textheight,keepaspectratio]{'+image['href']+'}',r'\end{center}'])
         elif text.startswith('**TABLE') or text.startswith('**Fig.'):
             lines.append(r'\begin{center}\small '+tex_inline(token['tokens'])+r'\end{center}')
         else:
@@ -150,5 +150,5 @@ for token in data['tokens']:
             lines.append(rendered+'\n')
 if in_refs:lines.append(r'\end{thebibliography}')
 lines.append(r'\end{document}')
-(R/'paper/ieee_paper.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+(R/'paper/ieee_paper.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
 print('Created single-column DOCX and IEEEtran LaTeX source with three author placeholders.')

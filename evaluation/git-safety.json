@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-29T05:41:31.318415+00:00",
+  "ignoreRuleChecks": 30,
+  "trackedIgnoredFiles": 0,
+  "trackedRuntimeOrValidatorFiles": 0,
+  "generatedFilesUntracked": 35,
+  "ignoreRulesStaged": true,
+  "historyScan": {
+    "workingFilesChecked": 110,
+    "historicalBlobsChecked": 144,
+    "validatorKeysCompared": 12,
+    "detectedValidatorKeysOrCredentialPatterns": 0,
+    "archiveMembersInspected": true
+  },
+  "limits": "Scan checked known generated validator key values and common private-key/token patterns; it is not a proof that arbitrary source text contains no secrets. Earlier commits retain synthetic exports and the old archive. No history rewrite, commit or push was performed. Public Hardhat development identities are intentional fixtures."
+}

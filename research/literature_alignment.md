@@ -1,6 +1,6 @@
 # Literature aligned with the implemented workflow
 
-Revision completed 27 October 2026; source verification notes retained from 15 October. The main JSON, report, CSV and BibTeX use the new ten-paper selection: **nine original research articles and one review**. Original records and outputs are retained in archive/before_paper_revision/ and supplementary_papers.json.
+Revision completed 27 October 2026; source verification notes retained from 15 October. The main JSON, report, CSV and BibTeX use the new ten-paper selection: **nine original research articles and one review**. The two replaced paper records are retained in supplementary_papers.json. Superseded generated reports and diagrams were removed during the final workspace cleanup.
 
 | Module / mechanism | Selected evidence | Adaptation / limit |
 |---|---|---|

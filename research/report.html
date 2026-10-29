@@ -3,9 +3,9 @@
 <p>Initial source search: <strong>15 October 2026</strong>. Design and implementation revision: <strong>27 October 2026</strong>. This is a structured survey and practical academic project report. Measured results and exact runtime versions are maintained in <a href="../evaluation/RESULTS.md">evaluation results</a>.</p>
 <h2>Executive recommendation</h2>
 <p>The selected project is a bounded workflow engine demonstrated through enterprise procurement. It enforces sequential dependencies, amount-based conditional branches and a finance-and-technical ALL-required join. It records who acted, whose authority they used, which immutable policy and evidence versions applied, and which preceding decisions permitted the action.</p>
-<p>The six presentation modules are <strong>User Portal, Workflow Management, Policy and Delegation, Blockchain Ledger, Evidence Management, and Provenance and Audit</strong>. Workflow and policy guards execute in Solidity; the portal and API coordinate signed actions and private document access. <a href="architecture.md">Simplified diagram</a>.</p>
+<p>The six presentation modules are <strong>User Portal, Workflow Management, Policy and Delegation, Blockchain Ledger, Evidence Management, and Provenance and Audit</strong>. Workflow and policy guards execute in Solidity; the portal and API coordinate signed actions and private document access. <a href="architecture.md">Layered architecture diagram</a>.</p>
 <p>The implemented stack is Node 24, JavaScript ESM, Solidity 0.8.30 compiled for the Berlin EVM, Hardhat 3, viem, Express 5, React/Vite and Node&#39;s built-in SQLite. JavaScript ESM replaces the initially proposed TypeScript stack; runtime validation and contract/API/browser tests cover the implemented interfaces. SQLite is experimental in the installed Node 24.11.1 release. A four-validator Besu QBFT configuration supplies the permissioned-network target; measured network status belongs in the results, not in literature findings.</p>
-<p>The final selected literature contains <strong>nine original journal research papers and one survey</strong>. P7 now covers authorization constraints, separation of duties and policy integrity; P10 now covers PROV-inspired workflow provenance. The original specialized log-index paper and broad audit survey are retained as supplementary records, with the earlier package archived. P4 remains abstract-only. No paper is described as proving our exact implementation, parallel join or historical authority replay.</p>
+<p>The final selected literature contains <strong>nine original journal research papers and one survey</strong>. P7 now covers authorization constraints, separation of duties and policy integrity; P10 now covers PROV-inspired workflow provenance. The original specialized log-index paper and broad audit survey are retained as supplementary records. Superseded generated outputs have been removed. P4 remains abstract-only. No paper is described as proving our exact implementation, parallel join or historical authority replay.</p>
 <p>The contribution is an integration and evaluation of established methods: process constraints, attenuated delegated authority, temporal authorization, provenance relationships and shared ledger execution. It is conceptually substantial without claiming a novel consensus protocol or full BPMN compiler. Schedule and staffing are not assumed.</p>
 <p>Key limits: enrollment binds people to keys; ledger consensus does not prove documents truthful or goods delivered; private files require retention and backups; validators can read public metadata. A centralized signed log remains a credible alternative when one administrator is trusted. Independently controlled validator operators are required for organizational decentralization; processes on one host do not establish that trust separation.</p>
 <h2>1. Field orientation and search method</h2>
@@ -786,15 +786,34 @@
 </tbody></table>
 <p>Public ledger metadata, addresses and commitments are visible to network participants. Confidential text and files remain off-chain. SIWE authenticates key control, not organizational identity. There are no payments, tokens, public-chain fees, IPFS, AI, arbitrary workflow code or upgradeable contracts.</p>
 <h2>7. Architecture and tooling</h2>
-<pre><code class="language-mermaid">flowchart LR
- U[1. User Portal] --&gt; W[2. Workflow Management]
- P[3. Policy and Delegation] --&gt; W
- W --&gt; L[4. Blockchain Ledger]
- U --&gt; E[5. Evidence Management]
- L --&gt; A[6. Provenance and Audit]
- E --&gt; A
+<pre><code class="language-mermaid">flowchart TB
+ U[&quot;1. User Portal&lt;br/&gt;React interface and wallet signatures&quot;]
+ subgraph OFF[&quot;Off-chain application services&quot;]
+  E[&quot;5. Evidence Management&lt;br/&gt;Authenticated API, private bytes and salts&quot;]
+  A[&quot;6. Provenance and Audit&lt;br/&gt;Historical replay, typed graph and verification&quot;]
+ end
+ subgraph SC[&quot;Solidity contract: on-chain enforcement&quot;]
+  W[&quot;2. Workflow Management&lt;br/&gt;Conditional branches and parallel ALL join&quot;]
+  P[&quot;3. Policy and Delegation&lt;br/&gt;Roles, conflict checks and scoped two-hop grants&quot;]
+  P --- W
+ end
+ L[&quot;4. Shared Blockchain Ledger&lt;br/&gt;Four Besu QBFT validators; Hardhat for development&quot;]
+ U --&gt;|Private files and signed login| E
+ U --&gt;|Actor-signed actions and commitments| SC
+ U --&gt;|Inspect and export| A
+ SC --&gt;|Atomic state changes and events| L
+ L --&gt;|Ordered ledger events| A
+ E -.-&gt;|Authorized bytes and salts| A
+ classDef portal fill:#f0f9f7,stroke:#166c69,color:#17324d
+ classDef chain fill:#eaf1fb,stroke:#255ba1,color:#17324d
+ classDef evidence fill:#fffbf2,stroke:#986016,color:#17324d
+ classDef audit fill:#f8f4fd,stroke:#694a91,color:#17324d
+ class U portal
+ class W,P,L chain
+ class E evidence
+ class A audit
 </code></pre>
-<p>These are functional modules: workflow and policy enforcement are Solidity functions executed on the ledger. The API does not replace contract authorization. <a href="architecture.svg">SVG</a>, <a href="architecture.png">PNG</a>, <a href="architecture.md">module explanation</a>.</p>
+<p>These are functional modules: workflow and policy enforcement are Solidity functions executed on the ledger. The API does not replace contract authorization. <a href="architecture.svg">Editable SVG</a>, <a href="architecture.png">PNG</a>, <a href="architecture.pdf">print PDF</a>, <a href="architecture.md">module explanation</a>.</p>
 <table>
 <thead>
 <tr>

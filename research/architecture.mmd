@@ -1,7 +1,26 @@
-flowchart LR
- U[1. User Portal] --> W[2. Workflow Management]
- P[3. Policy and Delegation] --> W
- W --> L[4. Blockchain Ledger]
- U --> E[5. Evidence Management]
- L --> A[6. Provenance and Audit]
- E --> A
+flowchart TB
+ U["1. User Portal<br/>React interface and wallet signatures"]
+ subgraph OFF["Off-chain application services"]
+  E["5. Evidence Management<br/>Authenticated API, private bytes and salts"]
+  A["6. Provenance and Audit<br/>Historical replay, typed graph and verification"]
+ end
+ subgraph SC["Solidity contract: on-chain enforcement"]
+  W["2. Workflow Management<br/>Conditional branches and parallel ALL join"]
+  P["3. Policy and Delegation<br/>Roles, conflict checks and scoped two-hop grants"]
+  P --- W
+ end
+ L["4. Shared Blockchain Ledger<br/>Four Besu QBFT validators; Hardhat for development"]
+ U -->|Private files and signed login| E
+ U -->|Actor-signed actions and commitments| SC
+ U -->|Inspect and export| A
+ SC -->|Atomic state changes and events| L
+ L -->|Ordered ledger events| A
+ E -.->|Authorized bytes and salts| A
+ classDef portal fill:#f0f9f7,stroke:#166c69,color:#17324d
+ classDef chain fill:#eaf1fb,stroke:#255ba1,color:#17324d
+ classDef evidence fill:#fffbf2,stroke:#986016,color:#17324d
+ classDef audit fill:#f8f4fd,stroke:#694a91,color:#17324d
+ class U portal
+ class W,P,L chain
+ class E evidence
+ class A audit

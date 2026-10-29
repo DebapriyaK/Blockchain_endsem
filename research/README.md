@@ -5,13 +5,13 @@ Current title: **Policy-Driven Enterprise Workflow Accountability and Decision P
 - [report.md](report.md): full current report, synthesis, design, proposal, review materials and DOI references.
 - [literature_comparison.csv](literature_comparison.csv): ten records and 41 fields, including expanded mechanism coverage.
 - [references.bib](references.bib): verified journal metadata for the current ten.
-- [architecture.md](architecture.md): simplified six-module diagram and functionality table; SVG/PNG/Mermaid exports alongside.
+- [architecture.md](architecture.md): layered six-module diagram and functionality table; editable SVG, PNG, PDF and Mermaid exports alongside.
 - [literature_alignment.md](literature_alignment.md): completed P7/P10 substitutions, transferable findings and limits.
 - [review_materials.md](review_materials.md): proposal, reading sequence, explanation script and faculty questions.
 - [papers.json](papers.json): canonical reviewed notes; [supplementary_papers.json](supplementary_papers.json): the two moved records.
 - [search_log.md](search_log.md): historical search record with current-selection notice.
-- [scope_revision.md](scope_revision.md): expanded design rationale; main report and specification describe delivery.
-- `archive/before_paper_revision/`: preserved earlier paper selection and detailed architecture.
+
+Superseded research outputs and one-time migration scripts were removed during the final workspace cleanup. The current sources above regenerate the delivered report; supplementary paper records retain the selection history.
 
 The selected set contains **nine original journal studies and one survey**, five from 2024, two from 2025 and three from 2026. Only P4 remains abstract-only. New P7 contributes authorization/policy constraints; new P10 contributes provenance modeling. Six mechanism-comparison fields explicitly mark unverified coverage rather than making unsupported novelty claims.
 

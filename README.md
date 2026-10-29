@@ -8,6 +8,8 @@ An academic procurement workflow with contract-enforced dependencies, a conditio
 
 ![System modules](research/architecture.png)
 
+[Architecture PDF](research/architecture.pdf) · [Editable SVG](research/architecture.svg) · [Module explanation](research/architecture.md). The diagram separates contract enforcement, private storage, the shared ledger and the audit inputs.
+
 ## Run locally
 
 Requirements: Node.js 24 LTS and npm. Docker Desktop with Linux containers is needed only for the Besu network. Dependencies are pinned by `package-lock.json`.
@@ -58,6 +60,8 @@ The normal benchmark keeps its workload out of the portal. `benchmark:current` i
 
 The standalone audit CLI checks the bundle against the configured deployment and ledger, then checks supplied salts/bytes. Set `AUDITOR_RPC_URL` to a separately operated reader to remove reliance on the application operator. The application server and its own RPC endpoint are not independent witnesses. Exit code 2 means failed or incomplete verification. A restarted ephemeral chain will correctly reject an old bundle.
 
+Private audit exports and generated screenshots remain local and are ignored by Git. Run the browser demonstration to generate `evaluation/demo-audit.json` for the current chain. The source handoff omits that private export. The checked-in paper/slides use reviewed synthetic examples.
+
 ## Four-validator Besu network
 
 The same Berlin-targeted Solidity artifact runs on the pinned `hyperledger/besu:26.10.1` image.
@@ -100,6 +104,8 @@ To serve the application against Besu, keep `DEPLOYMENT_FILE` set, use `STORE_DI
 | `evaluation/` | Measured results, raw transactions, audit sample and screenshots |
 
 ## Trust and implementation limits
+
+`.gitignore` excludes `.runtime/`, generated validator configuration/keys, environment files, credential containers, private exports, screenshots, caches and submission ZIPs. Keep real keys and private documents inside those local paths. Public Hardhat development identities in `lib/chain.mjs` and the browser are deliberate fixtures. Ignore rules do not remove files from earlier commits or detect every possible secret embedded in a source file; review staged changes before pushing.
 
 The workflow language is a fixed procurement task vocabulary with versioned threshold/review-mask templates; it is not arbitrary BPMN execution. Grants cover review stages only. Request revisions preserve the old history and require fresh approvals; they do not automatically cancel the old request. Dispute resolution is external.
 

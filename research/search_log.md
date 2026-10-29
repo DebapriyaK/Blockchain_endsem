@@ -1,4 +1,4 @@
-> **Completed revision, 27 October 2026:** The historical log below records the initial selection. The current set replaces original P7/P10 with the policy/provenance journal articles in literature_alignment.md. Both replacement full texts were inspected on 15 October. Current artifacts contain nine original studies and one review; only P4 remains abstract-only. Prior outputs are archived. No new database-wide search on 27 October is claimed.
+> **Completed revision, 27 October 2026:** The historical log below records the initial selection. The current set replaces original P7/P10 with the policy/provenance journal articles in literature_alignment.md. Both replacement full texts were inspected on 15 October. Current artifacts contain nine original studies and one review; only P4 remains abstract-only. The two replaced paper records remain in supplementary_papers.json; obsolete generated outputs were removed during final cleanup. No new database-wide search on 27 October is claimed.
 
 # Structured search and verification log
 

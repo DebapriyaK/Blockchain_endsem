@@ -9,7 +9,7 @@ Run `npm.cmd run dev`, open http://127.0.0.1:5173, and explain that the demo sig
 5. **Supplier:** attach synthetic fulfillment evidence or reference the quotation and declare fulfillment. Describe this as a signed claim.
 6. **Buyer:** accept or dispute. Completed/disputed are terminal.
 7. **Auditor:** verify provenance. Inspect the actor, principal, policy and evidence links; download a document and export the audit bundle.
-8. Run `node scripts/audit.mjs evaluation/demo-audit.json` against the matching live deployment. Explain why a separately operated RPC reader matters.
+8. Save the exported bundle locally (or run the browser demonstration to create `evaluation/demo-audit.json`), then run `node scripts/audit.mjs evaluation/demo-audit.json` against the matching live deployment. The private export is ignored by Git and omitted from the source archive. Explain why a separately operated RPC reader matters.
 
 For delegation, create a second request. As Manager, open Scoped delegation and grant the Delegate account manager-review authority with cap 50,000, approve/reject and 24 hours. As Delegate, create a child grant to Subdelegate with a smaller cap and **23 hours** (a full new 24 hours would exceed the parent's expiry). As Subdelegate, select that grant and approve. The actual actor differs from the effective manager principal. A separate request can demonstrate revoking the parent before the subdelegate acts; the attempted action fails without changing state.
 

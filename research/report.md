@@ -8,11 +8,11 @@ Initial source search: **15 October 2026**. Design and implementation revision: 
 
 The selected project is a bounded workflow engine demonstrated through enterprise procurement. It enforces sequential dependencies, amount-based conditional branches and a finance-and-technical ALL-required join. It records who acted, whose authority they used, which immutable policy and evidence versions applied, and which preceding decisions permitted the action.
 
-The six presentation modules are **User Portal, Workflow Management, Policy and Delegation, Blockchain Ledger, Evidence Management, and Provenance and Audit**. Workflow and policy guards execute in Solidity; the portal and API coordinate signed actions and private document access. [Simplified diagram](architecture.md).
+The six presentation modules are **User Portal, Workflow Management, Policy and Delegation, Blockchain Ledger, Evidence Management, and Provenance and Audit**. Workflow and policy guards execute in Solidity; the portal and API coordinate signed actions and private document access. [Layered architecture diagram](architecture.md).
 
 The implemented stack is Node 24, JavaScript ESM, Solidity 0.8.30 compiled for the Berlin EVM, Hardhat 3, viem, Express 5, React/Vite and Node's built-in SQLite. JavaScript ESM replaces the initially proposed TypeScript stack; runtime validation and contract/API/browser tests cover the implemented interfaces. SQLite is experimental in the installed Node 24.11.1 release. A four-validator Besu QBFT configuration supplies the permissioned-network target; measured network status belongs in the results, not in literature findings.
 
-The final selected literature contains **nine original journal research papers and one survey**. P7 now covers authorization constraints, separation of duties and policy integrity; P10 now covers PROV-inspired workflow provenance. The original specialized log-index paper and broad audit survey are retained as supplementary records, with the earlier package archived. P4 remains abstract-only. No paper is described as proving our exact implementation, parallel join or historical authority replay.
+The final selected literature contains **nine original journal research papers and one survey**. P7 now covers authorization constraints, separation of duties and policy integrity; P10 now covers PROV-inspired workflow provenance. The original specialized log-index paper and broad audit survey are retained as supplementary records. Superseded generated outputs have been removed. P4 remains abstract-only. No paper is described as proving our exact implementation, parallel join or historical authority replay.
 
 The contribution is an integration and evaluation of established methods: process constraints, attenuated delegated authority, temporal authorization, provenance relationships and shared ledger execution. It is conceptually substantial without claiming a novel consensus protocol or full BPMN compiler. Schedule and staffing are not assumed.
 
@@ -345,16 +345,35 @@ Public ledger metadata, addresses and commitments are visible to network partici
 ## 7. Architecture and tooling
 
 ```mermaid
-flowchart LR
- U[1. User Portal] --> W[2. Workflow Management]
- P[3. Policy and Delegation] --> W
- W --> L[4. Blockchain Ledger]
- U --> E[5. Evidence Management]
- L --> A[6. Provenance and Audit]
- E --> A
+flowchart TB
+ U["1. User Portal<br/>React interface and wallet signatures"]
+ subgraph OFF["Off-chain application services"]
+  E["5. Evidence Management<br/>Authenticated API, private bytes and salts"]
+  A["6. Provenance and Audit<br/>Historical replay, typed graph and verification"]
+ end
+ subgraph SC["Solidity contract: on-chain enforcement"]
+  W["2. Workflow Management<br/>Conditional branches and parallel ALL join"]
+  P["3. Policy and Delegation<br/>Roles, conflict checks and scoped two-hop grants"]
+  P --- W
+ end
+ L["4. Shared Blockchain Ledger<br/>Four Besu QBFT validators; Hardhat for development"]
+ U -->|Private files and signed login| E
+ U -->|Actor-signed actions and commitments| SC
+ U -->|Inspect and export| A
+ SC -->|Atomic state changes and events| L
+ L -->|Ordered ledger events| A
+ E -.->|Authorized bytes and salts| A
+ classDef portal fill:#f0f9f7,stroke:#166c69,color:#17324d
+ classDef chain fill:#eaf1fb,stroke:#255ba1,color:#17324d
+ classDef evidence fill:#fffbf2,stroke:#986016,color:#17324d
+ classDef audit fill:#f8f4fd,stroke:#694a91,color:#17324d
+ class U portal
+ class W,P,L chain
+ class E evidence
+ class A audit
 ```
 
-These are functional modules: workflow and policy enforcement are Solidity functions executed on the ledger. The API does not replace contract authorization. [SVG](architecture.svg), [PNG](architecture.png), [module explanation](architecture.md).
+These are functional modules: workflow and policy enforcement are Solidity functions executed on the ledger. The API does not replace contract authorization. [Editable SVG](architecture.svg), [PNG](architecture.png), [print PDF](architecture.pdf), [module explanation](architecture.md).
 
 | Module | Files / responsibilities |
 |---|---|

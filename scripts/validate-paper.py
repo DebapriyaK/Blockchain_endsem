@@ -45,8 +45,14 @@ for i,page in enumerate(pdf):
                 x0,y0,x1,y1=span['bbox']
                 if x0<25 or x1>page.rect.width-25 or y0<25 or y1>page.rect.height-10:outside.append({'page':i+1,'text':span['text']})
 assert not outside,outside
-pdf[0].get_pixmap(matrix=pymupdf.Matrix(1.3,1.3)).save(R/'paper/page-1.png')
-pdf[min(8,len(pdf)-1)].get_pixmap(matrix=pymupdf.Matrix(1.3,1.3)).save(R/'paper/page-results.png')
+# Keep optional inspection images in the ignored runtime directory.
+if '--preview' in sys.argv:
+    preview=R/'.runtime/paper-preview';preview.mkdir(parents=True,exist_ok=True)
+    pdf[0].get_pixmap(matrix=pymupdf.Matrix(1.3,1.3)).save(preview/'first-page.png')
+    for i,page in enumerate(pdf):
+        if 'Fig. 1.' in page.get_text():
+            page.get_pixmap(matrix=pymupdf.Matrix(1.5,1.5)).save(preview/'architecture-page.png')
+            break
 result={'ok':True,'pages':len(pdf),'journalPapers':10,'references':13,'citationOrder':'consecutive first appearance','authorPlaceholders':3,'wordColumns':1,'checks':['abstract/introduction/literature/methodology/results/discussion/conclusion/references','all ten literature papers cited','matching DOI records','measured test total','PDF text within page bounds','no empty pages or replacement glyphs','single-column DOCX']}
 (R/'evaluation/paper-validation.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result))

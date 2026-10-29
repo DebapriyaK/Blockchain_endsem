@@ -23,7 +23,6 @@ try {
       '<div style="font-size:8px;width:100%;text-align:center;font-family:Times New Roman"><span class="pageNumber"></span></div>',
     margin: { top: "19mm", bottom: "19mm", left: "18mm", right: "18mm" },
   });
-  await page.screenshot({ path: "paper/preview.png", fullPage: false });
   console.log("Printed paper/ieee_paper.pdf as a single-column manuscript.");
 } finally {
   await browser.close();

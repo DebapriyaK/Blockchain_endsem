@@ -28,7 +28,7 @@ const slides = [
   ],
   [
     "03 / SYSTEM ARCHITECTURE",
-    "Six modules, with clear responsibilities.",
+    "Signed actions. Verifiable history.",
     `<img class="architecture" src="../research/architecture.svg" alt="Six-module system architecture"/>`,
   ],
   [

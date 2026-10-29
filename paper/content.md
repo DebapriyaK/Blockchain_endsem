@@ -97,9 +97,9 @@ The adversarial cases include an unassigned caller, a requester attempting revie
 
 Fig. 1 presents six logical modules. The **User Portal** creates requests, signs actions, and displays tasks and audit results. **Workflow Management** enforces the finite task vocabulary and conditional/parallel transitions. **Policy and Delegation** manages membership, conflict checks, immutable policies, and scoped authority. The **Blockchain Ledger** commits atomic transitions and ordered events. **Evidence Management** retains private documents and salts with authenticated access. **Provenance and Audit** reconstructs typed relationships and verifies historical execution and content consistency.
 
-![Six functional modules of the implemented system.](../research/architecture.png)
+![Layered architecture with six modules, on-chain enforcement, private storage and audit paths.](../research/architecture.png)
 
-**Fig. 1.** Simplified functional architecture. Workflow and policy enforcement are Solidity functions executed on the ledger; their separate blocks identify responsibilities rather than off-chain authorization services.
+**Fig. 1.** Layered architecture of the six implemented modules. Workflow and policy enforcement share one Solidity contract boundary. The portal sends actor-signed actions to the ledger; the audit module combines historical replay with private evidence verification. Ordinary response/read paths are omitted for clarity.
 
 The implementation uses a React/Vite browser application, viem wallet transactions, Express, and Node's SQLite API. Private files reside outside the static web root. The API authenticates externally owned wallets using a stored EIP-4361 challenge with domain, URI, chain, nonce, and expiry [11]. User actions remain individually signed; the backend does not substitute one shared signing identity. Public local-development signers are clearly marked as synthetic fixtures.
 
