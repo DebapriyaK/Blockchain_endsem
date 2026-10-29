@@ -1,0 +1,9 @@
+# One-column IEEE-style academic paper
+
+Open **ieee_paper.pdf** for the finished reading copy or **ieee_paper.docx** to edit author details and text. The three author blocks are intentional placeholders, as requested. `ieee_paper.md` is the generated text; `content.md` is its editable content source with measured-result fields. `ieee_paper.tex` uses the official IEEEtran one-column journal class option for LaTeX/Overleaf.
+
+The paper includes abstract, index terms, introduction, a review of ten journal papers, problem definition, architecture, methodology, experimental design, measured results, discussion/threats to validity, conclusion/future work, acknowledgment, data/code availability, and numbered references. References [1]–[10] are the reviewed journal articles; [11]–[13] are supplementary technical standards/documentation. Introduction and literature sections contain numbered in-text citations. Citations are numbered in order of first appearance.
+
+Formatting follows the [one-column IEEE journal template](https://www.overleaf.com/latex/templates/one-column-ieee-journal-article/ykctxqgxptrs), linked from [IEEE's official Overleaf template catalog](https://www.overleaf.com/org/ieee). It uses a centered title and author blocks, Times text, one body column, Roman-numbered sections/tables, figure captions and square-bracket references. This is an academic IEEE-style report, not a claim of publication or acceptance. Individual IEEE venues have their own submission requirements.
+
+Regenerate with `npm.cmd run paper` after producing the evaluation artifacts. The PDF is rendered from the one-column HTML; the editable DOCX and IEEEtran LaTeX source are generated from the same document structure. The local LaTeX source is supplied for independent compilation; the PDF renderer does not require a TeX installation. Original literature metadata and BibTeX remain in ../research/.

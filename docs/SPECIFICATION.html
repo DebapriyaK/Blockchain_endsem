@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tracework · docs/SPECIFICATION.md</title><style>body{margin:50px auto;padding:0 35px;max-width:1500px;font:15px/1.75 'Segoe UI',Arial,sans-serif;color:#2c413c;background:#fff}h1,h2,h3{color:#164e43;line-height:1.3}h1{font-size:35px;border-bottom:2px solid #cbded4;padding-bottom:22px}h2{font-size:26px;margin-top:50px}h3{font-size:20px;margin-top:35px}a{color:#216957;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.6;margin:25px 0;table-layout:fixed}th,td{border:1px solid #d7e1da;text-align:left;vertical-align:top;padding:10px;overflow-wrap:anywhere}th{background:#edf4ed;color:#245b4c}tr:nth-child(even){background:#fafcf9}pre{background:#f0f5ef;padding:16px;border-radius:5px;white-space:pre-wrap;font-size:12px}code{font-family:Consolas,monospace;font-size:.9em}blockquote{border-left:3px solid #9bbba7;margin-left:0;padding-left:18px;color:#70816c}.diagram{width:100%;max-height:660px}.flow{border:1px solid #adc7b7;padding:25px;background:#eff6eb;color:#396d4e;border-radius:6px}nav{font-size:12px;letter-spacing:2px;color:#91a28c}img{max-width:100%}@page{size:A4 landscape;margin:16mm 13mm}@media print{body{margin:0;padding:0;font-size:10px;line-height:1.6}h1{font-size:25px}h2{font-size:19px;break-after:avoid}h3{font-size:14px;break-after:avoid}table{font-size:8px;margin:12px 0}th,td{padding:6px}tr{break-inside:avoid}a{text-decoration:none}.diagram{max-height:430px}nav{display:none}}</style></head><body><nav>TRACEWORK / ACADEMIC PROJECT / 27 OCTOBER 2026</nav><h1>Implementation specification</h1>
+<p>The delivered engine interprets a fixed vocabulary of procurement tasks. Immutable policy versions select an amount threshold and a two-bit extra-review mask. This is a bounded template interpreter, not a general graph editor or BPMN compiler.</p>
+<h2>States and transitions</h2>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Allowed next action</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 Manager review</td>
+<td>Assigned manager or valid delegate approves/rejects</td>
+<td>Approved: 2 if extra reviews selected, otherwise 3; rejected: 7</td>
+</tr>
+<tr>
+<td>2 Parallel review</td>
+<td>Selected finance/technical stage, once each</td>
+<td>Rejected: 7; approved: set its bit; 3 only when mask equals required mask</td>
+</tr>
+<tr>
+<td>3 Authorized</td>
+<td>Assigned procurement confirms order</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4 Ordered</td>
+<td>Assigned supplier confirms fulfillment</td>
+<td>5</td>
+</tr>
+<tr>
+<td>5 Fulfillment declared</td>
+<td>Assigned buyer accepts/disputes</td>
+<td>6 / 8</td>
+</tr>
+<tr>
+<td>6 Completed, 7 Rejected, 8 Disputed</td>
+<td>None</td>
+<td>Terminal</td>
+</tr>
+</tbody></table>
+<p>Task numbers match role bit positions: manager 1, finance 2, technical 3, procurement 4, supplier 5, buyer 6. Requester is bit 0; auditor is bit 7. Role masks combine bits. The administrator is the immutable deployer, a separate contract privilege. Buyer organization is 1; supplier organization is 2. Amounts are integer INR, with no payment functionality.</p>
+<p>At submission, eligible assigned actors and exact evidence commitment are frozen with the active policy. Required reviews are <code>amount &gt; threshold ? extraReviews : 0</code>, where finance=1 and technical=2. A revision is a new request with <code>previousVersion</code> pointing to an earlier request owned by the same requester. Earlier approvals do not transfer. A revision does not cancel the earlier request automatically.</p>
+<h2>Identity and conflicts</h2>
+<p>Enrollment requires a nonzero wallet, organization and person commitment. A person commitment maps to one wallet; changing a wallet&#39;s person identity is forbidden. Administrators remain responsible for verifying that two invented commitments do not represent the same real person. Any membership update increments the epoch, including a role change with the same role mask.</p>
+<p>The requester cannot be assigned as manager, finance or technical reviewer, cannot receive review delegation, and cannot review directly or as effective principal. Manager and finance assignments must differ. Finance approval checks both its actor/principal against the earlier manager actor/principal. Technical review is independently required but no additional manager/technical or finance/technical conflict is imposed in this version. Explain this exact conflict matrix rather than claiming universal separation of every duty.</p>
+<p>Assigned principals must have the appropriate current role and organization. A delegate must be an active member of the same organization; the grant supplies its scoped review authority. Current eligibility affects new actions, while historical event replay uses membership and grants as they existed before each committed action.</p>
+<h2>Delegation semantics</h2>
+<p>Grants contain ID, request, parent, root principal, issuer, delegate, stage, action mask, amount cap, expiry, principal epoch, depth and revocation status. Only manager/finance/technical stages are delegable. Approve=1, reject=2. Direct grants are issued by the assigned eligible principal. A child is issued by the parent&#39;s delegate, with the same request, principal and stage, a subset of actions, no higher cap, and no later expiry. The cap must still cover the request amount. Depth is at most two. Self/cyclic delegation and requester delegates fail.</p>
+<p>On use, every ancestor must be unrevoked, unexpired, tied to the principal&#39;s current epoch, and have active issuer/delegate membership in the principal&#39;s organization. The root principal retains the stage role. The leaf caller must equal the granted delegate. Revocation is allowed to principal, issuer or contract administrator and invalidates future descendant use. Earlier valid decisions remain in history. Principal epoch changes invalidate existing grants permanently; this version does not pin separate delegate epochs.</p>
+<h2>Ledger and commitment formats</h2>
+<p>The Action event records request ID, sequence, prior head, new head, operation ID, task kind, actor, effective principal, grant ID, principal epoch, timestamp and ABI payload. Submission payload is <code>(Submission, uint32 policyVersion, uint8 requiredMask)</code>; decision payload is <code>(bool approved, bytes32 evidence, bytes32 reason, uint8 resultingState, uint8 approvedMask)</code>.</p>
+<p><code>head = keccak256(abi.encode(requestId, sequence, priorHead, operationId, kind, actor, principal, grantId, epoch, timestamp, keccak256(payload)))</code>.</p>
+<p>All IDs/commitments are bytes32. The initial head is zero. Operation IDs are unique across the deployment. Actions require the expected current sequence. State changes and emitted records are atomic. Concurrent human reviews still commit in ledger order; stale signed contexts must be refreshed and explicitly signed again.</p>
+<p>Private evidence/reasons commit as <code>SHA-256(random32ByteSalt || exactBytes)</code>. Salts and bytes remain in restricted storage. Never substitute standardized SHA3-256 for Ethereum Keccak-256. Byte normalization changes the commitment. Nonzero commitments may still point to unavailable content; storage availability is outside contract execution.</p>
+<h2>API and storage</h2>
+<p>The Express API binds to 127.0.0.1. Signed login uses an EIP-4361 message containing expected domain, URI, chain, address, one-use nonce and five-minute expiry. Verification uses the exact server-stored message and recovered EOA identity. Sessions are hashed server-side, expire after eight hours, and use HttpOnly/SameSite=Strict cookies; HTTPS origins add Secure. Current on-chain membership is rechecked on authenticated requests. Contract-wallet authentication is outside scope.</p>
+<p>Uploads accept text, JSON, PDF, PNG or JPEG and contain at most 2 MiB. Bodies are capped; documents are served as attachments with no MIME sniffing. Names are metadata only; filenames on disk are digest-derived, outside the public web root. An uploader can access their staged evidence. Request participants, delegated identities and auditors have application-level access; public ledger metadata remains visible to validators. Backup SQLite, evidence files and salts together. The application does not provide encrypted-at-rest storage or a production retention scheduler.</p>
+<p>SQLite holds sessions, staged evidence metadata, a derived request projection and checkpoint. The projection is rebuilt from the ledger on refresh. It is replaceable, not an authority source. Staged documents remain if a transaction is rejected; operator retention/cleanup is a documented follow-up responsibility, not an automatic deletion routine.</p>
+<h2>Provenance and verifier</h2>
+<p>Node categories are agents, action activities and request/evidence/policy/authority entities. Links include actedBy, effectivePrincipal, actsOn, underPolicy, supportedBy, statedReason, authorizedBy, derivedFrom, revisionOf, previous and dependsOn. The graph is PROV-inspired, with project-specific authority links. The complete typed graph is not claimed to be a DAG or a fully conformant PROV serialization.</p>
+<p>The interpreter processes ordered events from the expected contract/start block, checks the deployment run and genesis, reconstructs historical memberships/policies/grants, verifies actor authority and task dependencies, recomputes sequence/head, and compares replay with state at the checkpoint block. Log retrieval uses bounded block pages and divides them further when a reader enforces a smaller range limit. Ledger reads return only successful committed events. It distinguishes verified, mismatched and unavailable supplied content.</p>
+<p>The standalone CLI reads its own configured deployment identity and ledger, verifies the supplied checkpoint and complete event history, then checks all required evidence bytes/salts. Exported history alone is not self-authenticating. Set an independently operated reader or explicitly trust a separately established checkpoint. A malicious application operator controlling the only RPC endpoint can substitute a whole apparent history.</p>
+<h2>Deliberate boundaries</h2>
+<p>No tokens, fund transfers, AI, IPFS, arbitrary executable workflow policies, loops, full BPMN compilation, code upgrades, automatic physical-delivery proof or dispute resolution. The UI uses seeded assignments; the contract submission API accepts any eligible assignments consistent with the conflict rules. The functional and network tests characterize an academic implementation. See measured evidence and limits in evaluation/RESULTS.md.</p>
+</body></html>

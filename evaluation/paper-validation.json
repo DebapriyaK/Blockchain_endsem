@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "pages": 12,
+  "journalPapers": 10,
+  "references": 13,
+  "citationOrder": "consecutive first appearance",
+  "authorPlaceholders": 3,
+  "wordColumns": 1,
+  "checks": [
+    "abstract/introduction/literature/methodology/results/discussion/conclusion/references",
+    "all ten literature papers cited",
+    "matching DOI records",
+    "measured test total",
+    "PDF text within page bounds",
+    "no empty pages or replacement glyphs",
+    "single-column DOCX"
+  ]
+}

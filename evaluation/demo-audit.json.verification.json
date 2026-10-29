@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "ledgerVerified": true,
+  "evidence": [
+    {
+      "commitment": "0xfc404dddc55af381b19e4c1eb7a3f45812d8d9c45727afae7701b8cb73efac69",
+      "status": "verified"
+    },
+    {
+      "commitment": "0xa58fdcc850e793839862eda78433e806b76214adee4816cfc1f40b9abb3035e0",
+      "status": "verified"
+    },
+    {
+      "commitment": "0xd81da7b7aa520d083264cb8d22e4c7be287be59162ca778469dd503c8b6fc7de",
+      "status": "verified"
+    },
+    {
+      "commitment": "0x8e6a3031897564a1bc205220a2f59d56c00f8d41025df4ec9f38a9ea1ca83a66",
+      "status": "verified"
+    },
+    {
+      "commitment": "0xa9ede3c5d4996f0330bf58f37de584ca742fc72f50f7a6c90b7edf2b38ea278e",
+      "status": "verified"
+    },
+    {
+      "commitment": "0xe1efade7b05a0e833c1e5ce2fae6145e4d41d47cdc5ecc9a316c4da2559b753d",
+      "status": "verified"
+    },
+    {
+      "commitment": "0x0ddecedc565a2828b68584fb72fd47c0fd1fc61f41662325b9829c366756c8fc",
+      "status": "verified"
+    }
+  ],
+  "requestId": "0xe4f0003e1e4a3a5d60bdf0e698469fc15859d0b5c7f19f987b74355ee6aa5887",
+  "checkpoint": {
+    "blockNumber": "33",
+    "blockHash": "0xab9b3f19a88a07e5473b8de61ae70c921edab0e2c2332d85356c67fd60be98b3",
+    "runId": "0x7bdb3dbe49663df64b4b1b2abe7b806c71da0ee15907cb29f46447bf3e960e1e",
+    "address": "0x0dcd1bf9a1b36ce34237eeafef220932846bcd82",
+    "genesisHash": "0x98a22496c1fd384e4120faae8486bac390410a4081d1d3279024a0fdb5bc4b4a"
+  },
+  "trust": "Read from configured RPC. Use an independently operated reader to remove reliance on the application operator."
+}

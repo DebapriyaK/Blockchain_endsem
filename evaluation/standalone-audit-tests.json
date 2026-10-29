@@ -1,0 +1,37 @@
+[
+  {
+    "name": "valid",
+    "expectedExit": 0,
+    "actualExit": 0,
+    "passed": true,
+    "output": "{\"ok\":true,\"ledgerVerified\":true,\"evidence\":[{\"commitment\":\"0x89359d2375a9899d4b7416c3e236abb87123e3be7e8d275406448d1ac1ac1df6\",\"status\":\"verified\"},{\"commitment\":\"0xdcc4dafe15583aa565dcbdb74e63d64d0522858d1e8ae18a3c1a803fcc1cb55d\",\"status\":\"verified\"},{\"commitment\":\"0x59448a08115db9faf7fa18879e0d4b3507ef0a819505fcd0722dccc524c90114\",\"status\":\"verified\"},{\"commitment\":\"0x06ab1f9a0f185684d35731f18daeba5be9314ca7812ddd96a76694453494e258\",\"status\":\"verified\"},{\"commitment\":\"0x6017005c668d9ffc720561f91837f2ba125294bf335d49976f9314eacac3ada5\",\"status\":\"verified\"},{\"commitment\":\"0x322f9e7527860d271cb1b39406752e99dfdc710fc9cbd0b0ac303696210a0739\",\"status\":\"verified\"},{\"commitment\":\"0x15e4c4718ff28d914e9800695abdadfd5384fc1e54a925a2929d715ffc651a0f\",\"status\":\"verified\"}],\"requestId\":\"0xf2883b90a7b7e3d40e84fd4f66e24b0b0a4720b19cec830d0a2cafabf281950d\",\"checkpoint\":{\"blockNumber\":\"34\",\"blockHash\":\"0x767e70597e6235c13512eccb251e2c7c4928af3092d1851e2a437b2874e1fad5\",\"runId\":\"0x7cf4421c00e3096d7804fdb9030a08a7156d2f33dc884e6180420f063aef09d1\",\"address\":\"0x5fbdb2315678afecb367f032d93f642f64180aa3\",\"genesisHash\":\"0x134688d460b66e289398f7c4cc60511dbb6e071c12ea9d420bb0d4bfcd42a903\"},\"trust\":\"Read from configured RPC. Use an independently operated reader to remove reliance on the application operator.\"}"
+  },
+  {
+    "name": "changed-evidence",
+    "expectedExit": 2,
+    "actualExit": 2,
+    "passed": true,
+    "output": "{\"ok\":false,\"ledgerVerified\":true,\"evidence\":[{\"commitment\":\"0x89359d2375a9899d4b7416c3e236abb87123e3be7e8d275406448d1ac1ac1df6\",\"status\":\"mismatched\"},{\"commitment\":\"0xdcc4dafe15583aa565dcbdb74e63d64d0522858d1e8ae18a3c1a803fcc1cb55d\",\"status\":\"verified\"},{\"commitment\":\"0x59448a08115db9faf7fa18879e0d4b3507ef0a819505fcd0722dccc524c90114\",\"status\":\"verified\"},{\"commitment\":\"0x06ab1f9a0f185684d35731f18daeba5be9314ca7812ddd96a76694453494e258\",\"status\":\"verified\"},{\"commitment\":\"0x6017005c668d9ffc720561f91837f2ba125294bf335d49976f9314eacac3ada5\",\"status\":\"verified\"},{\"commitment\":\"0x322f9e7527860d271cb1b39406752e99dfdc710fc9cbd0b0ac303696210a0739\",\"status\":\"verified\"},{\"commitment\":\"0x15e4c4718ff28d914e9800695abdadfd5384fc1e54a925a2929d715ffc651a0f\",\"status\":\"verified\"}],\"requestId\":\"0xf2883b90a7b7e3d40e84fd4f66e24b0b0a4720b19cec830d0a2cafabf281950d\",\"checkpoint\":{\"blockNumber\":\"34\",\"blockHash\":\"0x767e70597e6235c13512eccb251e2c7c4928af3092d1851e2a437b2874e1fad5\",\"runId\":\"0x7cf4421c00e3096d7804fdb9030a08a7156d2f33dc884e6180420f063aef09d1\",\"address\":\"0x5fbdb2315678afecb367f032d93f642f64180aa3\",\"genesisHash\":\"0x134688d460b66e289398f7c4cc60511dbb6e071c12ea9d420bb0d4bfcd42a903\"},\"trust\":\"Read from configured RPC. Use an independently operated reader to remove reliance on the application operator.\"}"
+  },
+  {
+    "name": "missing-evidence",
+    "expectedExit": 2,
+    "actualExit": 2,
+    "passed": true,
+    "output": "{\"ok\":false,\"ledgerVerified\":true,\"evidence\":[{\"commitment\":\"0x89359d2375a9899d4b7416c3e236abb87123e3be7e8d275406448d1ac1ac1df6\",\"status\":\"unavailable\"},{\"commitment\":\"0xdcc4dafe15583aa565dcbdb74e63d64d0522858d1e8ae18a3c1a803fcc1cb55d\",\"status\":\"verified\"},{\"commitment\":\"0x59448a08115db9faf7fa18879e0d4b3507ef0a819505fcd0722dccc524c90114\",\"status\":\"verified\"},{\"commitment\":\"0x06ab1f9a0f185684d35731f18daeba5be9314ca7812ddd96a76694453494e258\",\"status\":\"verified\"},{\"commitment\":\"0x6017005c668d9ffc720561f91837f2ba125294bf335d49976f9314eacac3ada5\",\"status\":\"verified\"},{\"commitment\":\"0x322f9e7527860d271cb1b39406752e99dfdc710fc9cbd0b0ac303696210a0739\",\"status\":\"verified\"},{\"commitment\":\"0x15e4c4718ff28d914e9800695abdadfd5384fc1e54a925a2929d715ffc651a0f\",\"status\":\"verified\"}],\"requestId\":\"0xf2883b90a7b7e3d40e84fd4f66e24b0b0a4720b19cec830d0a2cafabf281950d\",\"checkpoint\":{\"blockNumber\":\"34\",\"blockHash\":\"0x767e70597e6235c13512eccb251e2c7c4928af3092d1851e2a437b2874e1fad5\",\"runId\":\"0x7cf4421c00e3096d7804fdb9030a08a7156d2f33dc884e6180420f063aef09d1\",\"address\":\"0x5fbdb2315678afecb367f032d93f642f64180aa3\",\"genesisHash\":\"0x134688d460b66e289398f7c4cc60511dbb6e071c12ea9d420bb0d4bfcd42a903\"},\"trust\":\"Read from configured RPC. Use an independently operated reader to remove reliance on the application operator.\"}"
+  },
+  {
+    "name": "omitted-event",
+    "expectedExit": 2,
+    "actualExit": 2,
+    "passed": true,
+    "output": "Audit failed: Exported event history was omitted, reordered or altered"
+  },
+  {
+    "name": "changed-checkpoint",
+    "expectedExit": 2,
+    "actualExit": 2,
+    "passed": true,
+    "output": "Audit failed: Checkpoint does not match configured ledger"
+  }
+]

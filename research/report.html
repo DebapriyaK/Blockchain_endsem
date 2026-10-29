@@ -1,0 +1,1087 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tracework · research/report.md</title><style>body{margin:50px auto;padding:0 35px;max-width:1500px;font:15px/1.75 'Segoe UI',Arial,sans-serif;color:#2c413c;background:#fff}h1,h2,h3{color:#164e43;line-height:1.3}h1{font-size:35px;border-bottom:2px solid #cbded4;padding-bottom:22px}h2{font-size:26px;margin-top:50px}h3{font-size:20px;margin-top:35px}a{color:#216957;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.6;margin:25px 0;table-layout:fixed}th,td{border:1px solid #d7e1da;text-align:left;vertical-align:top;padding:10px;overflow-wrap:anywhere}th{background:#edf4ed;color:#245b4c}tr:nth-child(even){background:#fafcf9}pre{background:#f0f5ef;padding:16px;border-radius:5px;white-space:pre-wrap;font-size:12px}code{font-family:Consolas,monospace;font-size:.9em}blockquote{border-left:3px solid #9bbba7;margin-left:0;padding-left:18px;color:#70816c}.diagram{width:100%;max-height:660px}.flow{border:1px solid #adc7b7;padding:25px;background:#eff6eb;color:#396d4e;border-radius:6px}nav{font-size:12px;letter-spacing:2px;color:#91a28c}img{max-width:100%}@page{size:A4 landscape;margin:16mm 13mm}@media print{body{margin:0;padding:0;font-size:10px;line-height:1.6}h1{font-size:25px}h2{font-size:19px;break-after:avoid}h3{font-size:14px;break-after:avoid}table{font-size:8px;margin:12px 0}th,td{padding:6px}tr{break-inside:avoid}a{text-decoration:none}.diagram{max-height:430px}nav{display:none}}</style></head><body><nav>TRACEWORK / ACADEMIC PROJECT / 27 OCTOBER 2026</nav><h1>Policy-Driven Enterprise Workflow Accountability and Decision Provenance on a Permissioned Blockchain</h1>
+<p><strong>Finished one-column IEEE-style paper:</strong> <a href="../paper/ieee_paper.pdf">PDF</a> · <a href="../paper/ieee_paper.docx">editable Word</a> · <a href="../paper/ieee_paper.md">manuscript text</a>. The report below is the expanded literature and project-design companion. Final verification is documented in <a href="../docs/VERIFICATION.md">corrections and tests</a>.</p>
+<p>Initial source search: <strong>15 October 2026</strong>. Design and implementation revision: <strong>27 October 2026</strong>. This is a structured survey and practical academic project report. Measured results and exact runtime versions are maintained in <a href="../evaluation/RESULTS.md">evaluation results</a>.</p>
+<h2>Executive recommendation</h2>
+<p>The selected project is a bounded workflow engine demonstrated through enterprise procurement. It enforces sequential dependencies, amount-based conditional branches and a finance-and-technical ALL-required join. It records who acted, whose authority they used, which immutable policy and evidence versions applied, and which preceding decisions permitted the action.</p>
+<p>The six presentation modules are <strong>User Portal, Workflow Management, Policy and Delegation, Blockchain Ledger, Evidence Management, and Provenance and Audit</strong>. Workflow and policy guards execute in Solidity; the portal and API coordinate signed actions and private document access. <a href="architecture.md">Simplified diagram</a>.</p>
+<p>The implemented stack is Node 24, JavaScript ESM, Solidity 0.8.30 compiled for the Berlin EVM, Hardhat 3, viem, Express 5, React/Vite and Node&#39;s built-in SQLite. JavaScript ESM replaces the initially proposed TypeScript stack; runtime validation and contract/API/browser tests cover the implemented interfaces. SQLite is experimental in the installed Node 24.11.1 release. A four-validator Besu QBFT configuration supplies the permissioned-network target; measured network status belongs in the results, not in literature findings.</p>
+<p>The final selected literature contains <strong>nine original journal research papers and one survey</strong>. P7 now covers authorization constraints, separation of duties and policy integrity; P10 now covers PROV-inspired workflow provenance. The original specialized log-index paper and broad audit survey are retained as supplementary records, with the earlier package archived. P4 remains abstract-only. No paper is described as proving our exact implementation, parallel join or historical authority replay.</p>
+<p>The contribution is an integration and evaluation of established methods: process constraints, attenuated delegated authority, temporal authorization, provenance relationships and shared ledger execution. It is conceptually substantial without claiming a novel consensus protocol or full BPMN compiler. Schedule and staffing are not assumed.</p>
+<p>Key limits: enrollment binds people to keys; ledger consensus does not prove documents truthful or goods delivered; private files require retention and backups; validators can read public metadata. A centralized signed log remains a credible alternative when one administrator is trusted. Independently controlled validator operators are required for organizational decentralization; processes on one host do not establish that trust separation.</p>
+<h2>1. Field orientation and search method</h2>
+<p>An enterprise workflow defines who may perform an action and when: submit a request, review it, approve or reject it, and complete the resulting task. Blockchain research applies contracts to those rules and uses ledger records to make execution inspectable. Process-provenance work asks how actions connect; access-control work asks under whose authority an action occurred; hybrid-storage work asks how evidence can be checked without replicating entire documents. These overlap but do not automatically produce a complete explanation of a decision. <a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a>, <a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a>, <a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a>, <a href="https://doi.org/10.1145/3718082">P9</a>.</p>
+<p>Here, <strong>decision provenance</strong> means an inspectable link among an outcome, recorded reason, evidence commitments, actor, applicable authority, policy version, and preceding events. This is the project’s operational definition. Recording the reason documents what the actor stated; it does not establish their actual motives or the reason’s correctness.</p>
+<h3>Search procedure</h3>
+<p>This is a <strong>structured literature survey</strong>, not a claimed systematic review. Live web search located publisher/DOI records, then accessible publisher text and lawful author-hosted copies were inspected. Sources reached included ScienceDirect/Elsevier, Springer Nature’s current journal hosting, Emerald, IEEE Xplore, ACM Digital Library, MDPI, Frontiers, institutional author records, and author-posted manuscripts. DBLP helped cross-check metadata. There was no authenticated Scopus or Web of Science database search. The search is selective and not exhaustive.</p>
+<p>The preferred window was <strong>2022–2026 inclusive</strong>, the five most recent publication years including the current partial year. The final set lies entirely in <strong>2024–2026</strong>: <strong>five 2024, two 2025, and three 2026 papers</strong>. No older foundational paper was needed to satisfy the ten-paper requirement.</p>
+<p>Actual search combinations included:</p>
+<ul>
+<li><code>blockchain business process management workflow journal 2024 2025 smart contracts</code></li>
+<li><code>blockchain decision provenance workflow accountability journal 2023 2024</code></li>
+<li><code>blockchain delegation access control enterprise workflow journal 2025</code></li>
+<li><code>blockchain business process workflow 2026 journal provenance</code></li>
+<li><code>blockchain data provenance framework journal 2024 2025 permissioned audit trail</code></li>
+<li><code>blockchain BPMN smart contract workflow journal 2025 2026 verification full text</code></li>
+<li>Exact-title searches plus <code>pdf</code>, <code>authors</code>, <code>consensus</code>, and DOI identifiers to verify candidates and locate full text.</li>
+</ul>
+<p>Inclusion required a distinct journal article, a verifiable publisher/DOI publication record, relevance to workflow/accountability or a clearly transferable technique, and a defensible account of access. Excluded material included conference proceedings, preprints as substitutes for journal articles, theses, blogs, patents, unverified venues, irrelevant token/market studies, and duplicates. No journal quartiles or impact factors are claimed.</p>
+<p>There are <strong>nine original research articles and one survey/review</strong>. <strong>P1–P4 directly address process/workflow techniques; P5–P8 contribute transferable delegation, evidence-custody, authorization-policy, and integrity-verification techniques; P9 provides architecture context and P10 provides provenance modeling.</strong> The subject area was transparently broadened beyond purchase approvals because a title-exact collection would miss useful established techniques. This is not evidence that enterprise decision provenance is an untouched research gap.</p>
+<h3>Access and selection cautions</h3>
+<p>“Full text reviewed” means the available article/manuscript’s relevant methods, evaluation, and discussion sections were inspected; it does not mean independent reproduction. P5 and P9 used indexed publisher full-text sections when direct retrieval failed. P1 used an author-posted manuscript, whose differences from the final article were not exhaustively checked. P4 is abstract-only. Replacement P7 and P10 were reviewed in publisher full text, including relevant methods and limitations. No selected article is metadata-only.</p>
+<p>Two version issues matter: P4 was first online in 2023 but appears in a 2024 issue; P1 and P5 have 2025 DOI suffixes but 2026 final issues. P9’s early arXiv author list differs from the final ACM author list; this package follows the journal record. Full details and excluded candidates are in <a href="search_log.md">search_log.md</a>.</p>
+<p>The comparison is split into linked tables for readability. Together they contain every requested comparison field; <a href="literature_comparison.csv">literature_comparison.csv</a> has one complete row per paper. “Not reported” means the reviewed material did not provide the item; “not verified” means access or extraction was insufficient to establish it. Neither label proves the original paper lacks that feature.</p>
+<h2>2. Ten-paper comparison matrix</h2>
+<h3>2.1 Bibliographic identity and access</h3>
+<table>
+<thead>
+<tr>
+<th>Ref / type</th>
+<th>Exact title</th>
+<th>Authors</th>
+<th>Year / journal</th>
+<th>DOI / publisher</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a> / research</td>
+<td>Cascaded and upgradable smart contracts for blockchain-aided construction business process management</td>
+<td>Xuling Ye; Xingyu Tao; Jack C. P. Cheng; Markus König</td>
+<td>Automation in Construction 182, 106695 (2026)</td>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">10.1016/j.autcon.2025.106695</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0926580525007356">publisher</a></td>
+<td>Full text: author manuscript</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a> / research</td>
+<td>Research on Smart Contract Verification and Generation Method Based on BPMN</td>
+<td>Jun Jin; Le Yan; Yidan Zou; Jie Li; Zhen Yu</td>
+<td>Mathematics 12(14), 2158 (2024)</td>
+<td><a href="https://doi.org/10.3390/math12142158">10.3390/math12142158</a>; <a href="https://www.mdpi.com/2227-7390/12/14/2158">publisher</a></td>
+<td>Full text: publisher PDF</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a> / research</td>
+<td>A process-aware framework to support Process Mining from blockchain applications</td>
+<td>Fouzia Alzhrani; Kawther Saeedi; Liping Zhao</td>
+<td>Journal of King Saud University - Computer and Information Sciences 36(2), 101956 (2024)</td>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">10.1016/j.jksuci.2024.101956</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1319157824000454">publisher</a></td>
+<td>Full text: publisher HTML; extraction caveat</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a> / research</td>
+<td>ProcessChain: a blockchain-based framework for privacy preserving cross-organizational business process mining from distributed event logs</td>
+<td>Sandeep Kumar Singh; Mamata Jenamani</td>
+<td>Business Process Management Journal 30(1), 239–269 (2024)</td>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">10.1108/BPMJ-11-2022-0558</a>; <a href="https://doi.org/10.1108/BPMJ-11-2022-0558">publisher</a></td>
+<td>Abstract only; paywalled</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a> / research</td>
+<td>Zero trust-driven access control delegation using blockchain</td>
+<td>Rahma Mukta; Shantanu Pal; Kowshik Chowdhury; Michael Hitchens; Hye-young Paik; Salil S. Kanhere</td>
+<td>Blockchain: Research and Applications 7(1), 100319 (2026)</td>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">10.1016/j.bcra.2025.100319</a>; <a href="https://www.sciencedirect.com/science/article/pii/S2096720925000466">publisher</a></td>
+<td>Full text: indexed publisher sections</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a> / research</td>
+<td>BBS: A secure and autonomous blockchain-based big-data sharing system</td>
+<td>Shan Wang; Ming Yang; Shan Jiang; Fei Chen; Yue Zhang; Xinwen Fu</td>
+<td>Journal of Systems Architecture 150, 103133 (2024)</td>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">10.1016/j.sysarc.2024.103133</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1383762124000705">publisher</a></td>
+<td>Full text: author-hosted PDF</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a> / research</td>
+<td>Enforcing authorization policy in body area networks: a blockchain and smart contract-based approach for integrity assurance</td>
+<td>Ramadan Abdunabi; Md Al Amin; Rejina Basnet</td>
+<td>International Journal of Information Security 25, article 132 (2026)</td>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">10.1007/s10207-026-01300-7</a>; <a href="https://link.springer.com/article/10.1007/s10207-026-01300-7">publisher</a></td>
+<td>Full text: publisher PDF</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a> / research</td>
+<td>BEATS: Practical Audit Trail in Blockchain Systems</td>
+<td>Bilal Alagha; Ilker Ozcelik</td>
+<td>IEEE Access 13, 109657–109669 (2025)</td>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">10.1109/ACCESS.2025.3582722</a>; <a href="https://ieeexplore.ieee.org/document/11048856/">publisher</a></td>
+<td>Full text: author-posted licensed article</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a> / review</td>
+<td>Blockchain-Empowered Trustworthy Data Sharing: Fundamentals, Applications, and Challenges</td>
+<td>Thanh Linh Nguyen; Lam Nguyen; Thong Hoang; Dilum Bandara; Qin Wang; Qinghua Lu; Xiwei Xu; Liming Zhu; Shiping Chen</td>
+<td>ACM Computing Surveys 57(8), article 195, 1–36 (2025)</td>
+<td><a href="https://doi.org/10.1145/3718082">10.1145/3718082</a>; <a href="https://dl.acm.org/doi/10.1145/3718082">publisher</a></td>
+<td>Full text: indexed publisher sections</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a> / research</td>
+<td>Managing Provenance Data in Knowledge Graph Management Platforms</td>
+<td>Erik Kleinsteuber; Tarek Al Mustafa; Franziska Zander; Birgitta König-Ries; Samira Babalou</td>
+<td>Datenbank-Spektrum 24, 43–52 (2024)</td>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">10.1007/s13222-023-00463-0</a>; <a href="https://link.springer.com/article/10.1007/s13222-023-00463-0">publisher</a></td>
+<td>Full text: publisher PDF</td>
+</tr>
+</tbody></table>
+<h3>2.2 Problem, method and blockchain</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Problem / setting</th>
+<th>Method / architecture</th>
+<th>Platform</th>
+<th>Consensus</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a></td>
+<td>Interdependent construction tasks and changing process logic.</td>
+<td>SC-CBPM with cascaded and upgradable contracts.</td>
+<td>Ethereum Goerli and Sepolia in the reviewed manuscript.</td>
+<td>Specific consensus configuration not reported in reviewed implementation text; do not infer it from the network names.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a></td>
+<td>Alignment between business requirements and contract logic; bank loan assessment.</td>
+<td>BPMN-to-Prolog checks followed by Go code generation.</td>
+<td>Go contract output; deployed blockchain platform not reported.</td>
+<td>Not reported.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a></td>
+<td>Finding business-relevant event traces in EVM applications.</td>
+<td>Process Awareness Recognizer plus Extractor/Decoder/Formatter; BELA tool.</td>
+<td>EVM application data; evaluated application collection spans multiple platforms.</td>
+<td>Not a new consensus design; per-application configurations not reported.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a></td>
+<td>Mining distributed process logs while respecting organization privacy.</td>
+<td>Consortium blockchain; workflow nets and message factor.</td>
+<td>Named implementation platform not verified.</td>
+<td>Not verified.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a></td>
+<td>Fine-grained delegated resource access under zero-trust principles.</td>
+<td>SSI/DIDs, capabilities, sanitizable signatures and attribute-based encryption.</td>
+<td>Hyperledger Fabric; Node.js, CouchDB and MongoDB.</td>
+<td>Ordering algorithm not reported in reviewed setup; one orderer is described.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a></td>
+<td>Auditable sharing of large sensitive files outside the ledger.</td>
+<td>Off-state file-sharing protocol with ledger custody records.</td>
+<td>Fabric 2.3.3 and Hyperledger Besu Enterprise Ethereum.</td>
+<td>Fabric Raft; Besu Proof of Authority, variant not specified.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a></td>
+<td>Context-dependent access to body-area-network health information.</td>
+<td>STABAC; timed colored Petri nets; authorization graph; policy-hash integrity checks.</td>
+<td>Solidity/Brownie on Ethereum Goerli reported; Ethereum, Binance Smart Chain and Optimism cost comparisons.</td>
+<td>Specific deployed consensus configurations not reported; do not infer them from platform names.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a></td>
+<td>Cost of finding document-verification information in growing ledgers.</td>
+<td>RSA cryptographic accumulator with hybrid document storage.</td>
+<td>Hyperledger Sawtooth.</td>
+<td>PBFT reported in experimental setup.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a></td>
+<td>Choosing trustworthy data-sharing architectures across application domains.</td>
+<td>Survey/taxonomy and BlockDaSh reference architecture.</td>
+<td>Multiple platforms; reference architecture is permissioned.</td>
+<td>No single implemented consensus benchmark.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a></td>
+<td>Capture, retain and retrieve the history of knowledge-graph generation.</td>
+<td>PROV-aligned workflow records; RDF graph and relational storage alternatives; iKNOW implementation.</td>
+<td>No blockchain; iKNOW with PostgreSQL/Blazegraph and web tooling.</td>
+<td>Not applicable: no blockchain.</td>
+</tr>
+</tbody></table>
+<h3>2.3 Contract functions and storage</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Contract functionality</th>
+<th>On-chain</th>
+<th>Off-chain</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a></td>
+<td>Task linkage, multi-level access control, logic updates.</td>
+<td>Contract execution and linked workflow state.</td>
+<td>BIM/process interface; complete data partition not verified.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a></td>
+<td>Generated task and branch logic.</td>
+<td>Production data placement not reported.</td>
+<td>BPMN XML, Prolog rules and generation tooling.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a></td>
+<td>Reads business events and ABIs; does not add approval enforcement.</td>
+<td>Existing application events.</td>
+<td>Manifests and decoded process logs.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a></td>
+<td>Algorithm discovers organization-specific process models.</td>
+<td>Event-log specifications; exact placement not verified.</td>
+<td>Exact storage partition not verified.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a></td>
+<td>DID/capability registration and delegation management.</td>
+<td>Registry/delegation transactions and capability templates.</td>
+<td>Application registries/policies in MongoDB; shared capability files.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a></td>
+<td>Transfer authorization and key-request/transfer stages.</td>
+<td>File-sharing transaction/custody evidence.</td>
+<td>Large encrypted files in node-associated off-state storage.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a></td>
+<td>Register, update and retrieve policy-class root hashes; authorization evaluation is off-chain.</td>
+<td>Policy-class integrity fingerprints.</td>
+<td>Policy content, attributes and Neo4j authorization graph.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a></td>
+<td>Sawtooth transaction-processor APIs update verification state; not Solidity contracts.</td>
+<td>Accumulator and document-verification metadata.</td>
+<td>IPFS documents, intermediary service and witness management.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a></td>
+<td>Sharing, access and settlement in reference workflows.</td>
+<td>Metadata/operation records in hybrid reference design.</td>
+<td>Shared content in external storage.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a></td>
+<td>Not applicable.</td>
+<td>Not applicable.</td>
+<td>Workflow provenance, input/output references, tools/configurations and generated graphs.</td>
+</tr>
+</tbody></table>
+<h3>2.4 Identity, privacy and delegation</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Identity / authorization</th>
+<th>Privacy</th>
+<th>Delegation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a></td>
+<td>Account-based interaction and multi-level access control.</td>
+<td>Confidentiality mechanism not verified.</td>
+<td>Human authority delegation not verified; cascaded execution is a different concept.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a></td>
+<td>Enterprise identity policy not reported.</td>
+<td>Not reported.</td>
+<td>Not reported.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a></td>
+<td>Reachability/access to logs is a selection condition.</td>
+<td>No new confidentiality protocol verified.</td>
+<td>Not the focus.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a></td>
+<td>Not verified.</td>
+<td>Privacy-preserving objective stated; mechanism not verified.</td>
+<td>Not verified.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a></td>
+<td>DIDs, verifiable credentials, capability/attribute policies.</td>
+<td>Selective disclosure and restricted capability updates.</td>
+<td>Policy-constrained capability updates.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a></td>
+<td>Organization/user permissions and authenticated receivers.</td>
+<td>Encryption and restricted transfer/key release.</td>
+<td>Not the focus.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a></td>
+<td>Certificates, attribute constraints and separation of duties.</td>
+<td>Full policies remain in a private repository; no complete privacy guarantee verified.</td>
+<td>Our bounded two-hop delegation semantics are not verified in this paper.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a></td>
+<td>Owner/auditor distinction; detailed enterprise role lifecycle not verified.</td>
+<td>Document hashes/proofs; complete confidentiality mechanism not verified.</td>
+<td>Not the focus.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a></td>
+<td>Certificates, registered participants and cryptographic keys.</td>
+<td>Discusses encryption and privacy-preserving techniques.</td>
+<td>No purchase-specific delegation protocol verified.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a></td>
+<td>Users/tools represented as agents; enterprise authorization enforcement not reported.</td>
+<td>A blockchain confidentiality protocol is not applicable; enterprise privacy guarantees not reported.</td>
+<td>Not reported.</td>
+</tr>
+</tbody></table>
+<h3>2.5 Evaluation and reported findings</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Evaluation</th>
+<th>Data / workload</th>
+<th>Baselines</th>
+<th>Main findings</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a></td>
+<td>Two prototype scenarios; gas and transaction latency observations.</td>
+<td>BIM design collaboration and payment automation.</td>
+<td>Existing contract approach discussed; controlled benchmark baseline not verified.</td>
+<td>Demonstrates linked execution and updates in those cases.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a></td>
+<td>Loan case; transformation-time experiments; reuse comparison.</td>
+<td>10–50 task nodes; gateway counts varied.</td>
+<td>Transformation before versus after duplicate-task reuse.</td>
+<td>Reports feasible transformation times in tested models.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a></td>
+<td>BELA applied to 201 applications; CryptoKitties process-discovery example.</td>
+<td>Industry-developed application collection, filtered for usable data.</td>
+<td>No controlled performance baseline verified.</td>
+<td>Shows usable process traces depend on event semantics and availability.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a></td>
+<td>Multimodal transportation case stated in abstract.</td>
+<td>Case details and workload not verified.</td>
+<td>Not verified.</td>
+<td>Authors report model discovery without a trusted third party.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a></td>
+<td>Four endorsing peers; Caliper throughput/latency; algorithm timings.</td>
+<td>Synthetic capability requests; attribute count varied.</td>
+<td>Detailed matched experimental baselines not verified.</td>
+<td>Demonstrates a working delegated-capability prototype.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a></td>
+<td>Three physical hosts; transfer latency and concurrency experiments.</td>
+<td>Files 67 MB–5.3 GB; 1, 2, 4 and 8 parallel transfers.</td>
+<td>Linux SFTP/SCP transfers.</td>
+<td>Shows auditable off-ledger transfer; transfer costs grow with file size.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a></td>
+<td>TCPN state-space checks, synthetic graph traversal, gas/read timing and projected deployment costs.</td>
+<td>Generated graphs vary users, objects, operations and attributes; 1,000–5,000 policy-class costs are extrapolated.</td>
+<td>Internal model/scaling comparisons; matched end-to-end enterprise baseline not verified.</td>
+<td>Reports feasible constraint checks and policy-integrity operations in tested configurations.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a></td>
+<td>Synthetic growing transaction collections; retrieval, verification and resource metrics.</td>
+<td>Generated transactions; exact benchmark sizes not verified here.</td>
+<td>Linear search, database-assisted search, platform-specific retrieval.</td>
+<td>Reports constant-size verification state and efficient membership checking.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a></td>
+<td>Literature synthesis; no unified original performance experiment.</td>
+<td>Surveyed application examples; no benchmark dataset.</td>
+<td>Not applicable to a unified experiment.</td>
+<td>Explains recurring architecture choices and unresolved tradeoffs.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a></td>
+<td>Implemented applications and initial real-data tests; extensive user evaluation is future work.</td>
+<td>iKNOW biodiversity setting; controlled benchmark workload not reported.</td>
+<td>Architectural storage comparison, not a controlled blockchain benchmark.</td>
+<td>Demonstrates structured capture/retrieval and workflow reuse.</td>
+</tr>
+</tbody></table>
+<h3>2.6 Limitations and practical reuse</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Authors&#39; limitations / access limit</th>
+<th>Advisor assessment</th>
+<th>Project relevance</th>
+<th>Specific reuse</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a></td>
+<td>Narrow proof-of-concept cases; no real-world deployment in this validation.</td>
+<td>Do not generalize to enterprise readiness or reproduce upgrades in a first prototype.</td>
+<td>Supports explicit task dependencies.</td>
+<td>State-transition guards and per-function gas/latency measurements.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a></td>
+<td>Parallel gateway transformation explicitly excluded.</td>
+<td>Generation timing does not establish deployed contract security or business correctness.</td>
+<td>Supports deriving contract rules from an explicit workflow model.</td>
+<td>Transition specification and requirement-to-test mapping; no compiler required.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a></td>
+<td>Specific limitations in discussion not verified from accessible extraction.</td>
+<td>Case identifiers and business events must be designed explicitly; retrieval cannot recover unrecorded rationale.</td>
+<td>Strong guidance for the accountability timeline.</td>
+<td>Case ID, activity, actor, sequence and receipt-linked event export.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a></td>
+<td>Not verified from abstract.</td>
+<td>A privacy claim cannot be converted into a verified confidentiality guarantee from the abstract alone.</td>
+<td>Shows the distinction between shared process visibility and organization-private information.</td>
+<td>Separate public audit metadata from restricted supporting records.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a></td>
+<td>Demo cloud storage used because live institutional storage was unavailable.</td>
+<td>Complex cryptography and continuous-trust claims exceed the student prototype’s needs.</td>
+<td>Strong source for treating delegation as bounded authority.</td>
+<td>Request scope, allowed action, expiry, revocation and delegator reference.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a></td>
+<td>Security analysis assumes secure underlying cryptographic primitives.</td>
+<td>Custody integrity is distinct from evidence truth and retention.</td>
+<td>Supports keeping quotations and completion files off-chain.</td>
+<td>Bind evidence digests to actions and measure file verification separately from ledger latency.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a></td>
+<td>Controlled synthetic evaluation; clinical pilot and device attestation remain future work.</td>
+<td>Integrity anchoring differs from our on-chain rule enforcement; reported costs and complexity do not predict our system.</td>
+<td>Supports explicit conflict, expiry and policy-integrity tests.</td>
+<td>Constraint-to-test mapping and separate measurements for rule evaluation and integrity checks.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a></td>
+<td>Membership verification does not provide document retrieval; witness updates have linear work.</td>
+<td>Constant verification complexity is not constant total system cost.</td>
+<td>Shows the distinction between integrity checking and finding/reading evidence.</td>
+<td>Measure timeline retrieval and integrity verification separately; use direct hashes at student scale.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a></td>
+<td>Discusses scalability, storage, privacy, connectivity and key-management challenges.</td>
+<td>Reference architecture should guide decomposition, not justify importing every component.</td>
+<td>Strong foundation for the on-chain/off-chain decision.</td>
+<td>Separate identity, ledger commitments and content storage.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a></td>
+<td>Coarse granularity; earlier input versions must be retained for reproduction; broader user tests pending.</td>
+<td>A provenance graph provides relationships, not immutable truth or independent ledger authenticity.</td>
+<td>Strong model for actor–decision–evidence relationships and derived graph storage.</td>
+<td>Agent/activity/entity mapping and graph queries backed by relational storage.</td>
+</tr>
+</tbody></table>
+<h3>2.7 Coverage of the expanded project mechanisms</h3>
+<table>
+<thead>
+<tr>
+<th>Ref</th>
+<th>Parallel join</th>
+<th>Separation of duties</th>
+<th>Delegation/revocation</th>
+<th>Policy versions</th>
+<th>Provenance model</th>
+<th>Historical authority replay</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://doi.org/10.1016/j.autcon.2025.106695">P1</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.3390/math12142158">P2</a></td>
+<td>Parallel gateways explicitly excluded.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jksuci.2024.101956">P3</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1108/BPMJ-11-2022-0558">P4</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.bcra.2025.100319">P5</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Constrained capability delegation verified; exact prototype lineage/revocation semantics not verified.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1016/j.sysarc.2024.103133">P6</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s10207-026-01300-7">P7</a></td>
+<td>Concurrent sessions considered in policy analysis; procurement approval join not implemented.</td>
+<td>Explicit TCPN separation-of-duties example and enforcement discussion.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Policy integrity/update operations; immutable per-request versions not verified.</td>
+<td>Authorization graph, not our decision-provenance graph.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1109/ACCESS.2025.3582722">P8</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1145/3718082">P9</a></td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Our immutable per-request policy-version mechanism is not verified here.</td>
+<td>No matching actor/decision/evidence graph verified.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1007/s13222-023-00463-0">P10</a></td>
+<td>Generation model assumes sequential tool execution.</td>
+<td>Not verified in reviewed material.</td>
+<td>Not verified for our two-hop/ancestor-revocation design.</td>
+<td>Workflow/configuration history; enterprise authorization-policy versioning not reported.</td>
+<td>PROV agents, activities and entities; graph and relational alternatives.</td>
+<td>Our historical actor/principal/epoch replay is not verified here.</td>
+</tr>
+</tbody></table>
+<h2>3. Individual paper analyses</h2>
+<p>Each analysis contains approximately 150–250 words. Source findings are separated from the advisor’s assessment and recommendation. No claimed result has been independently reproduced.</p>
+<h3>P1. Cascaded and upgradable smart contracts for blockchain-aided construction business process management</h3>
+<p><strong>Xuling Ye; Xingyu Tao; Jack C. P. Cheng; Markus König. Automation in Construction 182, 106695 (2026).</strong></p>
+<p><strong>Relevance:</strong> Direct workflow research; construction setting. <strong>Access:</strong> Full text reviewed: author-posted manuscript; final publisher metadata verified. Manuscript/version-of-record differences not exhaustively compared.</p>
+<p>The paper addresses construction workflows in which tasks depend on preceding tasks and process rules may change after deployment. Its SC-CBPM design connects cascaded contracts with an upgradable contract mechanism. The reviewed author manuscript describes BIM design collaboration and payment automation, including gas and latency observations from Ethereum test networks. These are demonstrations of implementation feasibility rather than evidence of broad organizational effectiveness. The authors explicitly acknowledge narrow proof-of-concept validation without a real-world deployment. <a href="https://www.sciencedirect.com/science/article/pii/S0926580525007356">Publisher</a>; <a href="https://www.researchgate.net/publication/398373948_Cascaded_and_upgradable_smart_contracts_for_blockchain-aided_construction_business_process_management">reviewed manuscript, Sections 4–5</a>.</p>
+<p>My assessment is that this paper is useful primarily for defining dependencies clearly. A purchase cannot be marked completed before approval, just as a dependent construction task should not start prematurely. Contract upgradeability would introduce governance and storage-layout questions that are unnecessary for this student project. I recommend one fixed contract version, a small transition table, and explicit events whenever responsibility changes. Reusing the evaluation idea means measuring individual operations under a declared setup; it does not mean expecting the manuscript’s test-network timings on a local development node. This is an adaptation of an established workflow pattern, not a claim of scientific originality.</p>
+<h3>P2. Research on Smart Contract Verification and Generation Method Based on BPMN</h3>
+<p><strong>Jun Jin; Le Yan; Yidan Zou; Jie Li; Zhen Yu. Mathematics 12(14), 2158 (2024).</strong></p>
+<p><strong>Relevance:</strong> Direct workflow verification/generation research. <strong>Access:</strong> Full text reviewed: open-access publisher PDF.</p>
+<p>This paper studies whether a contract’s business logic corresponds to the process that stakeholders actually specified. It transforms BPMN into Prolog for checks and into Go for contract generation. A bank loan case and experiments with varying model sizes support the proposed development procedure. The measured experiments concern transformation time, including a comparison with and without duplicate-task reuse. The authors explicitly exclude parallel gateway transformation. A deployed ledger platform and consensus mechanism are not reported in the reviewed text. <a href="https://mdpi-res.com/d_attachment/mathematics/mathematics-12-02158/article_deploy/mathematics-12-02158.pdf">Publisher PDF, Sections 3–5</a>.</p>
+<p>My assessment is that generating code quickly is different from demonstrating that deployed code enforces every organizational policy. A student should therefore reuse the specification discipline rather than attempt to reproduce the transformation tool. Draw the purchase workflow first, write a table of allowed transitions, and give each transition a positive and negative test. Include cases that the diagram alone cannot express easily, such as self-approval and expired authority. This keeps the implementation manageable while providing a traceable relationship between requirements, contract guards, and observed behavior. The paper provides a useful modeling precedent, but it does not establish that the proposed purchase application is formally verified.</p>
+<h3>P3. A process-aware framework to support Process Mining from blockchain applications</h3>
+<p><strong>Fouzia Alzhrani; Kawther Saeedi; Liping Zhao. Journal of King Saud University - Computer and Information Sciences 36(2), 101956 (2024).</strong></p>
+<p><strong>Relevance:</strong> Direct process logging/mining research; transferable application examples. <strong>Access:</strong> Full text reviewed: open-access current publisher HTML; some discussion content was not extractable.</p>
+<p>The authors address a practical problem: blockchain transactions do not automatically form a useful business-process history. Their framework recognizes suitable applications and then extracts, decodes, and formats events. The BELA implementation was evaluated using 201 applications, with a CryptoKitties example illustrating process discovery. The evidence supports the feasibility of producing usable traces when contracts expose suitable events and interfaces. It does not show that every blockchain application records meaningful organizational decisions. Specific author-stated limitations in the discussion were not verified from the extracted text. <a href="https://link.springer.com/article/10.1016/j.jksuci.2024.101956">Publisher full text, Sections 3–5 and 7</a>.</p>
+<p>My assessment is that this is one of the most useful papers for the proposed accountability view. A transaction hash alone will not explain which request changed, who acted, or why. The project should emit business events with a stable request identifier and reconstruct them in ledger order. Reasons and evidence references must be deliberately captured when an action occurs; an event extractor cannot infer them afterward. Reuse the separation between extraction, decoding, and presentation, while keeping the student’s exporter much smaller than a general process-mining framework. An understandable timeline is a stronger demonstration here than adding a mining algorithm.</p>
+<h3>P4. ProcessChain: a blockchain-based framework for privacy preserving cross-organizational business process mining from distributed event logs</h3>
+<p><strong>Sandeep Kumar Singh; Mamata Jenamani. Business Process Management Journal 30(1), 239–269 (2024).</strong></p>
+<p><strong>Relevance:</strong> Direct cross-organizational process research. <strong>Access:</strong> Abstract only: publisher metadata and structured abstract; purchase required. No lawful open manuscript located in this search.</p>
+<p>ProcessChain addresses process discovery across organizations whose event logs cannot simply be pooled without privacy concerns. The publisher’s structured abstract describes a consortium blockchain, workflow-net representations, and a smart-contract algorithm for discovering organization-specific process models without a trusted third party. A multimodal transportation case is identified as the demonstration. That is the extent of the verified methodological and evaluation evidence used here. The implementation platform, privacy protocol, workload, quantitative results, and authors’ limitations were not verified because full text was unavailable. <a href="https://doi.org/10.1108/BPMJ-11-2022-0558">Publisher record and structured abstract</a>.</p>
+<p>My assessment is that the paper is relevant to the visibility question even though this project will not perform process discovery. An auditor may need to establish the order and authority of actions without every network participant receiving the complete purchase justification or quotation. That motivates a deliberate split between shared metadata and access-controlled evidence. This recommendation is an architectural interpretation, not a reproduction of ProcessChain’s unverified privacy mechanism. For the review meeting, discuss the verified objective and case only. Do not describe its privacy guarantees, performance, or implementation as established facts until an institutional copy or lawful manuscript has been read.</p>
+<h3>P5. Zero trust-driven access control delegation using blockchain</h3>
+<p><strong>Rahma Mukta; Shantanu Pal; Kowshik Chowdhury; Michael Hitchens; Hye-young Paik; Salil S. Kanhere. Blockchain: Research and Applications 7(1), 100319 (2026).</strong></p>
+<p><strong>Relevance:</strong> Transferable delegation and authorization techniques. <strong>Access:</strong> Full text reviewed through indexed open-access publisher sections, including architecture, implementation and security analysis; direct PDF retrieval unavailable.</p>
+<p>This paper addresses delegated access rights whose scope must remain constrained as users pass authority to others. The architecture combines self-sovereign identity, decentralized identifiers, capabilities, sanitizable signatures, and attribute-based encryption. Its Fabric prototype includes registry and delegation operations. The reviewed publisher sections describe four endorsing peers and Caliper measurements, along with capability-operation timing experiments. The authors use demonstration cloud storage because institutional storage was unavailable. These results support prototype feasibility under the reported setup. <a href="https://doi.org/10.1016/j.bcra.2025.100319">Publisher full-text sections 4–5</a>.</p>
+<p>My assessment is that a narrow student implementation should borrow the authority model without claiming to implement this complete zero-trust architecture. A useful delegation record states who granted authority, who received it, the specific request, the allowed decision, and the validity period. Every decision should recheck the grant’s status and link back to it. That is more defensible than temporarily assigning someone a global manager role. The student need not implement decentralized credentials, sanitizable signatures, or adaptive trust scoring. Nor should basic wallet authentication be labeled zero trust. The proposed project adapts a limited delegation pattern and evaluates its boundaries; it does not reproduce the paper’s full security model.</p>
+<h3>P6. BBS: A secure and autonomous blockchain-based big-data sharing system</h3>
+<p><strong>Shan Wang; Ming Yang; Shan Jiang; Fei Chen; Yue Zhang; Xinwen Fu. Journal of Systems Architecture 150, 103133 (2024).</strong></p>
+<p><strong>Relevance:</strong> Transferable evidence custody/hybrid storage techniques. <strong>Access:</strong> Full text reviewed: author-hosted article PDF; publisher DOI and institutional author record verified.</p>
+<p>BBS studies how to record the custody of sensitive files that are too large to place in a blockchain ledger. Its off-state protocol coordinates authorized transfer and key-related stages while retaining ledger evidence. Implementations use Fabric with Raft and Enterprise Ethereum through Besu with Proof of Authority. Experiments vary file size and parallel transfers and compare transfer behavior with Linux SFTP/SCP. The security analysis depends on the underlying cryptographic assumptions. <a href="https://ws1994.github.io/shanwang.github.io/files/J2_JSA2024_BBS.pdf">Author-hosted full text, Sections 4–8</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1383762124000705">publisher</a>.</p>
+<p>My assessment is that its central lesson transfers well to purchase evidence, but its complete file-sharing protocol would be excessive here. Store a synthetic quotation and completion receipt locally, associate their digests with the relevant actions, and give the auditor a way to verify the bytes. A matching digest establishes consistency with a recorded commitment, not that the quotation is honest or the goods were delivered. Likewise, a digest remains useless for reading a missing file. The student should measure evidence verification separately from contract confirmation and explicitly demonstrate a missing-file condition. This preserves the useful custody concept while keeping storage and operations understandable on one laptop.</p>
+<h3>P7. Enforcing authorization policy in body area networks: a blockchain and smart contract-based approach for integrity assurance</h3>
+<p><strong>Ramadan Abdunabi; Md Al Amin; Rejina Basnet. International Journal of Information Security 25, article 132 (2026).</strong></p>
+<p><strong>Relevance:</strong> Transferable formal authorization constraints and policy-integrity techniques; healthcare setting. <strong>Access:</strong> Full text reviewed: open-access publisher PDF, especially policy model, formal analysis, implementation, evaluation and future work.</p>
+<p>The paper addresses access to healthcare information when authorization depends on changing context. Its STABAC framework combines attribute constraints, timed colored Petri-net analysis, a Neo4j authorization graph, and blockchain policy-integrity fingerprints. Evaluation includes state-space checks, synthetic graph experiments and smart-contract measurements. Larger policy-class cost estimates are extrapolations rather than measurements of a full deployment. The authors identify synthetic evaluation and a future clinical pilot as limitations, and assume complementary device security. <a href="https://link.springer.com/content/pdf/10.1007/s10207-026-01300-7.pdf">Publisher PDF, Sections 5–11</a>.</p>
+<p>My assessment is that the paper provides useful discipline for defining authorization conditions and checking conflicts. The procurement system can borrow the separation between a rule specification, its enforcement, and evidence that the applicable rule has not changed. It should explicitly test separation of duties, expired authority and unauthorized policy changes. The implementation differs: our workflow guards run in Solidity, while this paper anchors policy integrity and evaluates authorization off-chain. Its findings therefore do not establish the correctness of our contracts, delegation lineage or historical replay. We also need neither medical sensors nor location tracking. Reusing the formal reasoning approach means stating and testing precise invariants; it does not justify claiming a completed formal proof.</p>
+<h3>P8. BEATS: Practical Audit Trail in Blockchain Systems</h3>
+<p><strong>Bilal Alagha; Ilker Ozcelik. IEEE Access 13, 109657–109669 (2025).</strong></p>
+<p><strong>Relevance:</strong> Transferable efficient integrity/audit verification. <strong>Access:</strong> Full text reviewed: author-posted published article text bearing CC BY-NC-ND license; IEEE metadata verified.</p>
+<p>BEATS addresses the increasing cost of locating verification information as an audit ledger grows. It uses an RSA accumulator so that an auditor can check membership without scanning individual transactions. The reviewed article describes Sawtooth with PBFT, off-chain documents, and comparisons with linear, database-assisted, and platform-specific search. Its reported efficiency concerns verification and associated state. The authors explicitly distinguish this from document retrieval and discuss linear witness-update work. <a href="https://ieeexplore.ieee.org/document/11048856/">IEEE publisher record</a>; <a href="https://www.researchgate.net/publication/392995972_BEATS_Practical_Audit_Trail_in_Blockchain_Systems">reviewed article, Sections V–VI</a>.</p>
+<p>My assessment is that this distinction is more useful to the student than the accumulator itself. The project has three separate jobs: locate a decision, retrieve its supporting bytes, and check that those bytes match the commitment. A fast membership proof does not complete the other two jobs. Direct document hashing and a small local index are easier to explain and adequate for the proposed workload. Report timeline-query latency separately from file-verification latency, and demonstrate both modified evidence and unavailable evidence. Do not repeat a constant-time claim as if it covered witness maintenance, storage, or the entire audit process. The project’s contribution is a tested implementation of these clearly separated responsibilities.</p>
+<h3>P9. Blockchain-Empowered Trustworthy Data Sharing: Fundamentals, Applications, and Challenges</h3>
+<p><strong>Thanh Linh Nguyen; Lam Nguyen; Thong Hoang; Dilum Bandara; Qin Wang; Qinghua Lu; Xiwei Xu; Liming Zhu; Shiping Chen. ACM Computing Surveys 57(8), article 195, 1–36 (2025).</strong></p>
+<p><strong>Relevance:</strong> Transferable hybrid architecture and tradeoff context. <strong>Access:</strong> Full text reviewed through indexed open-access ACM sections, especially 1, 4 and 6–7; direct PDF retrieval unavailable.</p>
+<p>This survey organizes blockchain-backed data-sharing designs and presents the BlockDaSh reference architecture. Its hybrid design separates ledger metadata and operations from externally stored content, with registered participants and cryptographic identities. The surveyed applications and discussion identify continuing difficulties around privacy, scalability, storage, connectivity, and key management. Its evidence is literature synthesis rather than a single controlled implementation benchmark. The final ACM journal record was used for the author list and publication details. <a href="https://doi.org/10.1145%2F3718082">ACM full-text sections 1, 4 and 6–7</a>.</p>
+<p>My assessment is that the architecture is a useful checklist for deciding which component owns which responsibility. It should not become a shopping list of technologies for the student project. Local files can satisfy the prototype’s content-storage requirement without adding a distributed storage network. Likewise, one wallet-based identity scheme is enough to demonstrate authenticated actions, provided the report acknowledges the separate organizational enrollment step. Reuse the hybrid separation and discuss the confidentiality and availability costs openly. A reference architecture does not establish that any particular implementation is secure, necessary, or fast. This paper is best read early for orientation and revisited when explaining why the proposed ledger stores commitments rather than purchase documents.</p>
+<h3>P10. Managing Provenance Data in Knowledge Graph Management Platforms</h3>
+<p><strong>Erik Kleinsteuber; Tarek Al Mustafa; Franziska Zander; Birgitta König-Ries; Samira Babalou. Datenbank-Spektrum 24, 43–52 (2024).</strong></p>
+<p><strong>Relevance:</strong> Transferable workflow-provenance graph modeling; knowledge-graph generation setting, not blockchain. <strong>Access:</strong> Full text reviewed: open-access publisher HTML and PDF, including model, storage alternatives, implementation and conclusion.</p>
+<p>This paper studies how a knowledge-graph portal can preserve the history of its generation processes. The authors map workflow records to PROV concepts and describe graph-based and relational storage alternatives. Their iKNOW implementation supports provenance retrieval and workflow reuse. Evaluation consists of implemented applications and initial tests; extensive user testing remains future work. The authors acknowledge coarse-grained capture and the need to retain earlier input versions for reproducibility. This is a non-blockchain study. <a href="https://link.springer.com/article/10.1007/s13222-023-00463-0">Publisher full text, Sections 3–5</a>.</p>
+<p>My assessment is that the modeling approach transfers directly to our provenance module. People become agents, approvals become activities, and request versions, evidence, policies and grants become entities with documented relationships. A small relational database can retain those nodes and edges without requiring a separate graph server. However, the graph alone does not establish integrity or authority: its action links must be checked against committed ledger events, and its content against evidence commitments. Reuse the representation and retrieval ideas, while specifying our own authorization relations explicitly. The paper’s ability to undo generation operations must not be confused with rewriting committed approvals. In our system, corrections append new linked records and preserve the prior history.</p>
+<h2>4. Synthesis and implications</h2>
+<p>P1 and P2 motivate guarded process execution; P3 and P4 motivate inspectable business-event histories. P2&#39;s reviewed model excludes parallel gateways, and P4&#39;s detailed methods remain inaccessible. Their results cannot validate the proposed parallel join. P5 informs delegated capabilities, while P6 and P8 distinguish evidence integrity from storage availability. P7 adds verified policy constraints and a separation-of-duties example. P9 gives hybrid architecture context. P10 adds agents, activities and entities as provenance categories and discusses graph and relational storage alternatives. See the DOI-linked matrix and analyses above.</p>
+<p>P7 evaluates authorization in body-area networks, using timed colored Petri nets and off-chain policy evaluation with blockchain-anchored integrity. Our implementation evaluates a smaller procurement rule vocabulary on-chain; it does not reproduce the medical model or formal analysis. P10&#39;s provenance-generation method assumes sequential tools. Our parallel procurement dependencies and immutable decision corrections are specified and tested separately. An uncovered comparison cell is not proof of an unexplored scientific research gap.</p>
+<p>The chosen adaptation joins these mechanisms in one bounded system: an immutable policy version selects the workflow branch; assigned or delegated identities make decisions; each decision commits to its context; a separate interpreter reconstructs historical authority and dependencies. Existing approaches support the ingredients, not a novelty claim for every combination.</p>
+<h2>5. Scope options and selected project</h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Capabilities</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Simple approval logger</td>
+<td>One reviewer and a chronological list</td>
+<td>Understandable baseline, insufficient conceptual depth for the requested scope.</td>
+</tr>
+<tr>
+<td>Selected bounded interpreter</td>
+<td>Sequential/conditional/parallel tasks; role and actor/principal conflicts; two-hop attenuation; versioned policy; typed provenance; replay</td>
+<td>Substantial, coherent, testable academic implementation.</td>
+</tr>
+<tr>
+<td>Full enterprise platform</td>
+<td>Arbitrary BPMN, loops, policy scripting, integrations, contract upgrades</td>
+<td>Excluded to keep semantics and evaluation defensible.</td>
+</tr>
+</tbody></table>
+<h3>Workflow semantics</h3>
+<p>V1 requires manager review for every request. Requests above the illustrative ₹25,000 threshold additionally require both finance and technical approval, in either ledger order. The required extra-review mask is immutable per policy version. Later policy versions can alter threshold and review mask; they cannot rewrite earlier requests.</p>
+<pre><code class="language-mermaid">flowchart TD
+ S[Submitted evidence version] --&gt; M[Manager review]
+ M --&gt;|Reject| R[Rejected]
+ M --&gt;|Approve| B{High value?}
+ B --&gt;|No| A[Authorized]
+ B --&gt;|Yes| F[Finance review]
+ B --&gt;|Yes| T[Technical review]
+ F --&gt; J[ALL-required join]
+ T --&gt; J
+ F --&gt;|Reject| R
+ T --&gt;|Reject| R
+ J --&gt; A
+ A --&gt; O[Procurement issues order]
+ O --&gt; D[Supplier declares fulfillment]
+ D --&gt; C[Buyer accepts: completed]
+ D --&gt; X[Buyer disputes]
+</code></pre>
+<p>Rejected, completed and disputed are terminal. Ordering requires every selected review. Duplicate stage decisions cannot overwrite earlier decisions. A quotation change creates a linked new request version and starts fresh approvals. The previous history is retained. Fulfillment and acceptance are signed organizational claims, not proof of physical delivery. Dispute resolution is outside scope.</p>
+<h3>Authorization and delegation</h3>
+<p>Each enrolled wallet has a unique person commitment, organization, role bitmask and epoch. Trusted administration must verify actual identity; one person must not be enrolled under multiple invented identities. Review assignments belong to the buyer organization; fulfillment belongs to the supplier organization. Current role eligibility is required when acting.</p>
+<p>The requester cannot approve. Manager and finance approval cannot be satisfied by a conflicting actual actor or effective principal, including via delegation. Delegation is limited to review stages, one request, selected approve/reject actions, amount cap and expiry. A child cannot widen any parent limit. Maximum depth is two; cycles and requester grants are rejected. Every ancestor must remain active. Principal epoch changes prevent old grants from reviving after role removal and re-addition. Revocation blocks future use and leaves earlier valid decisions historically interpretable.</p>
+<h3>Safety invariants</h3>
+<ol>
+<li>A task executes only when its selected predecessors are satisfied.</li>
+<li>No single parallel approval satisfies an ALL-required join.</li>
+<li>Terminal requests accept no further actions.</li>
+<li>Actor and effective principal obey assignment, role, organization and conflict constraints.</li>
+<li>Every exercised delegation remains within every ancestor&#39;s authority.</li>
+<li>A request&#39;s policy and submitted evidence are immutable; revisions start fresh decisions.</li>
+<li>Sequence/head and unique operation IDs make duplicates, omissions and stale writes detectable.</li>
+<li>Replayed successful ledger history matches committed request state.</li>
+</ol>
+<p>Tests exercise these properties; this is not a mathematical proof or a formal-verification result.</p>
+<h2>6. Honest blockchain justification and threat model</h2>
+<p>The motivating trust problem is shared accountability among buyer, supplier and auditor organizations without granting one application database operator sole control over history. A permissioned ledger distributes ordering and validation, while contracts enforce deterministic process and authority guards. Hashes make supplied byte changes detectable relative to a commitment; they do not establish truth, completeness or document availability.</p>
+<p>A centralized database with signed append-only entries is a credible alternative. It is simpler to operate and can provide strong evidence when actors retain signatures and an independent checkpoint exists. Blockchain is justified only if organizations need jointly governed execution and accept validator governance costs. A local development node is an execution test; a four-process network on one host is a consensus demonstration, not independent organizational administration.</p>
+<table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Implemented response</th>
+<th>Residual limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Unauthorized action or bypassed interface</td>
+<td>Contract checks assignment, roles, live grants and state</td>
+<td>Trusted enrollment, key custody and administrator governance remain necessary.</td>
+</tr>
+<tr>
+<td>Delegate exceeds authority</td>
+<td>Scope, action, cap, expiry, ancestry and two-hop checks</td>
+<td>Stolen valid keys can exercise their current authority.</td>
+</tr>
+<tr>
+<td>Evidence changed or removed</td>
+<td>Salted exact-byte SHA-256 commitment; mismatch/unavailable distinction</td>
+<td>Retention and availability remain off-chain duties.</td>
+</tr>
+<tr>
+<td>Projection omitted or modified</td>
+<td>Replay expected contract/run events; sequence, head and state comparison</td>
+<td>Independent ledger access or a separately trusted checkpoint is required.</td>
+</tr>
+<tr>
+<td>Duplicate/stale transaction</td>
+<td>Unique operation IDs and expected sequence</td>
+<td>Users must refresh and explicitly sign again after a conflict.</td>
+</tr>
+<tr>
+<td>Policy changed after approval</td>
+<td>Immutable policy version plus historical role/grant events</td>
+<td>Later eligibility changes still govern new actions.</td>
+</tr>
+<tr>
+<td>Compromised central storage operator</td>
+<td>No silent rewrite of committed history</td>
+<td>An operator can deny access and may control a non-independent RPC endpoint.</td>
+</tr>
+<tr>
+<td>Validator outage</td>
+<td>Four-validator QBFT experiment</td>
+<td>Outage tests do not prove arbitrary Byzantine resilience.</td>
+</tr>
+</tbody></table>
+<p>Public ledger metadata, addresses and commitments are visible to network participants. Confidential text and files remain off-chain. SIWE authenticates key control, not organizational identity. There are no payments, tokens, public-chain fees, IPFS, AI, arbitrary workflow code or upgradeable contracts.</p>
+<h2>7. Architecture and tooling</h2>
+<pre><code class="language-mermaid">flowchart LR
+ U[1. User Portal] --&gt; W[2. Workflow Management]
+ P[3. Policy and Delegation] --&gt; W
+ W --&gt; L[4. Blockchain Ledger]
+ U --&gt; E[5. Evidence Management]
+ L --&gt; A[6. Provenance and Audit]
+ E --&gt; A
+</code></pre>
+<p>These are functional modules: workflow and policy enforcement are Solidity functions executed on the ledger. The API does not replace contract authorization. <a href="architecture.svg">SVG</a>, <a href="architecture.png">PNG</a>, <a href="architecture.md">module explanation</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Files / responsibilities</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>User portal</td>
+<td>React browser UI; user-controlled signing, request creation, task actions, grants, timeline and integrity inspection. Public local demo signers are explicitly labeled.</td>
+</tr>
+<tr>
+<td>Workflow management</td>
+<td>Solidity finite stages; immutable policy-selected branch; parallel mask/join; terminal-state, duplicate and sequence guards.</td>
+</tr>
+<tr>
+<td>Policy and delegation</td>
+<td>Solidity membership/epochs, assignments, actor/principal conflicts, immutable policies, two-hop grant ancestry and revocation.</td>
+</tr>
+<tr>
+<td>Blockchain ledger</td>
+<td>Hardhat development chain or Besu QBFT; atomic state changes and ordered Action/registry events.</td>
+</tr>
+<tr>
+<td>Evidence management</td>
+<td>Express authenticated API; SQLite metadata/sessions; private files outside static root; 2 MiB upload bound and restricted content types.</td>
+</tr>
+<tr>
+<td>Provenance and audit</td>
+<td>Event interpreter, typed graph, commitment checks, request state/head comparison, standalone bundle verifier with separately configured RPC.</td>
+</tr>
+</tbody></table>
+<h3>Data placement and commitments</h3>
+<p>On-chain: enrollment/role epochs, policy versions, immutable request amount and assignments, evidence commitments, grants/revocations, state, sequence/head and signed action context. Off-chain: exact document/reason bytes, random 32-byte salts, filenames, sessions and a replaceable SQLite projection. Back up both evidence files and metadata/salts together.</p>
+<p>The evidence commitment is <strong>SHA-256(salt || exact bytes)</strong>. Text normalization is not performed. The action head is Ethereum <strong>Keccak-256 of ABI-encoded</strong> request ID, sequence, prior head, operation ID, task kind, actor, principal, grant ID, role epoch, timestamp and payload digest. SHA3-256 and Ethereum Keccak-256 are not interchangeable. The initial head is zero. The contract updates state and emits the corresponding event in the same successful transaction.</p>
+<p>The audit graph contains agent nodes, action activities and entity nodes for requests, evidence, policies and grants. Typed edges identify actor, effective principal, evidence, recorded reason, policy, authority, revision, prior action and workflow dependency. This is PROV-inspired; full <a href="https://www.w3.org/TR/prov-o/">PROV-O</a> conformance is not claimed. SQLite can hold a derived graph without a separate graph database.</p>
+<h3>Runtime choices and verification sources</h3>
+<p>The installed dependency versions are pinned in package-lock.json. Solidity 0.8.30 is deliberately pinned; Berlin-targeted bytecode avoids newer opcodes when deployed on the configured private chain. This replaces the earlier uninstalled 0.8.37 proposal. Hardhat and Besu execute the same artifact. Node&#39;s SQLite avoids native driver compilation but is experimental in Node 24.11.1. JavaScript ESM is the delivered application language.</p>
+<p>Official references: <a href="https://hardhat.org/docs/reference/nodejs-support">Hardhat Node support</a>, <a href="https://hardhat.org/docs/reference/configuration">Hardhat configuration</a>, <a href="https://vite.dev/guide/">Vite guide</a>, <a href="https://expressjs.com/en/5x/api.html">Express 5</a>, <a href="https://nodejs.org/docs/latest-v24.x/api/sqlite.html">Node SQLite</a>, <a href="https://viem.sh/docs/siwe/actions/verifySiweMessage">viem SIWE</a>, <a href="https://eips.ethereum.org/EIPS/eip-4361">EIP-4361</a>, <a href="https://docs.besu-eth.org/private-networks/tutorials/qbft">Besu QBFT tutorial</a>, <a href="https://docs.besu-eth.org/private-networks/how-to/use-local-permissioning">Besu local permissioning</a>, <a href="https://github.com/besu-eth/besu/releases/tag/26.10.1">Besu 26.10.1 release</a>.</p>
+<p>The development setup binds services to loopback. Besu&#39;s Linux Docker containers run through Docker Desktop&#39;s Linux engine here. Demo genesis balances, validator keys and signers are public local fixtures. Production deployment requires independent operators, private keys, consistent allowlists, restricted RPC access, HTTPS and a reviewed governance process.</p>
+<h2>8. Review preparation</h2>
+<p>The initial two-day preparation request is retained as a reusable preparation sequence, not an assertion that an October 17 meeting is still upcoming. Use the actual academic deadline.</p>
+<table>
+<thead>
+<tr>
+<th>Window</th>
+<th>Activity</th>
+<th>Review artifact</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>First session</td>
+<td>Read P9 for architecture, P1/P2 for process constraints, P3 for event history</td>
+<td>Explain why a workflow engine is more than an approval log.</td>
+</tr>
+<tr>
+<td>Second session</td>
+<td>Study P5 delegation, P7 policy constraints and P10 provenance</td>
+<td>Map each technique to an implemented module; disclose adjacent domains and access limits.</td>
+</tr>
+<tr>
+<td>Third session</td>
+<td>Inspect all ten reviews and the 41-column matrix</td>
+<td>Consistent nine-research/one-review selection and DOI references.</td>
+</tr>
+<tr>
+<td>Fourth session</td>
+<td>Walk through a high-value request and two-hop delegation</td>
+<td>Six-module diagram, workflow branch, authority lineage and join.</td>
+</tr>
+<tr>
+<td>Fifth session</td>
+<td>Run tests and inspect raw measured results</td>
+<td>Honest distinction between source findings, design, and reproduced project results.</td>
+</tr>
+<tr>
+<td>Final session</td>
+<td>Rehearse the script, questions and live demo</td>
+<td>Backup screenshots, startup instructions and known limitations.</td>
+</tr>
+</tbody></table>
+<h2>9. Implementation completion gates</h2>
+<p>No headcount or individual-hours assumption is imposed. Completion depends on reproducible evidence.</p>
+<table>
+<thead>
+<tr>
+<th>Gate</th>
+<th>Deliverable</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Specification</td>
+<td>Finite stages, policy masks, actor conflicts, two-hop authority and hash formats</td>
+<td>Contract, architecture, design specification.</td>
+</tr>
+<tr>
+<td>Engine</td>
+<td>Conditional/parallel joins, rejection, order, fulfillment, acceptance/dispute</td>
+<td>Meaningful direct-contract positive and negative tests.</td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Narrowed grants, ancestry revocation, epochs and immutable request versions</td>
+<td>Delegation, conflict, role and version tests.</td>
+</tr>
+<tr>
+<td>Application</td>
+<td>Signed login and actions, document ACLs, UI, replay and graph</td>
+<td>API tests and real-browser walkthrough.</td>
+</tr>
+<tr>
+<td>Independent audit</td>
+<td>Ledger/run validation, exported evidence checks and tamper detection</td>
+<td>Standalone CLI with explicitly configured reader.</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Raw transaction timings, baseline comparison and validator-outage observations</td>
+<td><a href="../evaluation/RESULTS.md">Results</a>, CSV/JSON artifacts and scripts.</td>
+</tr>
+<tr>
+<td>Handoff</td>
+<td>Startup, demo sequence, slides and limitations</td>
+<td>Root README and documentation.</td>
+</tr>
+</tbody></table>
+<h2>10. Evaluation protocol</h2>
+<p>Correctness and integrity are primary outcomes. Pass counts and timing values belong to the measured results file, not to expected-outcome tables. Tests use synthetic identities, quotations and reasons; a document commitment does not validate the content&#39;s truth.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Required checks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Workflow</td>
+<td>Low/high-value paths, both parallel orders, premature order rejection, duplicate stage, manager/parallel rejection, completed/disputed terminal states.</td>
+</tr>
+<tr>
+<td>Identity/authority</td>
+<td>Unassigned caller, requester conflict, wrong organization, unique enrollment, actor/principal conflicts through delegation.</td>
+</tr>
+<tr>
+<td>Delegation</td>
+<td>Two-hop success; scope/action/cap/expiry widening, third hop/cycle rejected; parent revocation; expiry; role-epoch invalidation.</td>
+</tr>
+<tr>
+<td>History</td>
+<td>V1 preserved after V2; replacement evidence starts fresh approvals; old decisions survive later authority revocation.</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Projection deletion/reordering/modification; exact-byte evidence change and unavailability; sequence/head/state matching; chain/run reset.</td>
+</tr>
+<tr>
+<td>API</td>
+<td>SIWE signature, nonce replay/expiry/origin checks; unauthorized document reads; revoked sessions; upload bounds; auditor export.</td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>Real sign-in, create request, decisions across actors, parallel join, fulfillment, acceptance and audit inspection.</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Local receipt latency, throughput and gas by operation/workload/concurrency; replay cost and evidence-size hashing.</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>Four validators operating; one offline; two offline; recovery; actual block/receipt observations.</td>
+</tr>
+</tbody></table>
+<p>The centralized baseline should match the finite workflow rules, signed actor decisions and hash-linked append-only history without a second UI. Report precisely which operation subset is timed; do not call a microbenchmark a full enterprise performance comparison. Use retained signatures and an external head/checkpoint when comparing tamper evidence. Describe governance differences separately from speed.</p>
+<p>Report median and p95, sample count, concurrency, wall duration, success/failure count, compiler/runtime/network configuration and raw artifacts. Development automining and multiple validators on one host limit generalization. An outage experiment measures availability for this configuration, not proof of arbitrary Byzantine resilience. No estimated values may be presented as measured results.</p>
+<h2>11. Review-ready material</h2>
+<h3>One-page proposal</h3>
+<p><strong>Title:</strong> Policy-Driven Enterprise Workflow Accountability and Decision Provenance on a Permissioned Blockchain.</p>
+<p><strong>Problem:</strong> An enterprise outcome is difficult to audit when approval state, authority changes, supporting documents and policy context are spread across mutable applications. A chronological log alone may omit the reasons and authority behind a decision.</p>
+<p><strong>Aim:</strong> Implement a bounded workflow interpreter that enforces task dependencies and scoped authority while preserving a verifiable explanation of each recorded decision.</p>
+<p><strong>Objectives:</strong> enforce sequential, conditional and parallel tasks; support attenuated two-hop delegation; prevent requester and actor/principal conflicts; freeze policy/evidence versions; construct typed provenance; verify historical execution and document commitments; evaluate correctness, integrity, overhead and validator availability.</p>
+<p><strong>Method:</strong> Solidity contracts execute deterministic rules on Hardhat or a Besu QBFT network. A browser wallet signs each action. An Express application stores private evidence and salts, with SQLite metadata and a rebuildable projection. A separate event interpreter reconstructs workflow and authority history. Procurement supplies the case study; no payment system is included.</p>
+<p><strong>Literature basis:</strong> ten verified journal records, nine original studies and one survey. P1/P2/P3 support workflow/log concepts, P5 delegated capability ideas, P6/P8 evidence integrity, P7 authorization constraints, P9 hybrid architecture, P10 typed provenance. P4 remains abstract-only. Adjacent-domain methods are adaptations, not direct procurement validation.</p>
+<p><strong>Expected contribution:</strong> a specified integration and experimental evaluation of established mechanisms. The project does not claim a new consensus protocol, complete BPMN execution or automatic proof that documents and deliveries are truthful.</p>
+<p><strong>Deliverables:</strong> working portal/contracts/API, six-module architecture, revised literature matrix/analyses/BibTeX, tests, standalone audit verifier, reproducible raw measurements, network configuration, report, demo and presentation materials.</p>
+<h3>Ten-slide presentation outline</h3>
+<ol>
+<li>Problem: approval state alone cannot explain a decision.</li>
+<li>Research findings: compare ten papers and disclose access limits.</li>
+<li>Selected contribution: process constraints + authority + history + provenance.</li>
+<li>Six-module system architecture.</li>
+<li>Workflow: manager, conditional parallel join, procurement, supplier, buyer.</li>
+<li>Delegation: actor versus principal, two-hop attenuation and revocation.</li>
+<li>Data and provenance: private bytes, commitments, policy versions, typed links.</li>
+<li>Demonstration: one successful high-value request and one rejected attempt.</li>
+<li>Evaluation: actual test counts, raw timing results and validator observations.</li>
+<li>Limits, centralized alternative, governance and future work.</li>
+</ol>
+<p>Use <a href="../docs/slides.html">slides.html</a> for a browser presentation and PDF export.</p>
+<h3>Approximately three-minute explanation</h3>
+<p>Our project asks a stronger question than whether a purchase request was approved: who made each decision, whose authority they used, what evidence they considered, and which policy and earlier decisions allowed it.</p>
+<p>We reviewed ten recent journal papers. Workflow studies show how contracts and event logs can represent business processes. Delegation research supplies scoped authority ideas. The revised policy paper adds authorization constraints and separation of duties; the provenance paper adds agents, activities and entities. We reuse these established concepts rather than claiming that blockchain creates accountability automatically.</p>
+<p>The system has six modules: the portal, workflow management, policy and delegation, the blockchain ledger, evidence management, and provenance and audit. Workflow and policy enforcement execute in the contract. The portal signs actions and the API controls access to private documents.</p>
+<p>In our example, a manager reviews every request. A higher-value request additionally needs both finance and technical approval. Those decisions may arrive in either order, but procurement cannot issue an order until both succeed. The supplier then declares fulfillment and the buyer accepts or disputes it.</p>
+<p>A reviewer can delegate authority for one request and one stage, with a cap, expiry and action restrictions. A subdelegate can only narrow that authority. We check actor and principal conflicts, all delegation ancestors and current role epochs. A request retains its original policy and quotation version even after a new policy is published.</p>
+<p>Every decision creates a linked ledger record. Private files and stated reasons remain off-chain, with salted byte commitments. The audit interpreter replays policy, authority and dependencies and builds a graph connecting actors, decisions and evidence. It distinguishes changed documents from unavailable documents. An independent reader is needed if we want to remove reliance on the application operator&#39;s RPC service.</p>
+<p>Our evaluation focuses on failed actions as well as successful ones: premature ordering, conflicting reviewers, expired or revoked grants, stale transactions and tampered audit data. We report measured results separately from literature findings. Hashes cannot prove a document truthful or a delivery real, and a single-host network does not demonstrate independently governed organizations.</p>
+<h3>Likely faculty questions</h3>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Defensible answer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Why blockchain?</td>
+<td>Joint execution/history under multiple validator operators; a signed centralized log is preferable when one trusted owner suffices.</td>
+</tr>
+<tr>
+<td>What makes this substantial?</td>
+<td>Conditional/parallel semantics, scoped authority lineage, temporal policy context and independently checkable provenance.</td>
+</tr>
+<tr>
+<td>What is new?</td>
+<td>The specified integration and evaluation; no unverified scientific novelty claim.</td>
+</tr>
+<tr>
+<td>Is the parallel join proved by P2?</td>
+<td>No. P2 excludes parallel gateways; we specify and test our own ALL join.</td>
+</tr>
+<tr>
+<td>Why replace two papers?</td>
+<td>The expanded scope needs policy constraints and typed provenance more directly than specialized log indexes and a broad audit survey.</td>
+</tr>
+<tr>
+<td>Does P7 run our policy engine?</td>
+<td>No. Its medical authorization model and off-chain policy evaluation differ from our bounded on-chain rules.</td>
+</tr>
+<tr>
+<td>Can a delegate become more powerful?</td>
+<td>Contract attenuation rejects wider scope, actions, cap or expiry; ancestry is checked on use.</td>
+</tr>
+<tr>
+<td>What happens after role removal?</td>
+<td>New actions lose eligibility; epochs invalidate older principal grants; valid past decisions retain their historical context.</td>
+</tr>
+<tr>
+<td>Can the evidence be deleted?</td>
+<td>Yes. Verification reports unavailability; backups and retention are required.</td>
+</tr>
+<tr>
+<td>Does a hash prove a delivery happened?</td>
+<td>No. It verifies supplied bytes relative to a commitment; delivery remains a signed claim.</td>
+</tr>
+<tr>
+<td>Can the API forge approvals?</td>
+<td>It lacks users&#39; production keys. Contracts check signed transaction senders; demo keys are explicitly public fixtures.</td>
+</tr>
+<tr>
+<td>Can the whole log be rewritten?</td>
+<td>An independent ledger reader/checkpoint is needed to detect a completely substituted operator-controlled history.</td>
+</tr>
+<tr>
+<td>Why not a graph database?</td>
+<td>The graph is a logical model; SQLite and event replay suffice for this bounded workload.</td>
+</tr>
+<tr>
+<td>What does one-validator failure show?</td>
+<td>Observed availability under the configured four-validator network, not a general Byzantine-security proof.</td>
+</tr>
+<tr>
+<td>Is this production ready?</td>
+<td>No. Key management, independent governance, hardening, retention, external review and broader testing remain deployment responsibilities.</td>
+</tr>
+</tbody></table>
+<h3>Reading order</h3>
+<p>P9 architecture → P1/P2 workflow → P3 event extraction → P5 delegation → P7 authorization constraints → P10 provenance model → P6/P8 evidence → P4 abstract and access caveat. The matrix and source-specific reviews preserve what was actually verified.</p>
+<h2>12. Verified journal references</h2>
+<p><strong>[P1]</strong> Xuling Ye; Xingyu Tao; Jack C. P. Cheng; Markus König (2026). Cascaded and upgradable smart contracts for blockchain-aided construction business process management. <em>Automation in Construction 182, 106695</em>. <a href="https://doi.org/10.1016/j.autcon.2025.106695">DOI: 10.1016/j.autcon.2025.106695</a>; <a href="https://www.sciencedirect.com/science/article/pii/S0926580525007356">publisher</a>. <a href="https://www.researchgate.net/publication/398373948_Cascaded_and_upgradable_smart_contracts_for_blockchain-aided_construction_business_process_management">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P2]</strong> Jun Jin; Le Yan; Yidan Zou; Jie Li; Zhen Yu (2024). Research on Smart Contract Verification and Generation Method Based on BPMN. <em>Mathematics 12(14), 2158</em>. <a href="https://doi.org/10.3390/math12142158">DOI: 10.3390/math12142158</a>; <a href="https://www.mdpi.com/2227-7390/12/14/2158">publisher</a>. <a href="https://mdpi-res.com/d_attachment/mathematics/mathematics-12-02158/article_deploy/mathematics-12-02158.pdf">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P3]</strong> Fouzia Alzhrani; Kawther Saeedi; Liping Zhao (2024). A process-aware framework to support Process Mining from blockchain applications. <em>Journal of King Saud University - Computer and Information Sciences 36(2), 101956</em>. <a href="https://doi.org/10.1016/j.jksuci.2024.101956">DOI: 10.1016/j.jksuci.2024.101956</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1319157824000454">publisher</a>. <a href="https://link.springer.com/article/10.1016/j.jksuci.2024.101956">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P4]</strong> Sandeep Kumar Singh; Mamata Jenamani (2024). ProcessChain: a blockchain-based framework for privacy preserving cross-organizational business process mining from distributed event logs. <em>Business Process Management Journal 30(1), 239–269</em>. <a href="https://doi.org/10.1108/BPMJ-11-2022-0558">DOI: 10.1108/BPMJ-11-2022-0558</a>; <a href="https://doi.org/10.1108/BPMJ-11-2022-0558">publisher</a>. Abstract/preview reviewed only.</p>
+<p><strong>[P5]</strong> Rahma Mukta; Shantanu Pal; Kowshik Chowdhury; Michael Hitchens; Hye-young Paik; Salil S. Kanhere (2026). Zero trust-driven access control delegation using blockchain. <em>Blockchain: Research and Applications 7(1), 100319</em>. <a href="https://doi.org/10.1016/j.bcra.2025.100319">DOI: 10.1016/j.bcra.2025.100319</a>; <a href="https://www.sciencedirect.com/science/article/pii/S2096720925000466">publisher</a>. <a href="https://doi.org/10.1016/j.bcra.2025.100319">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P6]</strong> Shan Wang; Ming Yang; Shan Jiang; Fei Chen; Yue Zhang; Xinwen Fu (2024). BBS: A secure and autonomous blockchain-based big-data sharing system. <em>Journal of Systems Architecture 150, 103133</em>. <a href="https://doi.org/10.1016/j.sysarc.2024.103133">DOI: 10.1016/j.sysarc.2024.103133</a>; <a href="https://www.sciencedirect.com/science/article/pii/S1383762124000705">publisher</a>. <a href="https://ws1994.github.io/shanwang.github.io/files/J2_JSA2024_BBS.pdf">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P7]</strong> Ramadan Abdunabi; Md Al Amin; Rejina Basnet (2026). Enforcing authorization policy in body area networks: a blockchain and smart contract-based approach for integrity assurance. <em>International Journal of Information Security 25, article 132</em>. <a href="https://doi.org/10.1007/s10207-026-01300-7">DOI: 10.1007/s10207-026-01300-7</a>; <a href="https://link.springer.com/article/10.1007/s10207-026-01300-7">publisher</a>. <a href="https://link.springer.com/content/pdf/10.1007/s10207-026-01300-7.pdf">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P8]</strong> Bilal Alagha; Ilker Ozcelik (2025). BEATS: Practical Audit Trail in Blockchain Systems. <em>IEEE Access 13, 109657–109669</em>. <a href="https://doi.org/10.1109/ACCESS.2025.3582722">DOI: 10.1109/ACCESS.2025.3582722</a>; <a href="https://ieeexplore.ieee.org/document/11048856/">publisher</a>. <a href="https://www.researchgate.net/publication/392995972_BEATS_Practical_Audit_Trail_in_Blockchain_Systems">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P9]</strong> Thanh Linh Nguyen; Lam Nguyen; Thong Hoang; Dilum Bandara; Qin Wang; Qinghua Lu; Xiwei Xu; Liming Zhu; Shiping Chen (2025). Blockchain-Empowered Trustworthy Data Sharing: Fundamentals, Applications, and Challenges. <em>ACM Computing Surveys 57(8), article 195, 1–36</em>. <a href="https://doi.org/10.1145/3718082">DOI: 10.1145/3718082</a>; <a href="https://dl.acm.org/doi/10.1145/3718082">publisher</a>. <a href="https://doi.org/10.1145%2F3718082">Reviewed full text/manuscript</a>.</p>
+<p><strong>[P10]</strong> Erik Kleinsteuber; Tarek Al Mustafa; Franziska Zander; Birgitta König-Ries; Samira Babalou (2024). Managing Provenance Data in Knowledge Graph Management Platforms. <em>Datenbank-Spektrum 24, 43–52</em>. <a href="https://doi.org/10.1007/s13222-023-00463-0">DOI: 10.1007/s13222-023-00463-0</a>; <a href="https://link.springer.com/article/10.1007/s13222-023-00463-0">publisher</a>. <a href="https://link.springer.com/content/pdf/10.1007/s13222-023-00463-0.pdf">Reviewed full text/manuscript</a>.</p>
+</body></html>

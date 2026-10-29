@@ -1,0 +1,51 @@
+flowchart TB
+    U["Requester · Manager · Finance · Technical reviewer<br/>Procurement · Supplier · Governance admin"]
+    A["Auditor"]
+    UI["React + Vite portal<br/>Tasks · Decisions · Policy versions · Provenance graph"]
+    W["User wallet<br/>Login signatures and actor-signed transactions"]
+    API["Express / TypeScript API<br/>Sessions · Uploads · Authorized reads · Audit exports"]
+    DB[("SQLite<br/>Drafts · Payloads · Derived graph and query index")]
+    FILES[("Private evidence storage<br/>Exact document/reason bytes · Salts · Backups")]
+    RPC["Besu JSON-RPC<br/>Transaction submission · State · Receipts · Logs"]
+    IX["Event indexer and graph projector<br/>Valid committed events only · Replay / rebuild"]
+    VERIFY["Standalone audit verifier<br/>Historical policy replay · Authority and dependency checks<br/>Evidence hashes · Sequence / predecessor links"]
+
+    subgraph NET["Permissioned Besu network — Solidity application replicated on validators"]
+        direction TB
+        subgraph CONTRACTS["Logical smart-contract modules"]
+            direction LR
+            ENGINE["Workflow engine<br/>Assignments · Branches · Parallel approval join"]
+            POLICY["Policy and identity registry<br/>Immutable versions · Roles · Organizations · Epochs"]
+            DELEG["Delegation manager<br/>Scope · Two-hop lineage · Expiry · Revocation"]
+            PROV["Provenance commitments and events<br/>Actor · Policy · Grant · Evidence · Predecessor"]
+        end
+        V["QBFT consensus — four validators<br/>Buyer organization · Supplier organization · Auditor organization · Consortium operator"]
+        ENGINE -->|"check policy and eligibility"| POLICY
+        ENGINE -->|"check every authority ancestor"| DELEG
+        ENGINE -->|"atomic state update and event"| PROV
+        CONTRACTS -. "same application executed and validated" .-> V
+    end
+
+    U --> UI
+    A --> UI
+    UI <-->|"login / content / graph queries"| API
+    UI -->|"request signature"| W
+    W -->|"signed transaction"| RPC
+    API <-->|"read state and verify receipts"| RPC
+    API <--> DB
+    API <--> FILES
+    RPC --> ENGINE
+    RPC -->|"confirmed events / receipts"| IX
+    IX -->|"rebuildable projection"| DB
+    A --> VERIFY
+    API -->|"evidence and graph bundle: verify before trusting"| VERIFY
+    RPC -->|"ledger data from trusted node / checkpoint"| VERIFY
+
+    classDef chain fill:#eaf2ff,stroke:#3561a7,color:#142e56
+    classDef app fill:#e8f5f1,stroke:#2b7b69,color:#173e35
+    classDef storage fill:#fff6e5,stroke:#ad7d28,color:#594318
+    classDef audit fill:#f0eafb,stroke:#7654a6,color:#3a2855
+    class ENGINE,POLICY,DELEG,PROV,V,RPC chain
+    class UI,W,API,IX app
+    class DB,FILES storage
+    class VERIFY audit

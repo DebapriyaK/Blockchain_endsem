@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "date": "2026-10-29T04:07:50.753Z",
+  "validators": [
+    "0x096fba37f20a9ab6ef0e873cd0853a5d4329c44d",
+    "0x177b3ec82adeb291762269b0927829cb997c9567",
+    "0x851eb7aa39e4497dfd41e9cb63e385212a647d2f",
+    "0xbfff383c345475501782315968f1736a4102b737"
+  ],
+  "checkpoint": {
+    "blockNumber": "5896",
+    "blockHash": "0x079820cd3915971b4286e166f5f885c4075928147b181ec625ec8ced1e3e6529"
+  },
+  "readerHeights": [
+    "5896",
+    "5896",
+    "5896",
+    "5896"
+  ],
+  "ledgerReplay": true,
+  "requests": 6,
+  "scope": "Four separate validator RPC processes on one host; checks agreement and existing deployment replay, not independent organizational governance."
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1080" viewBox="0 0 1700 1080" role="img" aria-labelledby="title desc">
+<title id="title">Enterprise workflow accountability architecture</title>
+<desc id="desc">Actor-signed Solidity workflow actions on a four-validator Besu network, with off-chain evidence, a derived provenance graph and a standalone audit verifier.</desc>
+<rect width="1700" height="1080" fill="#f7f9fc"/>
+<text x="60" y="65" font-family="Segoe UI,Arial,sans-serif" font-size="36" fill="#162b48" font-weight="600" text-anchor="start">Tracework: System Architecture</text>
+<text x="60" y="104" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#586b83" font-weight="400" text-anchor="start">Six functional modules · Policy-driven workflow accountability and decision provenance</text>
+<rect x="60" y="180" width="480" height="190" rx="14" fill="#e9f6f2" stroke="#82b8a8" stroke-width="1.6"/>
+<text x="80" y="212" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#1c5948" font-weight="600" text-anchor="start">1. User Portal</text>
+<text x="80" y="241" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Create requests and review tasks</text>
+<text x="80" y="266" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Sign decisions and delegations</text>
+<text x="80" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Inspect history and audit results</text>
+<rect x="610" y="180" width="480" height="190" rx="14" fill="#e9f6f2" stroke="#82b8a8" stroke-width="1.6"/>
+<text x="630" y="212" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#1c5948" font-weight="600" text-anchor="start">2. Workflow Management</text>
+<text x="630" y="241" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Sequential and conditional stages</text>
+<text x="630" y="266" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Parallel approvals: both required</text>
+<text x="630" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Guarded transitions and outcomes</text>
+<rect x="1160" y="180" width="480" height="190" rx="14" fill="#e9f6f2" stroke="#82b8a8" stroke-width="1.6"/>
+<text x="1180" y="212" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#1c5948" font-weight="600" text-anchor="start">3. Policy and Delegation</text>
+<text x="1180" y="241" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Roles and separation of duties</text>
+<text x="1180" y="266" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Versioned rules and scoped grants</text>
+<text x="1180" y="291" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Two-hop limits, expiry and revocation</text>
+<rect x="60" y="620" width="480" height="190" rx="14" fill="#fff7e7" stroke="#d7b776" stroke-width="1.6"/>
+<text x="80" y="652" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#70551b" font-weight="600" text-anchor="start">5. Evidence Management</text>
+<text x="80" y="681" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Private quotations, reasons and receipts</text>
+<text x="80" y="706" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Retained exact bytes and random salts</text>
+<text x="80" y="731" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Controlled access and content hashes</text>
+<rect x="610" y="620" width="480" height="190" rx="14" fill="#eaf2ff" stroke="#8daed6" stroke-width="1.6"/>
+<text x="630" y="652" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#234d86" font-weight="600" text-anchor="start">4. Blockchain Ledger</text>
+<text x="630" y="681" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Signed actions and ordered history</text>
+<text x="630" y="706" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Shared state and hash commitments</text>
+<text x="630" y="731" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Hardhat / four-validator Besu QBFT</text>
+<rect x="1160" y="620" width="480" height="190" rx="14" fill="#f1ebfc" stroke="#b29bd5" stroke-width="1.6"/>
+<text x="1180" y="652" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#5c4085" font-weight="600" text-anchor="start">6. Provenance and Audit</text>
+<text x="1180" y="681" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Actor, decision and evidence links</text>
+<text x="1180" y="706" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Historical authority and policy replay</text>
+<text x="1180" y="731" font-family="Segoe UI,Arial,sans-serif" font-size="17.5" fill="#26364d" font-weight="400" text-anchor="start">Verified / mismatched / unavailable</text>
+<path d="M 540,275 L 610,275" fill="none" stroke="#5c738d" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="610,275 599.9560216565646,279.48536498365524 599.9560216565646,270.51463501634476" fill="#5c738d"/>
+<path d="M 1160,275 L 1090,275" fill="none" stroke="#5c738d" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="1090,275 1100.0439783434354,270.51463501634476 1100.0439783434354,279.48536498365524" fill="#5c738d"/>
+<path d="M 300,370 L 300,620" fill="none" stroke="#5c738d" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="300,620 295.51463501634476,609.9560216565646 304.48536498365524,609.9560216565646" fill="#5c738d"/>
+<path d="M 850,370 L 850,620" fill="none" stroke="#5c738d" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="850,620 845.5146350163448,609.9560216565646 854.4853649836552,609.9560216565646" fill="#5c738d"/>
+<path d="M 1090,715 L 1160,715" fill="none" stroke="#5c738d" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="1160,715 1149.9560216565646,719.4853649836552 1149.9560216565646,710.5146350163448" fill="#5c738d"/>
+<path d="M 300,810 L 300,925 L 1400,925 L 1400,810" fill="none" stroke="#5c738d" stroke-width="2.3" stroke-linejoin="round"/>
+<polygon points="1400,810 1404.4853649836552,820.0439783434354 1395.5146350163448,820.0439783434354" fill="#5c738d"/>
+<text x="318" y="520" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#70551b" font-weight="400" text-anchor="start">Private documents</text>
+<text x="868" y="520" font-family="Segoe UI,Arial,sans-serif" font-size="18" fill="#234d86" font-weight="400" text-anchor="start">Enforced actions</text>
+<text x="850" y="980" font-family="Segoe UI,Arial,sans-serif" font-size="21" fill="#26364d" font-weight="600" text-anchor="middle">Workflow and policy enforcement execute in Solidity on the blockchain.</text>
+<text x="850" y="1015" font-family="Segoe UI,Arial,sans-serif" font-size="17" fill="#586b83" font-weight="400" text-anchor="middle">Arrows show functional information flow. Evidence bytes stay off-chain; their commitments enter signed actions.</text>
+</svg>

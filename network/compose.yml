@@ -1,0 +1,76 @@
+name: tracework-qbft
+services:
+  validator1:
+    image: hyperledger/besu:26.10.1
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx768m"
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.11","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    volumes:
+      - ./generated/genesis.json:/network/genesis.json:ro
+      - ./generated/node1/permissions.toml:/network/permissions.toml
+      - ./generated/static-nodes.json:/network/static-nodes.json:ro
+      - ./generated/node1/key:/network/key:ro
+      - validator1-data:/data
+    ports:
+      - "127.0.0.1:8546:8545"
+    networks:
+      qbft:
+        ipv4_address: 172.29.74.11
+  validator2:
+    image: hyperledger/besu:26.10.1
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx768m"
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.12","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    volumes:
+      - ./generated/genesis.json:/network/genesis.json:ro
+      - ./generated/node2/permissions.toml:/network/permissions.toml
+      - ./generated/static-nodes.json:/network/static-nodes.json:ro
+      - ./generated/node2/key:/network/key:ro
+      - validator2-data:/data
+    ports:
+      - "127.0.0.1:8547:8545"
+    networks:
+      qbft:
+        ipv4_address: 172.29.74.12
+  validator3:
+    image: hyperledger/besu:26.10.1
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx768m"
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.13","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    volumes:
+      - ./generated/genesis.json:/network/genesis.json:ro
+      - ./generated/node3/permissions.toml:/network/permissions.toml
+      - ./generated/static-nodes.json:/network/static-nodes.json:ro
+      - ./generated/node3/key:/network/key:ro
+      - validator3-data:/data
+    ports:
+      - "127.0.0.1:8548:8545"
+    networks:
+      qbft:
+        ipv4_address: 172.29.74.13
+  validator4:
+    image: hyperledger/besu:26.10.1
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx768m"
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.14","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    volumes:
+      - ./generated/genesis.json:/network/genesis.json:ro
+      - ./generated/node4/permissions.toml:/network/permissions.toml
+      - ./generated/static-nodes.json:/network/static-nodes.json:ro
+      - ./generated/node4/key:/network/key:ro
+      - validator4-data:/data
+    ports:
+      - "127.0.0.1:8549:8545"
+    networks:
+      qbft:
+        ipv4_address: 172.29.74.14
+networks:
+  qbft:
+    ipam:
+      config:
+        - subnet: 172.29.74.0/24
+volumes:
+  validator1-data: {}
+  validator2-data: {}
+  validator3-data: {}
+  validator4-data: {}
