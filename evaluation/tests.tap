@@ -1,150 +1,150 @@
 TAP version 13
-# (node:17964) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:7308) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: wallet challenge is origin-bound, one-use, signed and expiry checked
 ok 1 - wallet challenge is origin-bound, one-use, signed and expiry checked
   ---
-  duration_ms: 321.7904
+  duration_ms: 382.2864
   type: 'test'
   ...
 # Subtest: private evidence ACL, verified download, changed and missing bytes, auditor export
 ok 2 - private evidence ACL, verified download, changed and missing bytes, auditor export
   ---
-  duration_ms: 641.3408
+  duration_ms: 619.1976
   type: 'test'
   ...
 # Subtest: revoking delegated authority removes future private-document access
 ok 3 - revoking delegated authority removes future private-document access
   ---
-  duration_ms: 550.3182
+  duration_ms: 316.7644
   type: 'test'
   ...
 # Subtest: malformed authentication and upload fields return client errors
 ok 4 - malformed authentication and upload fields return client errors
   ---
-  duration_ms: 59.0026
+  duration_ms: 42.1481
   type: 'test'
   ...
 # Subtest: uploads enforce size/type and revoked membership loses its session
 ok 5 - uploads enforce size/type and revoked membership loses its session
   ---
-  duration_ms: 364.6349
+  duration_ms: 216.0339
   type: 'test'
   ...
 # Subtest: audit log retrieval pages long histories and adapts to smaller RPC limits
 ok 6 - audit log retrieval pages long histories and adapts to smaller RPC limits
   ---
-  duration_ms: 4.1947
+  duration_ms: 4.1441
   type: 'test'
   ...
 # Subtest: audit retrieval preserves non-range errors and rejects invalid page sizes
 ok 7 - audit retrieval preserves non-range errors and rejects invalid page sizes
   ---
-  duration_ms: 1.2332
+  duration_ms: 1.313
   type: 'test'
   ...
-# (node:22468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (node:25668) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 # (Use `node --trace-warnings ...` to show where the warning was created)
 # Subtest: centralized signed baseline rejects altered signatures, invalid workflow and log tampering
 ok 8 - centralized signed baseline rejects altered signatures, invalid workflow and log tampering
   ---
-  duration_ms: 290.0102
+  duration_ms: 255.5577
   type: 'test'
   ...
 # Subtest: enrollment preserves one-wallet person identity and administrator control
 ok 9 - enrollment preserves one-wallet person identity and administrator control
   ---
-  duration_ms: 176.918
+  duration_ms: 159.64
   type: 'test'
   ...
 # Subtest: an intermediate delegate changing organization invalidates descendant use
 ok 10 - an intermediate delegate changing organization invalidates descendant use
   ---
-  duration_ms: 231.5058
+  duration_ms: 202.6645
   type: 'test'
   ...
 # Subtest: low-value workflow completes with separate supplier and buyer claims
 ok 11 - low-value workflow completes with separate supplier and buyer claims
   ---
-  duration_ms: 405.1422
+  duration_ms: 312.8962
   type: 'test'
   ...
 # Subtest: parallel finance and technical ALL join allows either order; premature order fails
 ok 12 - parallel finance and technical ALL join allows either order; premature order fails
   ---
-  duration_ms: 438.3644
+  duration_ms: 361.1243
   type: 'test'
   ...
 # Subtest: manager and parallel rejection are terminal, buyer dispute is terminal
 ok 13 - manager and parallel rejection are terminal, buyer dispute is terminal
   ---
-  duration_ms: 502.8754
+  duration_ms: 383.6589
   type: 'test'
   ...
 # Subtest: unassigned actor, empty reason, duplicate IDs and duplicate operations are rejected atomically
 ok 14 - unassigned actor, empty reason, duplicate IDs and duplicate operations are rejected atomically
   ---
-  duration_ms: 179.061
+  duration_ms: 109.0333
   type: 'test'
   ...
 # Subtest: two-hop delegated approval retains actor and principal; third hop and widening fail
 ok 15 - two-hop delegated approval retains actor and principal; third hop and widening fail
   ---
-  duration_ms: 358.6942
+  duration_ms: 253.7112
   type: 'test'
   ...
 # Subtest: parent revocation invalidates descendants, historical decisions remain valid
 ok 16 - parent revocation invalidates descendants, historical decisions remain valid
   ---
-  duration_ms: 409.5363
+  duration_ms: 282.6903
   type: 'test'
   ...
 # Subtest: expiry, requester delegation, wrong organization, narrowed action set and cap are enforced
 ok 17 - expiry, requester delegation, wrong organization, narrowed action set and cap are enforced
   ---
-  duration_ms: 186.059
+  duration_ms: 112.2891
   type: 'test'
   ...
 # Subtest: separation of duties checks actor and effective principal across delegations
 ok 18 - separation of duties checks actor and effective principal across delegations
   ---
-  duration_ms: 389.7694
+  duration_ms: 235.1564
   type: 'test'
   ...
 # Subtest: membership epoch removal/re-addition never revives principal grants
 ok 19 - membership epoch removal/re-addition never revives principal grants
   ---
-  duration_ms: 295.2986
+  duration_ms: 205.01
   type: 'test'
   ...
 # Subtest: frozen policy versions and replacement evidence require fresh approvals
 ok 20 - frozen policy versions and replacement evidence require fresh approvals
   ---
-  duration_ms: 362.8173
+  duration_ms: 179.2745
   type: 'test'
   ...
 # Subtest: stale parallel actions must refresh sequence; repeat task cannot overwrite approval
 ok 21 - stale parallel actions must refresh sequence; repeat task cannot overwrite approval
   ---
-  duration_ms: 197.1536
+  duration_ms: 134.3693
   type: 'test'
   ...
 # Subtest: projection deletion, reordering and modification are detected, graph has causal and authority edges
 ok 22 - projection deletion, reordering and modification are detected, graph has causal and authority edges
   ---
-  duration_ms: 295.0052
+  duration_ms: 194.4922
   type: 'test'
   ...
 # Subtest: chain reset/deployment mismatch is rejected
 ok 23 - chain reset/deployment mismatch is rejected
   ---
-  duration_ms: 10.8696
+  duration_ms: 5.8485
   type: 'test'
   ...
 # Subtest: exact-byte salted commitment distinguishes changed content and salt
 ok 24 - exact-byte salted commitment distinguishes changed content and salt
   ---
-  duration_ms: 2.319
+  duration_ms: 1.5175
   type: 'test'
   ...
 1..24
@@ -155,4 +155,4 @@ ok 24 - exact-byte salted commitment distinguishes changed content and salt
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 14999.3672
+# duration_ms 22547.8241

@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-22T11:16:44.268Z",
+  "scope": "Fresh finite verification of the bounded academic procurement implementation on this Windows host. Does not certify production security, independent organizational operation, truthful documents or physical delivery.",
+  "readyForLocalAcademicDemo": true,
+  "productionReady": false,
+  "portal": "http://127.0.0.1:5173",
+  "portalChain": {
+    "chainId": 31337,
+    "runId": "0xdf37f32ddc3dcde2368e718ba4e68e4da2d124e1106c550362aa6f0d28aaf587",
+    "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "ephemeral": true,
+    "activePolicy": 3,
+    "thresholdINR": 25000
+  },
+  "checks": {
+    "automatedTests": {
+      "date": "2026-11-22T02:36:38.908Z",
+      "isolated": true,
+      "total": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "build": {
+      "passed": true,
+      "command": "npm.cmd run build"
+    },
+    "formatting": {
+      "passed": true,
+      "command": "npm.cmd run format:check"
+    },
+    "browser": {
+      "passed": true,
+      "date": "2026-11-22T11:15:33.565Z",
+      "report": "evaluation/browser-result.json",
+      "workflow": [
+        "signed wallet login",
+        "request and private quotation",
+        "manager",
+        "finance",
+        "join waits for technical",
+        "technical",
+        "procurement",
+        "supplier",
+        "buyer acceptance",
+        "auditor replay and verified evidence",
+        "export",
+        "responsive layout"
+      ]
+    },
+    "extendedBrowser": {
+      "passed": true,
+      "date": "2026-11-22T11:14:48.419Z",
+      "report": "evaluation/readiness-2026-11-22-browser-extended.json",
+      "scenarios": [
+        "Uploaded a real synthetic file; two-hop delegation approved in the website with distinct actor and manager principal.",
+        "Revoking the parent disables the child grant and removes the subdelegate's access to the request.",
+        "Quotation revision starts fresh manager review and links to the original; the original remains actionable.",
+        "A pending V1 request keeps its old manager-only path; a new V2 request requires finance and technical reviews.",
+        "Published V3 to restore the original INR 25,000 threshold without overwriting policy history.",
+        "A manager rejection reaches the terminal Rejected state.",
+        "Historical replay and evidence verification still succeed after delegation, revocation and policy changes."
+      ]
+    },
+    "auditBundles": {
+      "passed": 5,
+      "total": 5,
+      "report": "evaluation/standalone-audit-tests.json"
+    },
+    "benchmark": {
+      "passed": true,
+      "transactions": 1890,
+      "requests": 270,
+      "throughputOpsPerSecond": 31.244865830008184,
+      "report": "evaluation/readiness-2026-11-22-benchmark.json",
+      "scope": "Hardhat local workload and bounded in-memory signed SQLite comparison; not production Besu performance."
+    },
+    "network": {
+      "passed": true,
+      "replayVerified": true,
+      "validatorCount": 4,
+      "recoveryMs": 83069.75580000001,
+      "allReadersAgree": true,
+      "report": "evaluation/readiness-2026-11-22-network-results.json",
+      "scope": "Four Docker validators on one Windows host through Linux Docker Desktop; crash/outage availability only, not independent organizations or Byzantine attack proof."
+    },
+    "documentConsistency": {
+      "passed": true,
+      "scope": "Citation/DOI consistency, file contents and layout checks; no new literature claim verification performed in this audit."
+    }
+  },
+  "changes": [
+    {
+      "file": "index.html",
+      "description": "Added an explicit empty favicon to remove the missing favicon.ico request that caused the browser console check to fail."
+    }
+  ],
+  "earlierAttempt": {
+    "name": "First network outage check during interrupted session",
+    "outcome": "Recovery observation and subsequent receipt timed out; all validators were restored. A complete uninterrupted repeat passed.",
+    "observedRecoveryMs": 4579806.2666
+  },
+  "assessment": {
+    "level": "Strong academic prototype with substantial workflow, authority and audit integration.",
+    "novelty": "Integration of established mechanisms in a bounded procurement model; these tests do not establish a new blockchain protocol or scientific novelty."
+  },
+  "knownGaps": [
+    "No in-place reassignment when an assigned reviewer loses their role; current authority checks block further action.",
+    "A linked quotation revision requires new approvals but leaves the original request actionable; no cancellation or supersession state.",
+    "Seeded role assignments in the portal; no general workflow designer or complete organizational enrollment interface.",
+    "Provenance is available as counts, relationship rows and typed JSON; no interactive graph visualization.",
+    "State refresh replays the full ledger and rewrites the SQLite projection; incremental indexing and pagination are needed for scale.",
+    "The local demo chain is ephemeral; persistent demo orchestration and repeatable scenario reset would improve presentation reliability.",
+    "Private evidence is stored in local files with SQLite metadata; encrypted storage, backup/restore automation and retention need deployment work.",
+    "Supplier fulfillment and order issuance are signed workflow claims; there is no payment, vendor ordering or physical-delivery integration.",
+    "The four validators share one host; independent operators, identity governance and production key management are outside the demonstration."
+  ],
+  "notFreshlyTested": [
+    "Browser extension wallet flow",
+    "Website served against Besu with an enrolled external wallet",
+    "Production security review and independent multi-organization deployment"
+  ],
+  "recommendedPriorities": [
+    "Auditable reviewer reassignment",
+    "Cancellation and supersession of earlier versions",
+    "Interactive provenance graph",
+    "Human-readable role administration and live status refresh",
+    "Persistent demo configuration and incremental event indexing"
+  ],
+  "researchMeasurements": "Original graph and network experiment files were preserved. New measurements use readiness-2026-11-22 filenames; the paper and PPT were not regenerated."
+}

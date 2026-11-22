@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "date": "2026-11-22T11:14:48.419Z",
+  "steps": [
+    "Uploaded a real synthetic file; two-hop delegation approved in the website with distinct actor and manager principal.",
+    "Revoking the parent disables the child grant and removes the subdelegate's access to the request.",
+    "Quotation revision starts fresh manager review and links to the original; the original remains actionable.",
+    "A pending V1 request keeps its old manager-only path; a new V2 request requires finance and technical reviews.",
+    "Published V3 to restore the original INR 25,000 threshold without overwriting policy history.",
+    "A manager rejection reaches the terminal Rejected state.",
+    "Historical replay and evidence verification still succeed after delegation, revocation and policy changes."
+  ],
+  "consoleErrors": [],
+  "requests": {
+    "delegated": "0x0ec64095ca3f8916832a4d3c94ddb9f5c0f1d62d88d98200d2eacf7aa77f6611",
+    "rejected": "0xe6ec4d94083fe251e72ee9f0614a325bc104243b790584e24013a610b1dfdb48",
+    "revision": "0xd397f7290326b128f03b8dc1541e2861b51f7f9ede1ed8dc7fdf035de3f7c1b3",
+    "oldPolicy": "0xcdb459b9503c78984497140f703cb01e401c3a391d15f75b69bdf60603ea4bc3",
+    "newPolicy": "0x727b4aae621e45b88951fbfbda5997bf86766a1dba4cce563f1c4032bd60b200"
+  },
+  "activePolicy": 3
+}

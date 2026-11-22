@@ -1,0 +1,116 @@
+{
+  "ok": true,
+  "date": "2026-11-22T11:11:54.510Z",
+  "image": "hyperledger/besu:26.10.1",
+  "deployment": {
+    "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "runId": "0xceadbfcfa993567bd49c1d34dc7c18876fc24eaeebd622910baeeaa46de4acd3",
+    "chainId": 1337,
+    "rpcUrl": "http://127.0.0.1:8546",
+    "startBlock": 34,
+    "genesisHash": "0xba35e2c2940743d7c2c8543b865686e778a93d1b3d5db7eb524d78d567901c53",
+    "deploymentTx": "0x56484084b485088296a0b073b638c4e75bfeb5c73e6f9ed4d8a51189734079f8"
+  },
+  "validators": [
+    "0x096fba37f20a9ab6ef0e873cd0853a5d4329c44d",
+    "0x177b3ec82adeb291762269b0927829cb997c9567",
+    "0x851eb7aa39e4497dfd41e9cb63e385212a647d2f",
+    "0xbfff383c345475501782315968f1736a4102b737"
+  ],
+  "peers": "0x3",
+  "rows": [
+    {
+      "scenario": "four-online",
+      "startBlock": 32523,
+      "endBlock": 32530,
+      "blocksProduced": 7,
+      "observedMs": 14042.6914
+    },
+    {
+      "scenario": "four-online-receipt",
+      "transactionHash": "0x7c34e4f02db960a47560bc183736b915a561ce18c90b66f76db500db37b8da31",
+      "blockNumber": 32532,
+      "latencyMs": 2702.1921999999977,
+      "success": true
+    },
+    {
+      "scenario": "one-offline-settling",
+      "startBlock": 32539,
+      "endBlock": 32540,
+      "blocksProduced": 1,
+      "observedMs": 6017.889300000003
+    },
+    {
+      "scenario": "one-offline",
+      "startBlock": 32540,
+      "endBlock": 32545,
+      "blocksProduced": 5,
+      "observedMs": 14049.159
+    },
+    {
+      "scenario": "one-offline-receipt",
+      "transactionHash": "0xf982a3c756022a022f8150e90a64e600bf9542ac498a1e2c96d9f4d8a88ca4af",
+      "blockNumber": 32546,
+      "latencyMs": 5067.0552000000025,
+      "success": true
+    },
+    {
+      "scenario": "two-offline-settling",
+      "startBlock": 32546,
+      "endBlock": 32546,
+      "blocksProduced": 0,
+      "observedMs": 6010.5234000000055
+    },
+    {
+      "scenario": "two-offline",
+      "startBlock": 32546,
+      "endBlock": 32546,
+      "blocksProduced": 0,
+      "observedMs": 14025.819500000012
+    },
+    {
+      "scenario": "recovery",
+      "startBlock": 32546,
+      "endBlock": 32547,
+      "blocksProduced": 1,
+      "observedMs": 83069.75580000001
+    },
+    {
+      "scenario": "recovery-receipt",
+      "transactionHash": "0x5d701c2ba36aac76cdb67f64637e4cbdd249a8c1aff1bc299fecff40a24b6611",
+      "blockNumber": 32548,
+      "latencyMs": 1922.1592000000237,
+      "success": true
+    }
+  ],
+  "commands": [
+    {
+      "args": [
+        "stop",
+        "validator4"
+      ],
+      "status": 0,
+      "output": " Container tracework-qbft-validator4-1 Stopping \n Container tracework-qbft-validator4-1 Stopped \n"
+    },
+    {
+      "args": [
+        "stop",
+        "validator3"
+      ],
+      "status": 0,
+      "output": " Container tracework-qbft-validator3-1 Stopping \n Container tracework-qbft-validator3-1 Stopped \n"
+    },
+    {
+      "args": [
+        "start",
+        "validator3",
+        "validator4"
+      ],
+      "status": 0,
+      "output": " Container tracework-qbft-validator4-1 Starting \n Container tracework-qbft-validator3-1 Starting \n Container tracework-qbft-validator3-1 Started \n Container tracework-qbft-validator4-1 Started \n"
+    }
+  ],
+  "replayVerified": true,
+  "completedRequest": "0x28bb58330fa9e24faeaea60206ebfb9c8daa1228b670a46cbcb56866e780f444",
+  "scope": "Four Docker validators on one Windows host through Linux Docker Desktop; crash/outage availability only, not independent organizations or Byzantine attack proof."
+}

@@ -1,0 +1,130 @@
+{
+  "date": "2026-11-22T09:12:21.631Z",
+  "system": "readiness-2026-11-22",
+  "chainId": 31337,
+  "requestsPerRepeat": 30,
+  "repeats": 3,
+  "concurrency": [
+    1,
+    5,
+    10
+  ],
+  "operations": 1890,
+  "successful": 1890,
+  "chainDurationMs": 60489.9381,
+  "throughputOpsPerSecond": 31.244865830008184,
+  "groups": [
+    {
+      "concurrency": 1,
+      "n": 630,
+      "medianMs": 33.59410000000025,
+      "p95Ms": 62.011999999999716
+    },
+    {
+      "concurrency": 5,
+      "n": 630,
+      "medianMs": 107.55010000000038,
+      "p95Ms": 166.40409999999974
+    },
+    {
+      "concurrency": 10,
+      "n": 630,
+      "medianMs": 284.9817000000039,
+      "p95Ms": 589.1054999999978
+    }
+  ],
+  "byOperation": [
+    {
+      "operation": 0,
+      "n": 270,
+      "medianMs": 115.41679999999906,
+      "p95Ms": 424.53169999999955,
+      "meanGas": 321142.4
+    },
+    {
+      "operation": 1,
+      "n": 270,
+      "medianMs": 97.23329999999987,
+      "p95Ms": 362.8700000000026,
+      "meanGas": 118347.66666666667
+    },
+    {
+      "operation": 2,
+      "n": 270,
+      "medianMs": 103.39310000000114,
+      "p95Ms": 539.7108000000007,
+      "meanGas": 78636.04444444444
+    },
+    {
+      "operation": 3,
+      "n": 270,
+      "medianMs": 114.00529999999708,
+      "p95Ms": 348.1503999999986,
+      "meanGas": 74381.57777777778
+    },
+    {
+      "operation": 4,
+      "n": 270,
+      "medianMs": 103.8752999999997,
+      "p95Ms": 375.7384999999995,
+      "meanGas": 71867.3111111111
+    },
+    {
+      "operation": 5,
+      "n": 270,
+      "medianMs": 104.88749999999709,
+      "p95Ms": 295.92369999999937,
+      "meanGas": 71900.93333333333
+    },
+    {
+      "operation": 6,
+      "n": 270,
+      "medianMs": 105.81379999999626,
+      "p95Ms": 672.3307000000059,
+      "meanGas": 71833.53333333334
+    }
+  ],
+  "baseline": {
+    "n": 1890,
+    "medianMs": 11.818800002336502,
+    "p95Ms": 42.05979999998817,
+    "verified": true,
+    "scope": "Same successful direct workflow events under fixed registry and policy, actor signatures, per-request replay and global duplicate-operation checks, in-memory SQLite append log. No network service, durable database, revision/delegation workload or multi-operator consensus."
+  },
+  "audit": {
+    "requestCount": 270,
+    "eventCount": 1902,
+    "replayMs": 5879.753199999999
+  },
+  "hashing": [
+    {
+      "bytes": 1024,
+      "n": 100,
+      "medianMs": 0.008399996906518936,
+      "p95Ms": 0.052799999713897705
+    },
+    {
+      "bytes": 65536,
+      "n": 100,
+      "medianMs": 0.0835999995470047,
+      "p95Ms": 0.2184000015258789
+    },
+    {
+      "bytes": 1048576,
+      "n": 100,
+      "medianMs": 1.1543000005185604,
+      "p95Ms": 1.4336000010371208
+    },
+    {
+      "bytes": 2097152,
+      "n": 100,
+      "medianMs": 2.1645000018179417,
+      "p95Ms": 2.426300000399351
+    }
+  ],
+  "runtime": {
+    "node": "v24.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  }
+}

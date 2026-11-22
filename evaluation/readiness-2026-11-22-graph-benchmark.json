@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-22T09:12:35.771Z",
+  "deployment": {
+    "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "runId": "0x86879ece9ac31c02f4812d205026d5b3d718e9e50b665d7e3bfdbe14f4d4286e",
+    "chainId": 31337,
+    "rpcUrl": "http://127.0.0.1:54511",
+    "startBlock": 1,
+    "genesisHash": "0x2afe07d0072e515dc84822fe2acc92d342a950f59af42cb214a57081051bb382",
+    "deploymentTx": "0x1cba8d0d1ffcd51e3acae444db3fa24480045901eff708f07045813302d1ff30",
+    "sourceHash": "325d1efb19d0f0a8ba1247dd6a6a6a99ab9d9326c5b84539169280e2a32d8bd8",
+    "codeHash": "0xda24d49d0aff04c9c9377f7e1926801c4dfd1dca4c705e28dfb57ba6f03193bd"
+  },
+  "rows": [
+    {
+      "requests": 10,
+      "events": 82,
+      "nodes": 94,
+      "edges": 540,
+      "replayMs": [
+        18.472200000000157,
+        12.766500000001543,
+        10.984200000000783
+      ],
+      "queryIterations": 1000,
+      "queryMedianMs": 0.0005000000001018634,
+      "queryP95Ms": 0.001299999999901047,
+      "relationshipsReturned": 3000
+    },
+    {
+      "requests": 100,
+      "events": 712,
+      "nodes": 814,
+      "edges": 5400,
+      "replayMs": [
+        287.9116000000013,
+        225.9952000000012,
+        233.07920000000013
+      ],
+      "queryIterations": 1000,
+      "queryMedianMs": 0.0008999999990919605,
+      "queryP95Ms": 0.0014000000010128133,
+      "relationshipsReturned": 3000
+    },
+    {
+      "requests": 250,
+      "events": 1762,
+      "nodes": 2014,
+      "edges": 13500,
+      "replayMs": [
+        427.2381999999998,
+        405.46440000000075,
+        355.66939999999886
+      ],
+      "queryIterations": 1000,
+      "queryMedianMs": 0.0007000000005064066,
+      "queryP95Ms": 0.0015000000003055902,
+      "relationshipsReturned": 3000
+    }
+  ],
+  "scope": "Pure in-process replay (3 repeats) and indexed adjacency lookups (1000 samples). Excludes network, SQL, UI and index construction from query timing."
+}
