@@ -1,7 +1,13 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-const original = JSON.parse(readFileSync("evaluation/demo-audit.json", "utf8"));
-mkdirSync(".runtime/audit-test", { recursive: true });
+import { join } from "node:path";
+const original = JSON.parse(
+  readFileSync(process.argv[2] ?? "evaluation/demo-audit.json", "utf8"),
+);
+const output = process.argv[3] ?? "evaluation";
+const temporary = join(".runtime", "audit-test-" + Date.now());
+mkdirSync(temporary, { recursive: true });
+mkdirSync(output, { recursive: true });
 const cases = [
   ["valid", (b) => {}, 0],
   [
@@ -41,7 +47,7 @@ const results = [];
 for (const [name, change, expected] of cases) {
   const b = structuredClone(original);
   change(b);
-  const path = ".runtime/audit-test/" + name + ".json";
+  const path = join(temporary, name + ".json");
   writeFileSync(path, JSON.stringify(b));
   const r = spawnSync(process.execPath, ["scripts/audit.mjs", path], {
     encoding: "utf8",
@@ -55,7 +61,7 @@ for (const [name, change, expected] of cases) {
   });
 }
 writeFileSync(
-  "evaluation/standalone-audit-tests.json",
+  join(output, "standalone-audit-tests.json"),
   JSON.stringify(results, null, 2),
 );
 for (const r of results)

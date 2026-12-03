@@ -4,7 +4,7 @@ services:
     image: hyperledger/besu:26.10.1
     environment:
       JAVA_OPTS: "-Xms256m -Xmx768m"
-    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.11","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.11","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001,http://127.0.0.1:3002","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
     volumes:
       - ./generated/genesis.json:/network/genesis.json:ro
       - ./generated/node1/permissions.toml:/network/permissions.toml
@@ -20,7 +20,7 @@ services:
     image: hyperledger/besu:26.10.1
     environment:
       JAVA_OPTS: "-Xms256m -Xmx768m"
-    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.12","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.12","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001,http://127.0.0.1:3002","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
     volumes:
       - ./generated/genesis.json:/network/genesis.json:ro
       - ./generated/node2/permissions.toml:/network/permissions.toml
@@ -36,7 +36,7 @@ services:
     image: hyperledger/besu:26.10.1
     environment:
       JAVA_OPTS: "-Xms256m -Xmx768m"
-    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.13","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.13","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001,http://127.0.0.1:3002","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
     volumes:
       - ./generated/genesis.json:/network/genesis.json:ro
       - ./generated/node3/permissions.toml:/network/permissions.toml
@@ -52,7 +52,7 @@ services:
     image: hyperledger/besu:26.10.1
     environment:
       JAVA_OPTS: "-Xms256m -Xmx768m"
-    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.14","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
+    command: ["--data-path=/data","--node-private-key-file=/network/key","--genesis-file=/network/genesis.json","--network-id=1337","--p2p-host=172.29.74.14","--p2p-port=30303","--nat-method=NONE","--discovery-enabled=false","--static-nodes-file=/network/static-nodes.json","--rpc-http-enabled","--rpc-http-host=0.0.0.0","--rpc-http-port=8545","--rpc-http-api=ETH,NET,WEB3,QBFT,PERM","--host-allowlist=localhost,127.0.0.1","--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001,http://127.0.0.1:3002","--permissions-nodes-config-file-enabled=true","--permissions-nodes-config-file=/network/permissions.toml","--permissions-accounts-config-file-enabled=true","--permissions-accounts-config-file=/network/permissions.toml","--min-gas-price=0","--logging=WARN"]
     volumes:
       - ./generated/genesis.json:/network/genesis.json:ro
       - ./generated/node4/permissions.toml:/network/permissions.toml

@@ -1,5 +1,8 @@
 import { chromium } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import assert from "node:assert/strict";
+import { clients } from "../lib/chain.mjs";
 const browser = await chromium.launch({
   headless: true,
   executablePath:
@@ -13,6 +16,10 @@ page.on("console", (message) => {
   if (message.type() === "error") errors.push(message.text());
 });
 const base = process.env.APP_URL ?? "http://127.0.0.1:3001";
+const output = process.env.BROWSER_OUTPUT_DIR ?? "evaluation";
+const screenshots = join(output, "screenshots");
+const expectedChain = Number(process.env.BROWSER_CHAIN_ID ?? 31337);
+mkdirSync(screenshots, { recursive: true });
 const waitIdle = () => page.locator(".loading").waitFor({ state: "hidden" });
 const login = async (name) => {
   await page.getByLabel("Demo actor").selectOption({ label: name });
@@ -31,6 +38,11 @@ async function decision(name, reason) {
     throw Error(await page.locator("[role=alert]").innerText());
 }
 try {
+  const bootstrap = await (
+    await page.request.get(base + "/api/bootstrap")
+  ).json();
+  assert.equal(bootstrap.deployment.chainId, expectedChain);
+  assert.equal(bootstrap.demoEnabled, true);
   await page.goto(base);
   await page.getByRole("button", { name: "Use demo wallet" }).waitFor();
   await login("Requester");
@@ -82,25 +94,66 @@ try {
       .count()
   )
     throw Error("Browser evidence verification failed");
-  mkdirSync("evaluation/screenshots", { recursive: true });
   await page.screenshot({
-    path: "evaluation/screenshots/workspace.png",
+    path: join(screenshots, "workspace.png"),
     fullPage: true,
   });
   const href = await page
     .getByRole("link", { name: "Export private audit bundle" })
     .getAttribute("href");
   const bundle = await (await page.request.get(base + href)).json();
-  writeFileSync("evaluation/demo-audit.json", JSON.stringify(bundle, null, 2));
+  assert.equal(bundle.deployment.chainId, expectedChain);
+  let validatorAgreement;
+  if (expectedChain === 1337) {
+    const readers = [8546, 8547, 8548, 8549].map(
+      (port) => clients(`http://127.0.0.1:${port}`, 1337).publicClient,
+    );
+    const blockNumber = BigInt(bundle.checkpoint.blockNumber);
+    const [ids, blocks, requests] = await Promise.all([
+      Promise.all(readers.map((reader) => reader.getChainId())),
+      Promise.all(readers.map((reader) => reader.getBlock({ blockNumber }))),
+      Promise.all(
+        readers.map((reader) =>
+          reader.readContract({
+            address: bundle.deployment.address,
+            abi: bootstrap.abi,
+            functionName: "requests",
+            args: [bundle.requestId],
+            blockNumber,
+          }),
+        ),
+      ),
+    ]);
+    assert.ok(ids.every((id) => id === 1337));
+    assert.ok(
+      blocks.every((block) => block.hash === bundle.checkpoint.blockHash),
+    );
+    assert.ok(
+      requests.every((request) => request[3] === 6 && request[6] === 7n),
+    );
+    assert.equal(new Set(requests.map((request) => request[7])).size, 1);
+    validatorAgreement = {
+      readers: 4,
+      chainId: 1337,
+      checkpoint: bundle.checkpoint,
+      state: "Completed",
+      sequence: 7,
+      head: requests[0][7],
+    };
+  }
+  writeFileSync(
+    join(output, "demo-audit.json"),
+    JSON.stringify(bundle, null, 2),
+  );
   await page.getByRole("button", { name: "System modules" }).click();
   await page.screenshot({
-    path: "evaluation/screenshots/modules.png",
+    path: join(screenshots, "modules.png"),
     fullPage: true,
   });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Workspace" }).click();
   await page.screenshot({
-    path: "evaluation/screenshots/mobile.png",
+    path: join(screenshots, "mobile.png"),
     fullPage: true,
   });
   if (
@@ -111,11 +164,15 @@ try {
     throw Error("Mobile viewport overflows horizontally");
   if (errors.length) throw Error(errors.join("; "));
   writeFileSync(
-    "evaluation/browser-result.json",
+    join(output, "browser-result.json"),
     JSON.stringify(
       {
         ok: true,
         date: new Date().toISOString(),
+        chainId: expectedChain,
+        deployment: bundle.deployment,
+        requestId: bundle.requestId,
+        validatorAgreement,
         steps: [
           "signed wallet login",
           "request and private quotation",
@@ -137,7 +194,7 @@ try {
     ),
   );
   console.log(
-    "Browser workflow passed: 7 signed workflow events, evidence verified, audit exported, responsive layout checked.",
+    `Browser workflow passed on chain ${expectedChain}: 7 signed workflow events, evidence verified, audit exported, responsive layout checked.${validatorAgreement ? " All four Besu readers agree." : ""}`,
   );
 } finally {
   await browser.close();

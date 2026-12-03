@@ -1,0 +1,44 @@
+{
+  "ok": true,
+  "date": "2026-12-03T17:40:07.218Z",
+  "chainId": 1337,
+  "deployment": {
+    "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "runId": "0xceadbfcfa993567bd49c1d34dc7c18876fc24eaeebd622910baeeaa46de4acd3",
+    "chainId": 1337,
+    "rpcUrl": "http://127.0.0.1:8546",
+    "startBlock": 34,
+    "genesisHash": "0xba35e2c2940743d7c2c8543b865686e778a93d1b3d5db7eb524d78d567901c53",
+    "deploymentTx": "0x56484084b485088296a0b073b638c4e75bfeb5c73e6f9ed4d8a51189734079f8"
+  },
+  "requestId": "0x94fdc8d10f28f5d19120c7a79839a4bb9c0e7f58bb9394fddd713e9ee26f771f",
+  "validatorAgreement": {
+    "readers": 4,
+    "chainId": 1337,
+    "checkpoint": {
+      "blockNumber": "34723",
+      "blockHash": "0x137f8fac2be2f72bb08e0137f566e507738a1a029d1848d332e86b81582b3e3d",
+      "runId": "0xceadbfcfa993567bd49c1d34dc7c18876fc24eaeebd622910baeeaa46de4acd3",
+      "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      "genesisHash": "0xba35e2c2940743d7c2c8543b865686e778a93d1b3d5db7eb524d78d567901c53"
+    },
+    "state": "Completed",
+    "sequence": 7,
+    "head": "0xf6b3cd78715d167c79ef5da4e000fbea3b71ce3ffc0c60c5c5fe43e6ee8bd30a"
+  },
+  "steps": [
+    "signed wallet login",
+    "request and private quotation",
+    "manager",
+    "finance",
+    "join waits for technical",
+    "technical",
+    "procurement",
+    "supplier",
+    "buyer acceptance",
+    "auditor replay and verified evidence",
+    "export",
+    "responsive layout"
+  ],
+  "consoleErrors": []
+}

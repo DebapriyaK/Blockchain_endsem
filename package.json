@@ -8,6 +8,7 @@
     "chain": "hardhat node --hostname 127.0.0.1",
     "setup": "node scripts/setup.mjs",
     "dev": "node scripts/dev.mjs",
+    "demo:besu": "node scripts/demo-besu.mjs",
     "start": "node server/index.mjs",
     "build": "vite build",
     "test": "node scripts/test.mjs",

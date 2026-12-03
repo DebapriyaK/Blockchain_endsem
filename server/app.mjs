@@ -10,10 +10,24 @@ const tokenHash = (s) => createHash("sha256").update(s).digest("hex");
 export function createApp(
   c,
   store,
-  { origin = process.env.APP_ORIGIN ?? "http://127.0.0.1:3001" } = {},
+  {
+    origin = process.env.APP_ORIGIN ?? "http://127.0.0.1:3001",
+    allowBesuDemo = process.env.ALLOW_BESU_DEMO === "1",
+  } = {},
 ) {
   const app = express(),
     allowed = new URL(origin);
+  const localHttp = (url) => {
+    try {
+      const value = new URL(url);
+      return (
+        value.protocol === "http:" &&
+        ["localhost", "127.0.0.1"].includes(value.hostname)
+      );
+    } catch {
+      return false;
+    }
+  };
   app.disable("x-powered-by");
   app.set("json replacer", (_, v) =>
     typeof v === "bigint" ? v.toString() : v,
@@ -67,8 +81,9 @@ export function createApp(
         role: a.role,
       })),
       demoEnabled:
-        c.d.chainId === 31337 &&
-        /^http:\/\/(127\.0\.0\.1|localhost):/.test(c.d.rpcUrl),
+        localHttp(origin) &&
+        localHttp(c.d.rpcUrl) &&
+        (c.d.chainId === 31337 || (c.d.chainId === 1337 && allowBesuDemo)),
     });
   });
   app.post("/api/auth/challenge", limit, async (req, res) => {

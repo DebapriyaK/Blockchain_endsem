@@ -115,7 +115,7 @@ for (let i = 1; i <= 4; i++) {
     "--rpc-http-port=8545",
     "--rpc-http-api=ETH,NET,WEB3,QBFT,PERM",
     "--host-allowlist=localhost,127.0.0.1",
-    "--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001",
+    "--rpc-http-cors-origins=http://127.0.0.1:5173,http://127.0.0.1:3001,http://127.0.0.1:3002",
     "--permissions-nodes-config-file-enabled=true",
     "--permissions-nodes-config-file=/network/permissions.toml",
     "--permissions-accounts-config-file-enabled=true",

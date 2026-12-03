@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414pt" height="600pt" viewBox="0 0 414 600"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#465564"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<rect x="120" y="5" width="170" height="31" rx="15.5" fill="#EFF6EF" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="23.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Request submitted</text>
+<rect x="120" y="61" width="170" height="38" fill="#EDF3F9" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="83.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Manager review</text>
+<polygon points="205.0,124 273,155.0 205.0,186 137,155.0" fill="#F4F0FA" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="151.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Manager</text>
+<text x="205.0" y="165.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">approved?</text>
+<rect x="317" y="138" width="88" height="34" rx="17.0" fill="#FFF0EF" stroke="#465564" stroke-width=".9"/>
+<text x="361.0" y="158.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Rejected</text>
+<polygon points="205.0,217 273,251.0 205.0,285 137,251.0" fill="#F4F0FA" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="247.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Amount above</text>
+<text x="205.0" y="261.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">policy threshold?</text>
+<rect x="120" y="316" width="170" height="47" fill="#EDF3F9" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="336.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Finance or technical review</text>
+<text x="205.0" y="349.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Either may act next</text>
+<polygon points="205.0,389 273,418.0 205.0,447 137,418.0" fill="#F4F0FA" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="414.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Review</text>
+<text x="205.0" y="428.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">rejected?</text>
+<polygon points="205.0,473 273,502.0 205.0,531 137,502.0" fill="#F4F0FA" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="498.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Both reviews</text>
+<text x="205.0" y="512.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">approved?</text>
+<rect x="317" y="401" width="88" height="34" rx="17.0" fill="#FFF0EF" stroke="#465564" stroke-width=".9"/>
+<text x="361.0" y="421.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Rejected</text>
+<rect x="120" y="558" width="170" height="34" rx="17.0" fill="#EFF6EF" stroke="#465564" stroke-width=".9"/>
+<text x="205.0" y="578.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Authorized</text>
+<polyline points="205,36 205,61" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<polyline points="205,99 205,124" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<polyline points="273,155 317,155" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="294" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">No</text>
+<polyline points="205,186 205,217" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="222" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Yes</text>
+<polyline points="205,285 205,316" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="224" y="304" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Yes</text>
+<polyline points="273,251 411,251 411,575 290,575" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="334" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">No extra reviews</text>
+<polyline points="205,363 205,389" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<polyline points="273,418 317,418" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="294" y="409" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Yes</text>
+<polyline points="205,447 205,473" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="223" y="465" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">No</text>
+<polyline points="137,502 40,502 40,340 120,340" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="91" y="494" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">No</text>
+<polyline points="205,531 205,558" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="224" y="549" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Yes</text>
+</svg>

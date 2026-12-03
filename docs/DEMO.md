@@ -1,6 +1,11 @@
 # Demonstration guide
 
-Run `npm.cmd run dev`, open http://127.0.0.1:5173, and explain that the demo signers use public synthetic keys in the browser. Each action is still a separate signed transaction checked by the contract.
+Choose the blockchain backend before starting:
+
+- **Four-validator Besu demo:** open Docker Desktop, wait for its Linux engine, run `npm.cmd run demo:besu`, then open http://127.0.0.1:3002. The launcher reuses the configured network and deployment, verifies block progress and agreement, and serves the built website with its own private storage. The local demo-wallet selector is enabled explicitly.
+- **Quick Hardhat demo:** run `npm.cmd run dev` and open http://127.0.0.1:5173. This is a separate development chain.
+
+The same steps below work with either backend. Demo signers use public synthetic keys in the browser. Each action is a separate signed transaction checked by the contract. In Besu mode these transactions are committed by the four-validator network; SQLite and private file storage hold supporting evidence rather than replacing the ledger.
 
 1. **Requester:** create a ₹40,000 request with a synthetic quotation. Point out that its policy and evidence commitment are frozen.
 2. **Manager:** record a reason and approve. Explain that policy V1 requires two further reviews above ₹25,000.
@@ -18,3 +23,20 @@ For policy history, submit a ₹20,000 V1 request, publish V2 with threshold ₹
 For evidence revision, use Revise quotation as its original Requester. The replacement request links to the old version and begins at manager review with fresh approval requirements. The old request remains historically accessible and is not automatically canceled.
 
 Automated reproduction: scripts/browser-test.mjs covers the full high-value path and evidence verification; test/workflow.test.mjs covers delegation, revocation, conflicts, rejection, stale writes and version rules; test/api.test.mjs changes and removes bytes in isolated fixture storage. Screenshots in evaluation/screenshots/ are fallback presentation material. Actual measurements belong in evaluation/RESULTS.md.
+
+To repeat the browser and independent bundle checks against the running Besu website:
+
+```powershell
+$env:APP_URL='http://127.0.0.1:3002'
+$env:BROWSER_CHAIN_ID='1337'
+$env:BROWSER_OUTPUT_DIR='.runtime/besu-browser'
+node scripts/browser-test.mjs
+
+$env:DEPLOYMENT_FILE='.runtime/besu-deployment.json'
+$env:AUDITOR_RPC_URL='http://127.0.0.1:8547'
+node scripts/verify-bundles.mjs .runtime/besu-browser/demo-audit.json .runtime/besu-browser
+```
+
+This creates a fresh synthetic request, completes seven signed workflow events, verifies evidence, exports an audit bundle and compares the completed request and checkpoint across all four validators. The CLI then uses validator 2 to check the valid bundle and reject changed bytes, missing bytes, an omitted event and a changed checkpoint. Private bundles/screenshots remain under the Git-ignored `.runtime/` folder. Clear these environment overrides before running the default Hardhat browser check in the same terminal.
+
+If port 3002 is occupied, open the existing website or stop its server before starting another copy. If Docker is stopped, open Docker Desktop and retry. Do not regenerate genesis/keys or delete volumes to resolve a startup error. To stop the network while keeping its history, use `docker compose -f network/compose.yml stop`.

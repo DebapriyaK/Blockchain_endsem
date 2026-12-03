@@ -2,6 +2,8 @@
 
 **Policy-Driven Enterprise Workflow Accountability and Decision Provenance on a Permissioned Blockchain**
 
+**End-semester project report:** [editable Word report](research/report.docx) · [PDF report](research/report.pdf). The report follows the supplied academic template and includes the verified implementation, literature review, results and editable diagrams.
+
 An academic procurement workflow with contract-enforced dependencies, a conditional parallel approval join, two-hop delegated authority, immutable policy/evidence versions, private documents and a replayable provenance graph.
 
 **Finished paper:** [one-column PDF](paper/ieee_paper.pdf) · [editable Word](paper/ieee_paper.docx) · [LaTeX](paper/ieee_paper.tex). Three author placeholders are included as requested. [Measured results](evaluation/RESULTS.md) · [Corrections and verification](docs/VERIFICATION.md).
@@ -66,6 +68,20 @@ Private audit exports and generated screenshots remain local and are ignored by 
 
 The same Berlin-targeted Solidity artifact runs on the pinned `hyperledger/besu:26.10.1` image.
 
+For the website demonstration, open Docker Desktop and wait for its Linux engine, then run:
+
+```powershell
+npm.cmd run demo:besu
+```
+
+Open **http://127.0.0.1:3002** and use the same **Requester → Use demo wallet** selector and actor sequence above. This command starts the four existing validators, waits for block progress and agreement, checks the saved contract against the current executable build, builds the website, and starts its API. On a new configured network it deploys/enrolls once; later starts reuse `.runtime/besu-deployment.json` and retain history. It never regenerates keys/genesis or deletes volumes. Private files, salts and sessions use `.runtime/besu-app`, separate from Hardhat. Ctrl+C stops the website; validators keep running.
+
+The selector is explicitly enabled by this launcher only for the local chain-1337 demo. Manual starts keep it disabled on Besu unless `ALLOW_BESU_DEMO=1` is set with a loopback HTTP origin and RPC. Fixture keys are public; use synthetic data. Hardhat (`npm run dev`, chain 31337) and Besu (`npm run demo:besu`, chain 1337) are alternative blockchain backends for the same website.
+
+Use one backend at a time in each browser profile, or sign in again when switching websites: the local login cookie is shared across ports. Their ledger and private evidence stores are separate.
+
+For a first-time network configuration or the separate validator-outage experiment:
+
 ```powershell
 # Generate ONCE for a new network. Existing genesis/keys are deliberately protected.
 npm.cmd run besu:generate
@@ -83,7 +99,9 @@ If `network/generated/genesis.json` already exists, **skip generation** and star
 
 The network test completes a real high-value workflow, observes four-online progress, stops one validator, observes progress and a committed receipt, stops a second, observes a stall, then restarts both and verifies recovery. It restores the nodes in a `finally` block. Stop the local network with `docker compose -f network/compose.yml stop` when finished; this preserves data.
 
-To serve the application against Besu, keep `DEPLOYMENT_FILE` set, use `STORE_DIR='.runtime/besu-app'`, set `APP_ORIGIN='http://127.0.0.1:3001'`, and run `npm.cmd start`. Local in-browser demo key selection is disabled outside chain 31337; connect an enrolled browser wallet to chain 1337. [Network notes](network/README.md).
+For browser-extension signing instead, use an enrolled account on chain 1337, RPC `http://127.0.0.1:8546`. The website sends signed transactions to validator 1; the validators agree on the ledger through QBFT. Business approvals are separate signed workflow actions. [Network notes](network/README.md) · [Step-by-step demonstration](docs/DEMO.md).
+
+[Verified Besu website walkthrough, 3 December 2026](docs/BESU_WEBSITE_VERIFICATION.md): full actor flow, private evidence checks, four-reader agreement and five independent-endpoint bundle checks.
 
 ## Project contents
 

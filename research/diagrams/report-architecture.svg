@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="414pt" height="405pt" viewBox="0 0 414 405"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#465564"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<rect x="20" y="10" width="374" height="60" fill="#EDF3F9" stroke="#465564" stroke-width=".9"/>
+<text x="207.0" y="29.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">User Portal</text>
+<text x="207.0" y="43.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Requests  reviews  signed actions</text>
+<text x="207.0" y="56.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Requester  reviewers  supplier  buyer  auditor</text>
+<path d="M20,137 L20,215 C20,224 186,224 186,215 L186,137" fill="#FFF6DF" stroke="#465564" stroke-width=".9"/><ellipse cx="103.0" cy="137" rx="83.0" ry="7" fill="#FFF6DF" stroke="#465564" stroke-width=".9"/>
+<text x="103.0" y="165.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Evidence Management</text>
+<text x="103.0" y="179.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Private files and salts</text>
+<text x="103.0" y="192.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">SQLite metadata and sessions</text>
+<rect x="224" y="130" width="170" height="110" fill="#EDF3F9" stroke="#465564" stroke-width=".9"/>
+<text x="309.0" y="168.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Workflow Smart Contract</text>
+<text x="309.0" y="181.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Workflow Management</text>
+<text x="309.0" y="195.05" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Policy and Delegation</text>
+<text x="309.0" y="208.55" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Roles  grants  policy guards</text>
+<rect x="20" y="310" width="166" height="67" fill="#EFF6EF" stroke="#465564" stroke-width=".9"/>
+<text x="103.0" y="333.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Provenance and Audit</text>
+<text x="103.0" y="346.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Replay past rules and authority</text>
+<text x="103.0" y="360.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Verify files and export bundles</text>
+<path d="M224,317 L224,370 C224,379 394,379 394,370 L394,317" fill="#FFF6DF" stroke="#465564" stroke-width=".9"/><ellipse cx="309.0" cy="317" rx="85.0" ry="7" fill="#FFF6DF" stroke="#465564" stroke-width=".9"/>
+<text x="309.0" y="333.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#182B3A">Shared Blockchain Ledger</text>
+<text x="309.0" y="346.8" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Decisions  versions  hashes</text>
+<text x="309.0" y="360.3" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#182B3A">Hardhat or four Besu validators</text>
+<polyline points="70,70 70,130" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="107" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Private files</text>
+<polyline points="149,130 149,70" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="166" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Hash</text>
+<polyline points="309,70 309,130" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="353" y="99" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Signed action</text>
+<text x="353" y="110" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">and hash</text>
+<polyline points="309,240 309,310" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="354" y="270" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Committed</text>
+<text x="354" y="281" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">state and events</text>
+<polyline points="103,222 103,310" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="154" y="261" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Authorized files</text>
+<text x="154" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">and salts</text>
+<polyline points="224,344 186,344" fill="none" stroke="#465564" stroke-width=".9" marker-end="url(#arrow)"/>
+<text x="205" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Ledger read</text>
+<text x="207" y="398" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#34495E">Audit assurance requires a trusted checkpoint or independent ledger reader</text>
+</svg>

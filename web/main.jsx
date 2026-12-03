@@ -133,7 +133,7 @@ function App() {
     }
     const challenge = await post("/auth/challenge", { address: who });
     const signature = await wc.signMessage({
-      account: who,
+      account: wc.account ?? who,
       message: challenge.message,
     });
     await post("/auth/verify", { nonce: challenge.nonce, signature });
@@ -171,7 +171,10 @@ function App() {
       functionName,
       args,
     });
-    const hash = await wallet.writeContract(request),
+    const hash = await wallet.writeContract({
+        ...request,
+        account: wallet.account ?? address,
+      }),
       receipt = await p.waitForTransactionReceipt({ hash });
     if (receipt.status !== "success")
       throw Error("Transaction reverted. Refresh the request before retrying.");
