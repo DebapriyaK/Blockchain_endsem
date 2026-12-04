@@ -7,6 +7,10 @@ Choose the blockchain backend before starting:
 
 The same steps below work with either backend. Demo signers use public synthetic keys in the browser. Each action is a separate signed transaction checked by the contract. In Besu mode these transactions are committed by the four-validator network; SQLite and private file storage hold supporting evidence rather than replacing the ledger.
 
+Reviewers use **Verify documents** to check/download shared evidence and their own recorded reasons. They cannot read other actors' private reasons. Only the **Auditor** sees **Verify & inspect provenance**, the detailed graph and the audit export. After signing a decision, the actor's form disappears unless that same wallet has another permitted action. Changing actor or request clears draft text and file selections.
+
+For presentation explanations, expand **Demo transaction log** underneath Evidence commitments. On the explicitly enabled local demo, it shows only actions signed by the current account: stage/outcome, policy, signer/effective principal, authority epoch, quotation/supporting and own-reason commitments, transaction hash, block number and action-chain hashes. It contains no document text or salts. A Requester sees its submission; a Manager sees its own review. Full provenance for all actors remains Auditor-only. Outside local demo mode the API omits this log, and its UI is absent.
+
 1. **Requester:** create a ₹40,000 request with a synthetic quotation. Point out that its policy and evidence commitment are frozen.
 2. **Manager:** record a reason and approve. Explain that policy V1 requires two further reviews above ₹25,000.
 3. **Finance:** approve. Switch to Procurement and show that the request still says Parallel reviews; ordering is unavailable until the join is satisfied.

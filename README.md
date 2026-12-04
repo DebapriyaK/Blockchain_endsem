@@ -29,7 +29,7 @@ For a browser extension, select chain 31337, RPC `http://127.0.0.1:8545`, and an
 
 | Index | Identity | Role |
 |---|---|---|
-| 0 | Administrator | Contract administrator; auditor reads |
+| 0 | Administrator | Policy and membership administration; no Auditor access in the application |
 | 1 | Requester | Submit/revise requests |
 | 2 | Manager | First review |
 | 3 | Finance | Financial review |
@@ -40,6 +40,8 @@ For a browser extension, select chain 31337, RPC `http://127.0.0.1:8545`, and an
 | 8, 9 | Delegate, Subdelegate | Active buyer-organization identities; require scoped grants to review |
 | 10 | Auditor | View histories, check evidence and export |
 | 11 | Outsider | Unenrolled negative-test account |
+
+Decision reasons are private to their uploader and the Auditor; other request participants can still verify and download the quotation and shared supporting documents. The detailed provenance graph and private audit export are Auditor-only, enforced by the API as well as the website. The Administrator identity does not inherit this application audit access. The decision form offers only actions permitted for the signed-in wallet by a current contract simulation, including live scoped delegation. Actor/request changes discard decision drafts and attachments.
 
 ## Build and verify
 

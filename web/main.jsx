@@ -64,7 +64,9 @@ function App() {
     [busy, setBusy] = useState(""),
     [notice, setNotice] = useState(""),
     [showNew, setShowNew] = useState(false),
-    [revision, setRevision] = useState(ZERO);
+    [revision, setRevision] = useState(ZERO),
+    [decisionStage, setDecisionStage] = useState(),
+    [decisionGrant, setDecisionGrant] = useState(ZERO);
   useEffect(() => {
     api("/bootstrap")
       .then(setBoot)
@@ -103,6 +105,12 @@ function App() {
     boot?.accounts.find((v) => v.address.toLowerCase() === a?.toLowerCase())
       ?.name ?? short(a);
   async function connect(useDemo, index = demoIndex) {
+    setAudit(null);
+    setData(null);
+    setWallet(null);
+    setAddress("");
+    setShowNew(false);
+    setRevision(ZERO);
     let wc, who;
     if (useDemo) {
       if (!boot.demoEnabled) throw Error("Local demo wallets disabled");
@@ -183,14 +191,20 @@ function App() {
     setAudit(null);
     return receipt;
   }
-  async function upload(requestId, name, bytes, mime = "text/plain") {
+  async function upload(
+    requestId,
+    name,
+    bytes,
+    mime = "text/plain",
+    purpose = "document",
+  ) {
     const content = btoa(
       Array.from(bytes, (v) => String.fromCharCode(v)).join(""),
     );
-    return post("/evidence", { requestId, name, content, mime });
+    return post("/evidence", { requestId, name, content, mime, purpose });
   }
-  const uploadText = (id, name, text) =>
-    upload(id, name, new TextEncoder().encode(text));
+  const uploadText = (id, name, text, purpose = "document") =>
+    upload(id, name, new TextEncoder().encode(text), "text/plain", purpose);
   const r = data?.requests.find((v) => v.id === selected);
   const doNew = async (event) => {
     event.preventDefault();
@@ -242,6 +256,7 @@ function App() {
         r.id,
         "decision-reason.txt",
         f.get("reason"),
+        "reason",
       );
       let evidence = r.evidence;
       const file = f.get("file");
@@ -291,7 +306,8 @@ function App() {
       setAudit(await api("/audit/" + r.id)),
     );
   const activeGrants = data?.grants.filter((g) => g.requestId === r?.id) ?? [];
-  const relevantStages = r
+  const isAuditor = data?.user.isAuditor === true;
+  const pendingStages = r
     ? r.state === 1
       ? [1]
       : r.state === 2
@@ -307,6 +323,19 @@ function App() {
               ? [6]
               : []
     : [];
+  const decisionOptions = r?.availableActions ?? [];
+  const relevantStages = [
+    ...new Set(decisionOptions.map((option) => option.stage)),
+  ];
+  const selectedStage = relevantStages.includes(decisionStage)
+    ? decisionStage
+    : relevantStages[0];
+  const authorities = decisionOptions.filter(
+    (option) => option.stage === selectedStage,
+  );
+  const authority =
+    authorities.find((option) => option.grant === decisionGrant) ??
+    authorities[0];
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -375,6 +404,9 @@ function App() {
                       setWallet(null);
                       setData(null);
                       setAddress("");
+                      setAudit(null);
+                      setShowNew(false);
+                      setRevision(ZERO);
                     })
                   }
                 >
@@ -738,6 +770,7 @@ function App() {
                     .map((v) => (
                       <button
                         key={v.id}
+                        data-request-id={v.id}
                         className={
                           "request-card " +
                           (selected === v.id ? "selected" : "")
@@ -796,7 +829,10 @@ function App() {
                   </div>
                 ) : (
                   <>
-                    <div className="panel request-detail">
+                    <div
+                      className="panel request-detail"
+                      data-request-id={r.id}
+                    >
                       <div className="row spread">
                         <span className="eyebrow">
                           REQUEST {r.id.slice(2, 10).toUpperCase()}
@@ -836,7 +872,7 @@ function App() {
                             className={
                               r.actions.some((a) => a.kind === i + 1)
                                 ? "done"
-                                : relevantStages.includes(i + 1)
+                                : pendingStages.includes(i + 1)
                                   ? "current"
                                   : ""
                             }
@@ -856,7 +892,9 @@ function App() {
                           onClick={loadAudit}
                           disabled={!!busy}
                         >
-                          Verify & inspect provenance ↗
+                          {isAuditor
+                            ? "Verify & inspect provenance ↗"
+                            : "Verify documents ↗"}
                         </button>
                         {r.requester.toLowerCase() ===
                           address.toLowerCase() && (
@@ -881,13 +919,20 @@ function App() {
                     {relevantStages.length > 0 && (
                       <section className="panel">
                         <h2>Record a decision</h2>
-                        <form onSubmit={doAction}>
+                        <form
+                          key={`${address}:${demoIndex}:${r.id}:${r.sequence}:${JSON.stringify(decisionOptions)}`}
+                          onSubmit={doAction}
+                        >
                           <div className="form-grid">
                             <label>
                               Available stage
                               <select
-                                key={r.id + ":" + r.sequence}
                                 name="stage"
+                                value={selectedStage}
+                                onChange={(event) => {
+                                  setDecisionStage(Number(event.target.value));
+                                  setDecisionGrant(ZERO);
+                                }}
                               >
                                 {relevantStages.map((i) => (
                                   <option key={i} value={i}>
@@ -898,32 +943,47 @@ function App() {
                             </label>
                             <label>
                               Outcome
-                              <select name="outcome">
-                                <option value="approve">
-                                  Approve / confirm
-                                </option>
-                                <option value="reject">Reject / dispute</option>
+                              <select
+                                key={`${selectedStage}:${authority?.grant}`}
+                                name="outcome"
+                              >
+                                {authority?.outcomes.includes("approve") && (
+                                  <option value="approve">
+                                    Approve / confirm
+                                  </option>
+                                )}
+                                {authority?.outcomes.includes("reject") && (
+                                  <option value="reject">
+                                    Reject / dispute
+                                  </option>
+                                )}
                               </select>
                             </label>
                           </div>
                           <label>
                             Authority
-                            <select name="grant">
-                              <option value={ZERO}>
-                                My assigned role (direct)
-                              </option>
-                              {activeGrants
-                                .filter(
-                                  (g) =>
-                                    g.delegate.toLowerCase() ===
-                                      address.toLowerCase() && !g.revoked,
-                                )
-                                .map((g) => (
-                                  <option key={g.id} value={g.id}>
-                                    {tasks[g.stage]} · {g.depth} hop ·{" "}
-                                    {short(g.id)}
+                            <select
+                              name="grant"
+                              value={authority?.grant ?? ZERO}
+                              onChange={(event) =>
+                                setDecisionGrant(event.target.value)
+                              }
+                            >
+                              {authorities.map((option) => {
+                                const grant = activeGrants.find(
+                                  (g) => g.id === option.grant,
+                                );
+                                return (
+                                  <option
+                                    key={option.grant}
+                                    value={option.grant}
+                                  >
+                                    {option.grant === ZERO
+                                      ? "My assigned role (direct)"
+                                      : `${tasks[option.stage]} · ${grant?.depth} hop · ${short(option.grant)}`}
                                   </option>
-                                ))}
+                                );
+                              })}
                             </select>
                           </label>
                           <label>
@@ -1120,7 +1180,11 @@ function App() {
                     {audit && (
                       <section className="panel audit-panel">
                         <div className="row spread">
-                          <h2>Provenance & integrity</h2>
+                          <h2>
+                            {isAuditor
+                              ? "Provenance & integrity"
+                              : "Document integrity"}
+                          </h2>
                           <span className="status s6">
                             {audit.ok ? "Replay verified" : "Replay failed"}
                           </span>
@@ -1130,16 +1194,18 @@ function App() {
                           hashes checked at block {audit.checkpoint.blockNumber}
                           .
                         </p>
-                        <div className="audit-counts">
-                          <div>
-                            <strong>{audit.graph.nodes.length}</strong>
-                            <small>Typed nodes</small>
+                        {isAuditor && audit.graph && (
+                          <div className="audit-counts">
+                            <div>
+                              <strong>{audit.graph.nodes.length}</strong>
+                              <small>Typed nodes</small>
+                            </div>
+                            <div>
+                              <strong>{audit.graph.edges.length}</strong>
+                              <small>Relationships</small>
+                            </div>
                           </div>
-                          <div>
-                            <strong>{audit.graph.edges.length}</strong>
-                            <small>Relationships</small>
-                          </div>
-                        </div>
+                        )}
                         <h3>Evidence commitments</h3>
                         {audit.evidence.map((e) => (
                           <div className="evidence" key={e.commitment}>
@@ -1155,25 +1221,49 @@ function App() {
                             )}
                           </div>
                         ))}
-                        <h3>What supported each decision?</h3>
-                        {r.actions.map((a) => (
-                          <div className="graph-row" key={a.id}>
-                            <span>{name(a.actor)}</span>
-                            <i>acted as →</i>
-                            <span>{name(a.principal)}</span>
-                            <i>for →</i>
-                            <span>{tasks[a.kind]}</span>
-                            <i>using →</i>
-                            <span>Policy V{r.policy}</span>
-                          </div>
-                        ))}
-                        <details>
-                          <summary>
-                            Inspect typed graph and authority links
-                          </summary>
-                          <pre>{JSON.stringify(audit.graph, null, 2)}</pre>
-                        </details>
-                        {(Number(data.user.roles) & 128) !== 0 && (
+                        {boot.demoEnabled &&
+                          audit.demoTransactions?.length > 0 && (
+                            <details className="demo-transaction-log">
+                              <summary>Demo transaction log</summary>
+                              <p className="muted">
+                                Local demo only. These are ledger records signed
+                                by this account, showing the evidence
+                                fingerprints attached to each action. Document
+                                contents and salts are excluded. The full
+                                provenance view remains Auditor-only.
+                              </p>
+                              <pre>
+                                {JSON.stringify(
+                                  audit.demoTransactions,
+                                  null,
+                                  2,
+                                )}
+                              </pre>
+                            </details>
+                          )}
+                        {isAuditor && audit.graph && (
+                          <>
+                            <h3>What supported each decision?</h3>
+                            {r.actions.map((a) => (
+                              <div className="graph-row" key={a.id}>
+                                <span>{name(a.actor)}</span>
+                                <i>acted as →</i>
+                                <span>{name(a.principal)}</span>
+                                <i>for →</i>
+                                <span>{tasks[a.kind]}</span>
+                                <i>using →</i>
+                                <span>Policy V{r.policy}</span>
+                              </div>
+                            ))}
+                            <details>
+                              <summary>
+                                Inspect typed graph and authority links
+                              </summary>
+                              <pre>{JSON.stringify(audit.graph, null, 2)}</pre>
+                            </details>
+                          </>
+                        )}
+                        {isAuditor && (
                           <a
                             className="secondary export"
                             href={"/api/export/" + r.id}

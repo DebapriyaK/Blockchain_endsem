@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "date": "2026-12-04T07:58:06.352Z",
+  "requestId": "0xd2185fc88fc12697a652740bd7b2c5d24b3ba25529b9def287a9f36c4c72ea03",
+  "chainId": 1337,
+  "existingManagerTransaction": {
+    "stage": "Manager review",
+    "sequence": "2",
+    "decision": "Approve / confirm",
+    "signer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "effectivePrincipal": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "authorityEpoch": "1",
+    "delegationId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "policyVersion": 1,
+    "evidenceCommitment": "0xbe95f9b9f4d8a605dc65877427b7312abd690fe9c88bc69ac50ef8b4a3452a5d",
+    "reasonCommitment": "0xa2a883447609bb4bdb118d53462b748cf0615edc31871314fe82fbc2c7a87699",
+    "transactionHash": "0x892db953e9dc1782349d83e378971925f3624903271b85aa5495b8ed089b7ac4",
+    "blockNumber": "37212",
+    "timestamp": "1796365254",
+    "previousActionHash": "0x10d355869f57b7c7a75c8bdfaf02540367ca47dffb0912b9d90904c7d33637a5",
+    "actionHash": "0xfebf7f5c6b4440a7e6bf542e83c60e63f92491b52125d28c2495aeb2e7c029cb"
+  },
+  "checks": [
+    "own Manager log shows both commitments and actual block",
+    "Requester log excludes Manager reason",
+    "private Manager note URL remains forbidden",
+    "Auditor retains complete provenance",
+    "mobile layout does not overflow"
+  ],
+  "consoleErrors": []
+}

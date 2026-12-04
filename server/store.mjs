@@ -12,12 +12,30 @@ export function openStore(directory = ".runtime") {
  CREATE TABLE IF NOT EXISTS evidence(commitment TEXT PRIMARY KEY,owner TEXT,request_id TEXT,name TEXT,mime TEXT,salt TEXT,size INTEGER,path TEXT,created INTEGER);
  CREATE TABLE IF NOT EXISTS projection(id TEXT PRIMARY KEY,body TEXT,updated INTEGER);
  CREATE TABLE IF NOT EXISTS metadata(key TEXT PRIMARY KEY,value TEXT);`);
-  function saveEvidence({ owner, requestId, name, mime, bytes }) {
+  if (
+    !db
+      .prepare("PRAGMA table_info(evidence)")
+      .all()
+      .some((column) => column.name === "purpose")
+  )
+    db.exec(
+      "ALTER TABLE evidence ADD COLUMN purpose TEXT NOT NULL DEFAULT 'document'",
+    );
+  function saveEvidence({
+    owner,
+    requestId,
+    name,
+    mime,
+    bytes,
+    purpose = "document",
+  }) {
     const salt = randomBytes(32).toString("hex"),
       digest = commitment(salt, bytes);
     const path = join(directory, "evidence", digest.slice(2) + ".bin");
     writeFileSync(path, bytes, { flag: "wx", mode: 0o600 });
-    db.prepare("INSERT INTO evidence VALUES(?,?,?,?,?,?,?,?,?)").run(
+    db.prepare(
+      "INSERT INTO evidence (commitment,owner,request_id,name,mime,salt,size,path,created,purpose) VALUES(?,?,?,?,?,?,?,?,?,?)",
+    ).run(
       digest,
       owner.toLowerCase(),
       requestId,
@@ -27,6 +45,7 @@ export function openStore(directory = ".runtime") {
       bytes.length,
       path,
       Date.now(),
+      purpose,
     );
     return { commitment: digest, name, mime, size: bytes.length };
   }

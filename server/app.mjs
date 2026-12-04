@@ -17,6 +17,7 @@ export function createApp(
 ) {
   const app = express(),
     allowed = new URL(origin);
+  let administrator;
   const localHttp = (url) => {
     try {
       const value = new URL(url);
@@ -28,6 +29,10 @@ export function createApp(
       return false;
     }
   };
+  const demoEnabled =
+    localHttp(origin) &&
+    localHttp(c.d.rpcUrl) &&
+    (c.d.chainId === 31337 || (c.d.chainId === 1337 && allowBesuDemo));
   app.disable("x-powered-by");
   app.set("json replacer", (_, v) =>
     typeof v === "bigint" ? v.toString() : v,
@@ -80,10 +85,7 @@ export function createApp(
         address: a.account.address,
         role: a.role,
       })),
-      demoEnabled:
-        localHttp(origin) &&
-        localHttp(c.d.rpcUrl) &&
-        (c.d.chainId === 31337 || (c.d.chainId === 1337 && allowBesuDemo)),
+      demoEnabled,
     });
   });
   app.post("/api/auth/challenge", limit, async (req, res) => {
@@ -172,7 +174,13 @@ export function createApp(
         .json({ error: "Connect and sign in with an enrolled wallet" });
     const m = await read(c, "members", [session.address]);
     if (!m[0]) return res.status(403).json({ error: "Membership revoked" });
-    req.user = { address: session.address, roles: m[0] };
+    if (administrator === undefined)
+      administrator = (await read(c, "admin")).toLowerCase();
+    req.user = {
+      address: session.address,
+      roles: m[0],
+      isAuditor: (m[0] & 128n) !== 0n && session.address !== administrator,
+    };
     next();
   };
   app.post("/api/auth/logout", (req, res) => {
@@ -184,7 +192,7 @@ export function createApp(
     res.clearCookie("tracework").json({ ok: true });
   });
   const allowedRequest = (user, r) =>
-    (user.roles & 128n) !== 0n ||
+    user.isAuditor ||
     [
       r.requester,
       r.manager,
@@ -205,6 +213,107 @@ export function createApp(
         return true;
     return false;
   };
+  const privateReason = (row, result) =>
+    row?.purpose === "reason" ||
+    row?.name === "decision-reason.txt" ||
+    result.requests.some((r) =>
+      r.actions.some((a) => a.reason === row?.commitment),
+    );
+  const authorizeEvidence = async (user, row, result) => {
+    if (row.owner === user.address || user.isAuditor) return true;
+    result ??= await ledgerAudit(c);
+    if (privateReason(row, result)) return false;
+    const request = result.requests.find((r) => r.id === row.request_id);
+    return Boolean(request && (await canSee(user, request, result.grants)));
+  };
+  const participantRequest = (user, request) =>
+    user.isAuditor
+      ? request
+      : {
+          ...request,
+          actions: request.actions.map((action) => {
+            const { reason, ...visible } = action;
+            if (reason && store.getEvidence(reason)?.owner === user.address)
+              visible.reason = reason;
+            return visible;
+          }),
+        };
+  const decisionOptions = async (user, request, grants) => {
+    const stages =
+      request.state === 1
+        ? [1]
+        : request.state === 2
+          ? [
+              ...(request.required & 1 && !(request.approved & 1) ? [2] : []),
+              ...(request.required & 2 && !(request.approved & 2) ? [3] : []),
+            ]
+          : request.state >= 3 && request.state <= 5
+            ? [request.state + 1]
+            : [];
+    const assigned = [
+      request.requester,
+      request.manager,
+      request.finance,
+      request.technical,
+      request.procurement,
+      request.supplier,
+      request.buyer,
+    ];
+    const options = [];
+    for (const stage of stages) {
+      const authorities = [];
+      if (assigned[stage]?.toLowerCase() === user.address)
+        authorities.push(ZERO);
+      authorities.push(
+        ...grants
+          .filter(
+            (g) =>
+              g.requestId === request.id &&
+              g.stage === stage &&
+              !g.revoked &&
+              g.delegate.toLowerCase() === user.address,
+          )
+          .map((g) => g.id),
+      );
+      for (const grant of authorities) {
+        const outcomes = [];
+        for (const approve of stage === 4 || stage === 5
+          ? [true]
+          : [true, false]) {
+          try {
+            await c.publicClient.simulateContract({
+              address: c.d.address,
+              abi: c.abi,
+              account: user.address,
+              functionName: "act",
+              args: [
+                request.id,
+                stage,
+                approve,
+                request.evidence,
+                request.evidence,
+                grant,
+                request.sequence,
+                "0x" + randomBytes(32).toString("hex"),
+              ],
+            });
+            outcomes.push(approve ? "approve" : "reject");
+          } catch (error) {
+            // Contract reverts mean this actor/authority cannot take the action.
+            // Transport and other infrastructure failures must not look like denial.
+            if (
+              !error.walk?.(
+                (cause) => cause.name === "ContractFunctionRevertedError",
+              )
+            )
+              throw error;
+          }
+        }
+        if (outcomes.length) options.push({ stage, grant, outcomes });
+      }
+    }
+    return options;
+  };
   app.get("/api/state", auth, async (req, res) => {
     const result = await ledgerAudit(c);
     if (!result.ok)
@@ -215,7 +324,18 @@ export function createApp(
     const visible = await Promise.all(
       result.requests.map((r) => canSee(req.user, r, result.grants)),
     );
-    const requests = result.requests.filter((_r, i) => visible[i]);
+    const requests = await Promise.all(
+      result.requests
+        .filter((_r, i) => visible[i])
+        .map(async (request) => ({
+          ...participantRequest(req.user, request),
+          availableActions: await decisionOptions(
+            req.user,
+            request,
+            result.grants,
+          ),
+        })),
+    );
     const requestIds = new Set(requests.map((r) => r.id));
     res.json({
       user: req.user,
@@ -228,7 +348,12 @@ export function createApp(
     });
   });
   app.post("/api/evidence", auth, async (req, res) => {
-    const { name, content, mime = "text/plain" } = req.body;
+    const {
+      name,
+      content,
+      mime = "text/plain",
+      purpose = "document",
+    } = req.body;
     const requestId =
       typeof req.body.requestId === "string"
         ? req.body.requestId.toLowerCase()
@@ -239,6 +364,7 @@ export function createApp(
       !name ||
       name.length > 160 ||
       typeof content !== "string" ||
+      !["document", "reason"].includes(purpose) ||
       ![
         "text/plain",
         "application/json",
@@ -277,15 +403,10 @@ export function createApp(
           .replace(/[\r\n\\/]/g, "_"),
         mime,
         bytes,
+        purpose: name === "decision-reason.txt" ? "reason" : purpose,
       }),
     );
   });
-  const authorizeEvidence = async (user, row) => {
-    if (row.owner === user.address || (user.roles & 128n) !== 0n) return true;
-    const result = await ledgerAudit(c),
-      r = result.requests.find((r) => r.id === row.request_id);
-    return r && canSee(user, r, result.grants);
-  };
   app.get("/api/evidence/:digest", auth, async (req, res) => {
     const row = store.getEvidence(req.params.digest);
     if (!row) return res.status(404).json({ error: "Evidence unavailable" });
@@ -322,18 +443,77 @@ export function createApp(
             r.id),
     );
     const ids = new Set(edges.flatMap((e) => [e.source, e.target]));
+    const evidence = [];
+    for (const digest of digests) {
+      const row = store.getEvidence(digest);
+      if (
+        req.user.isAuditor ||
+        (row && (await authorizeEvidence(req.user, row, result))) ||
+        (!row &&
+          !result.requests.some((request) =>
+            request.actions.some((action) => action.reason === digest),
+          ))
+      )
+        evidence.push(store.verifyEvidence(digest));
+    }
+    let demoTransactions;
+    if (demoEnabled) {
+      const events = new Map(
+        result.events
+          .filter((event) => event.eventName === "Action")
+          .map((event) => [event.transactionHash, event]),
+      );
+      demoTransactions = participantRequest(req.user, r)
+        .actions.filter(
+          (action) => action.actor.toLowerCase() === req.user.address,
+        )
+        .map((action) => {
+          const event = events.get(action.transactionHash);
+          return {
+            stage: result.graph.nodes.find((node) => node.id === action.id)
+              ?.label,
+            sequence: action.sequence,
+            decision:
+              action.kind === 0
+                ? "Submitted"
+                : action.approve
+                  ? "Approve / confirm"
+                  : "Reject / dispute",
+            signer: action.actor,
+            effectivePrincipal: action.principal,
+            authorityEpoch: action.epoch,
+            delegationId: action.grant,
+            policyVersion: r.policy,
+            evidenceCommitment: action.evidence,
+            ...(action.reason ? { reasonCommitment: action.reason } : {}),
+            transactionHash: action.transactionHash,
+            blockNumber: event.blockNumber,
+            timestamp: action.timestamp,
+            previousActionHash: event.args.previous,
+            actionHash: event.args.head,
+          };
+        });
+    }
     res.json({
       ok: result.ok,
       errors: result.errors,
-      request: r,
+      ...(req.user.isAuditor
+        ? {
+            request: r,
+            graph: {
+              nodes: result.graph.nodes.filter((n) => ids.has(n.id)),
+              edges,
+            },
+          }
+        : {}),
       checkpoint: result.checkpoint,
       trust: result.trust,
-      graph: { nodes: result.graph.nodes.filter((n) => ids.has(n.id)), edges },
-      evidence: digests.map(store.verifyEvidence),
+      evidence,
+      ...(demoEnabled ? { demoTransactions } : {}),
     });
   });
   app.get("/api/export/:id", auth, async (req, res) => {
-    if ((req.user.roles & 128n) === 0n)
+    if (!req.user.isAuditor)
       return res
         .status(403)
         .json({ error: "Auditor role required for private audit exports" });

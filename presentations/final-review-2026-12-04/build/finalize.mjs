@@ -1,0 +1,8 @@
+import fs from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+const work='D:/College Stuff/Sem 7/Blockchain/Prj/presentations/final-review-2026-12-04';
+const skill='C:/Users/debap/.codex/plugins/cache/openai-primary-runtime/presentations/26.1201.11735/skills/presentations';
+const runtime='C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt/dependencies';
+const {finalizePresentation}=await import(pathToFileURL(skill+'/container_tools/artifact_tool_utils.mjs').href);
+const result=await finalizePresentation({workspaceDir:work,candidatePath:work+'/build/candidate-named.pptx',finalPath:work+'/output/Tracework_Final_Review_2026-12-04.pptx',pythonExecutable:runtime+'/python/python.exe',integrityValidatorPath:skill+'/container_tools/inspect_presentation_package_integrity.py',layoutValidatorPath:skill+'/container_tools/inspect_presentation_layout_geometry.py',layoutArgs:['--expected-slide-size-emu','9144000,6858000','--validate-bullet-geometry',...[15,17,23,25,27,29,30,32,42,43].flatMap(n=>['--require-native-table-slide',String(n)])],fontPolicy:JSON.parse(await fs.readFile(work+'/build/font-policy.json','utf8')),requiredNativeTableOwnerSlides:[15,17,23,25,27,29,30,32,42,43],verifyArtifactToolImport:false,receiptPath:work+'/build/validation-2026-12-04.json'});
+console.log(JSON.stringify({finalPath:result.finalPath,sha256:result.finalSha256,slides:result.presentationLayout.slide_count,integrityFindings:result.packageIntegrity.finding_count,layoutFindings:result.presentationLayout.finding_count,warnings:result.presentationLayout.warnings},null,2));

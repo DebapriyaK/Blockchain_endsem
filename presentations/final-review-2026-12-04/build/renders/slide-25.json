@@ -1,0 +1,7 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/nd0w6l","index":24,"layout":{"id":"ly/qdonqpo7","name":"Academic 4 by 3"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":960,"height":720}},
+"elements":[
+{"id":"sh/9cne1c3e","kind":"shape","name":"Red Border","position":{"left":40,"top":120,"width":888,"height":544},"geometry":"roundRect","lineColor":"#B30838","lineWidth":2.25},
+{"id":"im/zm1o7218","kind":"image","position":{"left":0,"top":4,"width":116,"height":116},"fit":"contain","alt":"Institution Logo"},
+{"id":"sh/na5wzml8","kind":"textbox","name":"Title","position":{"left":70,"top":148,"width":820,"height":49},"text":"Security controls and residual risks","style":{"fontSize":37.33,"typeface":"Times New Roman","color":"#171717","alignment":"center"}},
+{"id":"tb/t4fmtkj6","kind":"table","position":{"left":78,"top":227,"width":820,"height":350},"text":"Threat\tCurrent control\tRemaining need\nConflicting review\tRole, organization and actor/principal checks\tTrusted enrollment and key custody\nGrant abuse\tScope, depth, expiry, ancestor revocation\tBroader stages and identity assurance\nReplay / stale action\tUnique operation ID, expected sequence\tExternal contract review\nDamaged records\tAction hashes, ledger replay, evidence hashes\tFalse or unavailable evidence\nOutage / exposure\tQBFT, access-controlled evidence\tIndependent operators and retention","rows":6,"cols":3}
+]}

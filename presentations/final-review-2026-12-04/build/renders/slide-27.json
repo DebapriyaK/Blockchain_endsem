@@ -1,0 +1,8 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/aec8z8","index":26,"layout":{"id":"ly/qdonqpo7","name":"Academic 4 by 3"},"backgroundColor":"rgba(255,255,255,1)","position":{"left":0,"top":0,"width":960,"height":720}},
+"elements":[
+{"id":"sh/bu1ovmpw","kind":"shape","name":"Red Border","position":{"left":40,"top":120,"width":888,"height":544},"geometry":"roundRect","lineColor":"#B30838","lineWidth":2.25},
+{"id":"im/pw72hw36","kind":"image","position":{"left":0,"top":4,"width":116,"height":116},"fit":"contain","alt":"Institution Logo"},
+{"id":"sh/xwj6xw72","kind":"textbox","name":"Title","position":{"left":70,"top":148,"width":820,"height":49},"text":"Evaluation methodology","style":{"fontSize":37.33,"typeface":"Times New Roman","color":"#171717","alignment":"center"}},
+{"id":"tb/3i1kf25c","kind":"table","position":{"left":78,"top":227,"width":820,"height":350},"text":"Objective\tMeasure and boundary\tEnvironment\nCorrectness\tNamed valid/invalid scenarios and outcomes\tIsolated, 3 Dec 2026\nPerformance\tPreparation through simulation, signing, RPC and receipt\tHardhat, 22 Nov\nGas work\tReceipt gas units per operation\tHardhat, 22 Nov\nAudit / evidence\tReplay, commitments, damaged-export rejection\tBesu, 3 Dec\nAvailability\tBlock progress, receipts and recovery polling\tBesu, 22 Nov","rows":6,"cols":3},
+{"id":"sh/nq1or2p0","kind":"textbox","name":"Source footnote","position":{"left":80,"top":625,"width":799,"height":24},"text":"Metric guidance: BLOCKBENCH and Caliper. Measurements use project scripts.","style":{"fontSize":14,"typeface":"Times New Roman","color":"#555555","italic":true},"geometry":"rect","lineWidth":0}
+]}

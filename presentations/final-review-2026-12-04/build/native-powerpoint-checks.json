@@ -1,0 +1,354 @@
+[
+  {
+    "Slide": 1,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 12,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 2,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 4,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 3,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 4,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 5,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 6,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 7,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 8,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 9,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 10,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 11,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 12,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 13,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 14,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 9,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 15,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 16,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 17,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 18,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 19,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 24,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 20,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 21,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 22,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 23,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 4,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 24,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 25,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 4,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 26,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 4,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 27,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 28,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 29,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 6,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 30,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 31,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 32,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 33,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 34,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 35,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 36,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 4,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 37,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 6,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 38,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 6,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 39,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 40,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 41,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 7,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 42,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 43,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 5,
+    "BorderMovable": true,
+    "LogoMovable": true
+  },
+  {
+    "Slide": 44,
+    "Border": true,
+    "Logo": true,
+    "Shapes": 4,
+    "BorderMovable": true,
+    "LogoMovable": true
+  }
+]
