@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-04T16:19:24.097Z",
+  "onChain": [
+    {
+      "name": "Unenrolled account acts as manager",
+      "expected": "ACTOR",
+      "observed": "ACTOR",
+      "detected": true
+    },
+    {
+      "name": "Wrong-role member acts as manager",
+      "expected": "ACTOR",
+      "observed": "ACTOR",
+      "detected": true
+    },
+    {
+      "name": "Premature order before approvals",
+      "expected": "DEPENDENCY",
+      "observed": "DEPENDENCY",
+      "detected": true
+    },
+    {
+      "name": "Stale expected sequence",
+      "expected": "STATE_OR_SEQUENCE",
+      "observed": "STATE_OR_SEQUENCE",
+      "detected": true
+    },
+    {
+      "name": "Missing evidence commitment",
+      "expected": "COMMITMENTS",
+      "observed": "COMMITMENTS",
+      "detected": true
+    },
+    {
+      "name": "Missing reason commitment",
+      "expected": "COMMITMENTS",
+      "observed": "COMMITMENTS",
+      "detected": true
+    },
+    {
+      "name": "Order before parallel join completes (finance+technical missing)",
+      "expected": "DEPENDENCY",
+      "observed": "DEPENDENCY",
+      "detected": true
+    },
+    {
+      "name": "Manager decision repeated (stage already completed)",
+      "expected": "DEPENDENCY",
+      "observed": "DEPENDENCY",
+      "detected": true
+    },
+    {
+      "name": "Replay of an already-used operation ID",
+      "expected": "OPERATION",
+      "observed": "OPERATION",
+      "detected": true
+    },
+    {
+      "name": "Action on a completed (terminal) request",
+      "expected": "STATE_OR_SEQUENCE",
+      "observed": "STATE_OR_SEQUENCE",
+      "detected": true
+    },
+    {
+      "name": "Unenrolled account submits a request",
+      "expected": "REQUESTER",
+      "observed": "REQUESTER",
+      "detected": true
+    },
+    {
+      "name": "Duplicate request ID",
+      "expected": "SUBMISSION",
+      "observed": "SUBMISSION",
+      "detected": true
+    },
+    {
+      "name": "Delegate acts without any grant",
+      "expected": "ACTOR",
+      "observed": "ACTOR",
+      "detected": true
+    },
+    {
+      "name": "Non-principal issues a grant",
+      "expected": "GRANT_ISSUER",
+      "observed": "GRANT_ISSUER",
+      "detected": true
+    },
+    {
+      "name": "Grant cap below request amount",
+      "expected": "GRANT",
+      "observed": "GRANT",
+      "detected": true
+    },
+    {
+      "name": "Grant to the requester (conflict)",
+      "expected": "GRANT_CONFLICT",
+      "observed": "GRANT_CONFLICT",
+      "detected": true
+    },
+    {
+      "name": "Sub-grant widens permitted actions",
+      "expected": "ATTENUATION",
+      "observed": "ATTENUATION",
+      "detected": true
+    },
+    {
+      "name": "Sub-grant raises monetary cap",
+      "expected": "ATTENUATION",
+      "observed": "ATTENUATION",
+      "detected": true
+    },
+    {
+      "name": "Sub-grant outlives parent",
+      "expected": "ATTENUATION",
+      "observed": "ATTENUATION",
+      "detected": true
+    },
+    {
+      "name": "Third delegation hop (depth limit 2)",
+      "expected": "ATTENUATION",
+      "observed": "ATTENUATION",
+      "detected": true
+    },
+    {
+      "name": "Reject-action with approve-only grant",
+      "expected": "AUTHORITY",
+      "observed": "AUTHORITY",
+      "detected": true
+    },
+    {
+      "name": "Sub-delegate acts after ancestor grant revoked",
+      "expected": "AUTHORITY",
+      "observed": "AUTHORITY",
+      "detected": true
+    },
+    {
+      "name": "Delegate acts with expired grant",
+      "expected": "AUTHORITY",
+      "observed": "AUTHORITY",
+      "detected": true
+    },
+    {
+      "name": "Grant reused on a different request",
+      "expected": "AUTHORITY",
+      "observed": "AUTHORITY",
+      "detected": true
+    }
+  ],
+  "fuzz": [
+    {
+      "name": "Flip one byte of a document",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Swap a document's salt",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Withhold a document",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Delete one workflow event",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 173
+    },
+    {
+      "name": "Truncate history (drop last event)",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 0
+    },
+    {
+      "name": "Reorder two adjacent events",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Change an event's actor address",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Flip one byte of an event payload",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Forge a new approval event (copy + new operation)",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Alter event timestamp",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 200
+    },
+    {
+      "name": "Substitute checkpoint block hash",
+      "trials": 200,
+      "ledgerChecked": 200,
+      "replayOnly": 0
+    }
+  ],
+  "falsePositives": 0,
+  "trials": 200
+}

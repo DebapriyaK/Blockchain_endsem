@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-04T16:20:45.972Z",
+  "system": "hardhat-run1",
+  "chainId": 31337,
+  "requestsPerRepeat": 30,
+  "repeats": 3,
+  "concurrency": [
+    1,
+    5,
+    10
+  ],
+  "batches": [
+    {
+      "concurrency": 1,
+      "repeat": 1,
+      "operations": 210,
+      "durationMs": 1783.3065000000001
+    },
+    {
+      "concurrency": 1,
+      "repeat": 2,
+      "operations": 210,
+      "durationMs": 1396.2539000000002
+    },
+    {
+      "concurrency": 1,
+      "repeat": 3,
+      "operations": 210,
+      "durationMs": 1372.4564
+    },
+    {
+      "concurrency": 5,
+      "repeat": 1,
+      "operations": 210,
+      "durationMs": 999.4588999999996
+    },
+    {
+      "concurrency": 5,
+      "repeat": 2,
+      "operations": 210,
+      "durationMs": 960.4290000000001
+    },
+    {
+      "concurrency": 5,
+      "repeat": 3,
+      "operations": 210,
+      "durationMs": 941.6369000000004
+    },
+    {
+      "concurrency": 10,
+      "repeat": 1,
+      "operations": 210,
+      "durationMs": 1036.3089
+    },
+    {
+      "concurrency": 10,
+      "repeat": 2,
+      "operations": 210,
+      "durationMs": 1010.5510999999988
+    },
+    {
+      "concurrency": 10,
+      "repeat": 3,
+      "operations": 210,
+      "durationMs": 993.7693999999992
+    }
+  ],
+  "operations": 1890,
+  "successful": 1890,
+  "chainDurationMs": 10496.2839,
+  "throughputOpsPerSecond": 180.06372712536862,
+  "groups": [
+    {
+      "concurrency": 1,
+      "n": 630,
+      "medianMs": 5.976599999999962,
+      "p95Ms": 13.265399999999772
+    },
+    {
+      "concurrency": 5,
+      "n": 630,
+      "medianMs": 21.42450000000008,
+      "p95Ms": 28.447900000000118
+    },
+    {
+      "concurrency": 10,
+      "n": 630,
+      "medianMs": 42.59739999999874,
+      "p95Ms": 60.33480000000054
+    }
+  ],
+  "byOperation": [
+    {
+      "operation": 0,
+      "n": 270,
+      "medianMs": 25.014000000000124,
+      "p95Ms": 56.73830000000089,
+      "meanGas": 321143.64444444445
+    },
+    {
+      "operation": 1,
+      "n": 270,
+      "medianMs": 21.21680000000015,
+      "p95Ms": 46.228399999999965,
+      "meanGas": 118348.37777777777
+    },
+    {
+      "operation": 2,
+      "n": 270,
+      "medianMs": 21.20640000000003,
+      "p95Ms": 53.66030000000137,
+      "meanGas": 78637.2
+    },
+    {
+      "operation": 3,
+      "n": 270,
+      "medianMs": 20.60649999999987,
+      "p95Ms": 47.26209999999992,
+      "meanGas": 74382.46666666666
+    },
+    {
+      "operation": 4,
+      "n": 270,
+      "medianMs": 20.883199999999306,
+      "p95Ms": 44.889900000000125,
+      "meanGas": 71868.95555555556
+    },
+    {
+      "operation": 5,
+      "n": 270,
+      "medianMs": 20.00460000000021,
+      "p95Ms": 77.95440000000053,
+      "meanGas": 71901.55555555556
+    },
+    {
+      "operation": 6,
+      "n": 270,
+      "medianMs": 20.69750000000022,
+      "p95Ms": 43.78609999999935,
+      "meanGas": 71834.64444444445
+    }
+  ],
+  "baseline": {
+    "n": 1890,
+    "medianMs": 2.313900000001013,
+    "p95Ms": 3.0430000000014843,
+    "verified": true,
+    "scope": "Same successful direct workflow events under fixed registry and policy, actor signatures, per-request replay and global duplicate-operation checks, in-memory SQLite append log. No network service, durable database, revision/delegation workload or multi-operator consensus."
+  },
+  "audit": {
+    "requestCount": 270,
+    "eventCount": 1902,
+    "replayMs": 498.5658000000003
+  },
+  "hashing": [
+    {
+      "bytes": 1024,
+      "n": 100,
+      "medianMs": 0.002300000000104774,
+      "p95Ms": 0.03450000000157161
+    },
+    {
+      "bytes": 65536,
+      "n": 100,
+      "medianMs": 0.03250000000116415,
+      "p95Ms": 0.0989000000008673
+    },
+    {
+      "bytes": 1048576,
+      "n": 100,
+      "medianMs": 0.4834000000009837,
+      "p95Ms": 0.5996000000013737
+    },
+    {
+      "bytes": 2097152,
+      "n": 100,
+      "medianMs": 0.9642999999996391,
+      "p95Ms": 1.0120999999999185
+    }
+  ],
+  "runtime": {
+    "node": "v24.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  }
+}

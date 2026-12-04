@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-04T16:22:45.805Z",
+  "system": "hardhat-run5",
+  "chainId": 31337,
+  "requestsPerRepeat": 30,
+  "repeats": 3,
+  "concurrency": [
+    1,
+    5,
+    10
+  ],
+  "batches": [
+    {
+      "concurrency": 1,
+      "repeat": 1,
+      "operations": 210,
+      "durationMs": 2266.6086999999998
+    },
+    {
+      "concurrency": 1,
+      "repeat": 2,
+      "operations": 210,
+      "durationMs": 1865.1896999999994
+    },
+    {
+      "concurrency": 1,
+      "repeat": 3,
+      "operations": 210,
+      "durationMs": 1338.9237999999996
+    },
+    {
+      "concurrency": 5,
+      "repeat": 1,
+      "operations": 210,
+      "durationMs": 1187.0616
+    },
+    {
+      "concurrency": 5,
+      "repeat": 2,
+      "operations": 210,
+      "durationMs": 1066.4268999999995
+    },
+    {
+      "concurrency": 5,
+      "repeat": 3,
+      "operations": 210,
+      "durationMs": 1109.1226000000006
+    },
+    {
+      "concurrency": 10,
+      "repeat": 1,
+      "operations": 210,
+      "durationMs": 1019.2771000000012
+    },
+    {
+      "concurrency": 10,
+      "repeat": 2,
+      "operations": 210,
+      "durationMs": 1167.235999999999
+    },
+    {
+      "concurrency": 10,
+      "repeat": 3,
+      "operations": 210,
+      "durationMs": 1032.9075999999986
+    }
+  ],
+  "operations": 1890,
+  "successful": 1890,
+  "chainDurationMs": 12055.1531,
+  "throughputOpsPerSecond": 156.77942738031257,
+  "groups": [
+    {
+      "concurrency": 1,
+      "n": 630,
+      "medianMs": 6.921699999999873,
+      "p95Ms": 16.138200000000325
+    },
+    {
+      "concurrency": 5,
+      "n": 630,
+      "medianMs": 23.81760000000031,
+      "p95Ms": 37.55779999999959
+    },
+    {
+      "concurrency": 10,
+      "n": 630,
+      "medianMs": 43.71390000000065,
+      "p95Ms": 72.09050000000025
+    }
+  ],
+  "byOperation": [
+    {
+      "operation": 0,
+      "n": 270,
+      "medianMs": 28.60450000000037,
+      "p95Ms": 73.98509999999987,
+      "meanGas": 321143.3777777778
+    },
+    {
+      "operation": 1,
+      "n": 270,
+      "medianMs": 22.189899999999398,
+      "p95Ms": 45.85809999999947,
+      "meanGas": 118348.2
+    },
+    {
+      "operation": 2,
+      "n": 270,
+      "medianMs": 22.19929999999931,
+      "p95Ms": 54.25,
+      "meanGas": 78636.97777777778
+    },
+    {
+      "operation": 3,
+      "n": 270,
+      "medianMs": 22.78610000000117,
+      "p95Ms": 51.23530000000028,
+      "meanGas": 74382.24444444444
+    },
+    {
+      "operation": 4,
+      "n": 270,
+      "medianMs": 22.768599999999424,
+      "p95Ms": 76.36459999999897,
+      "meanGas": 71868.02222222222
+    },
+    {
+      "operation": 5,
+      "n": 270,
+      "medianMs": 23.150900000000547,
+      "p95Ms": 46.83630000000085,
+      "meanGas": 71901.73333333334
+    },
+    {
+      "operation": 6,
+      "n": 270,
+      "medianMs": 23.249399999999696,
+      "p95Ms": 47.48080000000118,
+      "meanGas": 71834.6
+    }
+  ],
+  "baseline": {
+    "n": 1890,
+    "medianMs": 2.203799999999319,
+    "p95Ms": 2.9636999999966065,
+    "verified": true,
+    "scope": "Same successful direct workflow events under fixed registry and policy, actor signatures, per-request replay and global duplicate-operation checks, in-memory SQLite append log. No network service, durable database, revision/delegation workload or multi-operator consensus."
+  },
+  "audit": {
+    "requestCount": 1350,
+    "eventCount": 9462,
+    "replayMs": 2563.1939
+  },
+  "hashing": [
+    {
+      "bytes": 1024,
+      "n": 100,
+      "medianMs": 0.00240000000121654,
+      "p95Ms": 0.01809999999750289
+    },
+    {
+      "bytes": 65536,
+      "n": 100,
+      "medianMs": 0.03180000000065775,
+      "p95Ms": 0.0352999999995518
+    },
+    {
+      "bytes": 1048576,
+      "n": 100,
+      "medianMs": 0.4841000000014901,
+      "p95Ms": 0.5348000000012689
+    },
+    {
+      "bytes": 2097152,
+      "n": 100,
+      "medianMs": 0.9658999999992375,
+      "p95Ms": 1.092899999999645
+    }
+  ],
+  "runtime": {
+    "node": "v24.11.1",
+    "platform": "win32",
+    "arch": "x64"
+  }
+}
