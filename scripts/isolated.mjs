@@ -32,8 +32,8 @@ export async function isolated(mode = "test") {
     p.on("error", (error) => console.error(error.message));
     return p;
   };
-  const run = async (args) => {
-    const p = spawnNode(args);
+  const run = async (args, extraEnv = {}) => {
+    const p = spawnNode(args, { env: { ...env, ...extraEnv } });
     let stdout = "",
       stderr = "";
     p.stdout.on("data", (s) => {
@@ -135,6 +135,22 @@ export async function isolated(mode = "test") {
       await run(["scripts/benchmark.mjs"]);
       // Query scaling is measured against this exact corpus, not an interactive deployment.
       await run(["scripts/graph-benchmark.mjs"]);
+    } else if (mode.startsWith("metrics-")) {
+      const scripts = {
+        "metrics-gas": "scripts/metrics-gas.mjs",
+        "metrics-security": "scripts/metrics-security.mjs",
+        "metrics-audit": "scripts/metrics-audit-scaling.mjs",
+      };
+      if (!scripts[mode]) throw Error("Unknown metrics mode");
+      await run([scripts[mode]]);
+    } else if (mode === "bench-repeat") {
+      const runs = Number(process.env.BENCH_RUNS ?? 5);
+      const prefixes = [];
+      for (let i = 1; i <= runs; i++) {
+        prefixes.push(`hardhat-run${i}`);
+        await run(["scripts/benchmark.mjs"], { BENCH_PREFIX: prefixes.at(-1) });
+      }
+      await run(["scripts/metrics-stats.mjs", ...prefixes, "--blocks"]);
     } else throw Error("Unknown isolated mode");
   } finally {
     stop();

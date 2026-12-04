@@ -21,6 +21,7 @@ const prefix = process.env.BENCH_PREFIX ?? "hardhat";
 const evidence = hash("benchmark quote"),
   reason = hash("benchmark reason");
 mkdirSync("evaluation", { recursive: true });
+const batches = [];
 const start = performance.now();
 for (const concurrency of [1, 5, 10])
   for (let repeat = 1; repeat <= repeats; repeat++) {
@@ -122,6 +123,12 @@ for (const concurrency of [1, 5, 10])
       [6, 7],
     ])
       await phase(stage, index);
+    batches.push({
+      concurrency,
+      repeat,
+      operations: n * 7,
+      durationMs: performance.now() - batchStart,
+    });
     console.log(
       `${prefix}: concurrency ${concurrency}, repeat ${repeat}: ${n * 7} operations in ${((performance.now() - batchStart) / 1000).toFixed(2)} s`,
     );
@@ -183,6 +190,7 @@ const summary = {
   requestsPerRepeat: n,
   repeats,
   concurrency: [1, 5, 10],
+  batches,
   operations: rows.length,
   successful: rows.filter((r) => r.success).length,
   chainDurationMs: chainDuration,

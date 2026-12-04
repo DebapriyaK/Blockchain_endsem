@@ -19,7 +19,14 @@
     "audit": "node scripts/audit.mjs",
     "besu:generate": "node scripts/besu.mjs",
     "research": "python -X utf8 research/build_architecture.py && python -X utf8 research/build_package.py",
-    "paper": "node scripts/build-paper.mjs && python -X utf8 scripts/paper-documents.py && node scripts/print-paper.mjs"
+    "paper": "node scripts/build-paper.mjs && python -X utf8 scripts/paper-documents.py && node scripts/print-paper.mjs",
+    "metrics:gas": "node scripts/isolated.mjs metrics-gas",
+    "metrics:security": "node scripts/isolated.mjs metrics-security",
+    "metrics:audit": "node scripts/isolated.mjs metrics-audit",
+    "metrics:bench-repeat": "node scripts/isolated.mjs bench-repeat",
+    "metrics:stats": "node scripts/metrics-stats.mjs",
+    "metrics:network": "node scripts/metrics-network-repeat.mjs",
+    "metrics:all": "npm run metrics:gas && npm run metrics:security && npm run metrics:audit && npm run metrics:bench-repeat"
   },
   "dependencies": {
     "express": "^5.1.0",
